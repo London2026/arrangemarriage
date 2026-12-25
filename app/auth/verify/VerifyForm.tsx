@@ -118,8 +118,8 @@ export default function VerifyForm({ email, phone, name, type }: Props) {
         </div>
 
         {/* OTP input */}
-        <div style={{ padding: '1.75rem 2rem' }}>
-          <div style={{ display: 'flex', gap: '0.6rem', justifyContent: 'center', marginBottom: '1.25rem' }}>
+        <div style={{ padding: '1.75rem clamp(0.75rem, 4vw, 2rem)' }}>
+          <div style={{ display: 'flex', gap: 'clamp(0.25rem, 1.4vw, 0.5rem)', justifyContent: 'center', marginBottom: '1.25rem' }}>
             {digits.map((digit, i) => (
               <input key={i}
                 ref={(el) => { inputRefs.current[i] = el }}
@@ -129,7 +129,7 @@ export default function VerifyForm({ email, phone, name, type }: Props) {
                 onKeyDown={(e) => handleKeyDown(i, e)}
                 onPaste={handlePaste}
                 disabled={loading}
-                style={{ width: '46px', height: '54px', textAlign: 'center', fontSize: '1.4rem', fontWeight: 600, fontFamily: 'var(--font-display), serif', border: `1px solid ${digit ? c.burgundy : '#d8e6e4'}`, background: '#f1f7f6', color: '#0f6b6b', borderRadius: '6px', outline: 'none', transition: 'border-color 0.2s' }}
+                style={{ flex: '1 1 0', minWidth: 0, maxWidth: '46px', padding: 0, height: '54px', textAlign: 'center', fontSize: '1.4rem', fontWeight: 600, fontFamily: 'var(--font-display), serif', border: `1px solid ${digit ? c.burgundy : '#d8e6e4'}`, background: '#f1f7f6', color: '#0f6b6b', borderRadius: '6px', outline: 'none', transition: 'border-color 0.2s' }}
                 onFocus={(e) => (e.target.style.borderColor = c.burgundy)}
                 onBlur={(e) => (e.target.style.borderColor = digit ? c.burgundy : 'rgba(15,107,107,0.18)')} />
             ))}
