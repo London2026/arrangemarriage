@@ -143,7 +143,8 @@ export default function Navigation() {
           .nav-logo-box img { height: 42px; }
           .nav-user-group { gap: 0.6rem; }
         }
-        @media (max-width: 480px) {
+        .nav-user-group a { white-space: nowrap; }
+        @media (max-width: 640px) {
           .nav-text-links { display: none; }
         }
       `}</style>
@@ -160,9 +161,9 @@ export default function Navigation() {
           /* ── Logged-in nav ── */
           <div className="nav-user-group" style={{ display: 'flex', alignItems: 'center' }}>
             <div className="nav-text-links">
-              <Link href="/discover" style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', textDecoration: 'none', letterSpacing: '0' }}>Discover</Link>
-              <Link href="/blog"     style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', textDecoration: 'none', letterSpacing: '0' }}>Blog</Link>
-              <Link href="/profile"  style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', textDecoration: 'none', letterSpacing: '0' }}>My Profile</Link>
+              <Link href="/discover" style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.0625rem', fontWeight: 600, color: '#1d2236', textDecoration: 'none', letterSpacing: '0' }}>Discover</Link>
+              <Link href="/blog"     style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.0625rem', fontWeight: 600, color: '#1d2236', textDecoration: 'none', letterSpacing: '0' }}>Blog</Link>
+              <Link href="/profile"  style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.0625rem', fontWeight: 600, color: '#1d2236', textDecoration: 'none', letterSpacing: '0' }}>My Profile</Link>
             </div>
 
             {/* User dropdown */}
@@ -325,11 +326,11 @@ export default function Navigation() {
           /* ── Guest nav ── */
           <div className="nav-user-group" style={{ display: 'flex', alignItems: 'center' }}>
             <div className="nav-text-links">
-              <Link href="/discover" style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', textDecoration: 'none', letterSpacing: '0' }}>Discover</Link>
-              <Link href="/blog"     style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', textDecoration: 'none', letterSpacing: '0' }}>Blog</Link>
-              <Link href="/pricing"  style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', textDecoration: 'none', letterSpacing: '0' }}>Pricing</Link>
+              <Link href="/discover" style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.0625rem', fontWeight: 600, color: '#1d2236', textDecoration: 'none', letterSpacing: '0' }}>Discover</Link>
+              <Link href="/blog"     style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.0625rem', fontWeight: 600, color: '#1d2236', textDecoration: 'none', letterSpacing: '0' }}>Blog</Link>
+              <Link href="/pricing"  style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.0625rem', fontWeight: 600, color: '#1d2236', textDecoration: 'none', letterSpacing: '0' }}>Pricing</Link>
             </div>
-            <Link href="/login"    style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', textDecoration: 'none', letterSpacing: '0' }}>Sign In</Link>
+            <Link href="/login"    style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.0625rem', fontWeight: 600, color: '#1d2236', textDecoration: 'none', letterSpacing: '0' }}>Sign In</Link>
             <Link href="/signup"
               style={{ padding: '0.5rem 1.25rem', background: '#fff', color: '#1d2236', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', borderRadius: '4px', textDecoration: 'none' }}>
               Get Started

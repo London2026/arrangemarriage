@@ -32,10 +32,10 @@ a, button { -webkit-tap-highlight-color: transparent; }
 nav { position: fixed; inset: 0 0 auto 0; z-index: 1000; height: 72px; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--white); border-bottom: 1px solid var(--line); }
 .nav-logo-img { display: block; height: 48px; width: auto; }
 .nav-links { display: flex; gap: 20px; list-style: none; }
-.nav-links a { color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500; white-space: nowrap; padding: 8px 0; }
+.nav-links a { color: var(--ink); text-decoration: none; font-size: 17px; font-weight: 600; white-space: nowrap; padding: 8px 0; }
 .nav-links a:hover { color: var(--navy); }
 .auth { display: flex; align-items: center; gap: 12px; }
-.nav-cta, .nav-signin-btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 4px; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; text-decoration: none; }
+.nav-cta, .nav-signin-btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 4px; font-size: 16px; font-weight: 600; white-space: nowrap; cursor: pointer; text-decoration: none; }
 .nav-cta { background: var(--navy); color: var(--white); border: 1px solid var(--navy); }
 .nav-cta:hover { background: var(--navy-deep); }
 .nav-signin-btn { color: var(--navy); background: none; border: 1px solid var(--line); }
@@ -75,7 +75,7 @@ nav { position: fixed; inset: 0 0 auto 0; z-index: 1000; height: 72px; padding: 
 .hero { max-width: 1360px; margin: 0 auto; padding: 120px 24px 64px; min-height: min(100svh, 900px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 48px; align-content: center; align-items: center; }
 .hero-sparks, .ornament-line, .ornament-divider { display: none; }
 .hero-copy { display: flex; flex-direction: column; align-items: flex-start; }
-#lang-cycle { font-size: 24px; font-weight: 600; color: var(--navy); min-height: 1.6em; transition: opacity .6s; }
+#lang-cycle { font-size: clamp(30px, 3vw, 42px); line-height: 1.35; font-weight: 700; color: #0f6b6b; min-height: 1.6em; transition: opacity .6s; }
 .hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(36px, 3.5vw, 48px); line-height: 1.12; letter-spacing: -.015em; color: var(--navy); margin: 8px 0 24px; text-wrap: balance; }
 .hero h1 em, .section-title em { font-style: normal; }
 .hero h1 em { display: block; color: var(--gold-ink); text-wrap: balance; }
