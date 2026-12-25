@@ -60,2460 +60,37 @@
   "description": "India's privacy-first matrimony platform"
 }
 </script>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,700;0,6..96,900;1,6..96,400;1,6..96,600&family=Raleway:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --cream: #FFF9F2;
-    --parchment: #F0E8D5;
-    --deep-brown: #0D2B2B;
-    --warm-brown: #1A3D3D;
-    --burgundy: #1D5252;
-    --rose: #C47820;
-    --gold: #9A7020;
-    --light-gold: #D4A835;
-    --sepia: #5A7870;
-    --text-dark: #0D2B2B;
-    --text-mid: #1D5252;
-    --text-light: #5A7870;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; overflow-x: hidden; }
-
-  body {
-    font-family: 'Cormorant Garamond', serif;
-    background-color: var(--cream);
-    color: var(--text-dark);
-    overflow-x: hidden;
-  }
-
-
-  /* GRAIN OVERLAY */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 1;
-    opacity: 0.5;
-  }
-
-  /* NAV */
-  nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 1000;
-    padding: 0.85rem 1rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(245, 239, 224, 0.95);
-    border-bottom: 1px solid rgba(139, 111, 71, 0.3);
-    backdrop-filter: blur(8px);
-  }
-
-  .nav-logo {
-    display: flex;
-    align-items: center;
-  }
-
-  .nav-logo-inner {
-    background: #fff;
-    border: 2px solid #111;
-    border-radius: 10px;
-    width: 72px;
-    height: 72px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .nav-logo-img {
-    max-width: 66px;
-    max-height: 66px;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    display: block;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 1.2rem;
-    list-style: none;
-  }
-
-  .nav-links a {
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--text-mid);
-    text-decoration: none;
-    transition: color 0.3s;
-  }
-
-  @media (hover: hover) {
-    .nav-links a:hover { color: var(--burgundy); }
-  }
-
-  .nav-cta {
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.78rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    background: var(--burgundy);
-    color: var(--cream);
-    padding: 0.55rem 1.1rem;
-    border: none;
-    cursor: pointer;
-    transition: background 0.3s;
-    font-weight: 500;
-    white-space: nowrap;
-  }
-
-  @media (hover: hover) {
-    .nav-cta:hover { background: var(--warm-brown); }
-  }
-
-  .nav-signin-btn {
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--burgundy);
-    text-decoration: none;
-    padding: 0.6rem 1.2rem;
-    border: 1px solid rgba(122,28,28,0.35);
-    border-radius: 2px;
-    transition: all 0.2s;
-  }
-  @media (hover: hover) {
-    .nav-signin-btn:hover { background: rgba(122,28,28,0.06); color: var(--warm-brown); }
-  }
-
-  /* ALL SECTIONS ABOVE BG */
-  section, header, footer { position: relative; z-index: 2; }
-
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 4rem 2rem 3rem;
-    position: relative;
-    overflow: hidden;
-    background: url("/hero-bg.png") center/cover no-repeat;
-  }
-
-  
-
-  @keyframes heroKenBurns {
-    0%   { transform: scale(1.18) translate(-2%, -1%); }
-    50%  { transform: scale(1.10) translate(1.5%, 0.5%); }
-    100% { transform: scale(1.0)  translate(0%, 0%); }
-  }
-  .hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: url("/hero-bg.png") center/cover no-repeat;
-    background-size: cover;
-    background-position: center;
-    transform-origin: center center;
-    animation: heroKenBurns 18s ease-in-out infinite alternate;
-    z-index: 0;
-  }
-
-  .hero > * {
-    position: relative;
-    z-index: 1;
-  }
-
-  .hero-ornament {
-    width: 200px;
-    margin-bottom: 1.5rem;
-    opacity: 0.7;
-    animation: fadeDown 1.2s ease forwards;
-  }
-
-  @keyframes fadeDown {
-    from { opacity: 0; transform: translateY(-20px); }
-    to { opacity: 0.7; transform: translateY(0); }
-  }
-
-  .hero-logo-img {
-    width: 220px;
-    height: 160px;
-    object-fit: contain;
-    margin-bottom: 1.5rem;
-    animation: fadeIn 1.5s ease forwards;
-    filter: drop-shadow(0 4px 20px rgba(124,31,31,0.2));
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: scale(0.9); }
-    to { opacity: 1; transform: scale(1); }
-  }
-
-  .hero h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(3rem, 8vw, 6rem);
-    font-weight: 700;
-    color: var(--burgundy);
-    line-height: 1.05;
-    letter-spacing: -0.01em;
-    animation: fadeUp 1.2s ease 0.3s both;
-    text-shadow: 0 1px 8px rgba(255,255,255,0.6);
-  }
-
-  .hero h1 em {
-    font-style: italic;
-    color: var(--rose);
-  }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .hero-tagline {
-    font-family: 'Raleway', sans-serif;
-    font-size: 1rem;
-    letter-spacing: 0.35em;
-    text-transform: uppercase;
-    color: var(--sepia);
-    margin: 0.75rem 0 1rem;
-    animation: fadeUp 1.2s ease 0.5s both;
-  }
-
-  .hero-divider {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 1rem;
-    animation: fadeUp 1.2s ease 0.6s both;
-  }
-
-  .hero-divider span {
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.95rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--text-light);
-  }
-
-  .ornament-line {
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(to right, transparent, rgba(201,168,76,0.8), transparent);
-    max-width: 120px;
-  }
-
-  .hero-desc {
-    font-size: 1.35rem;
-    line-height: 1.9;
-    color: var(--text-mid);
-    max-width: 580px;
-    margin: 0 auto 2rem;
-    animation: fadeUp 1.2s ease 0.7s both;
-  }
-
-  .hero-buttons {
-    display: flex;
-    gap: 1.2rem;
-    justify-content: center;
-    animation: fadeUp 1.2s ease 0.9s both;
-    flex-wrap: wrap;
-  }
-
-  .btn-primary {
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.82rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    background: var(--burgundy);
-    color: var(--cream);
-    padding: 1rem 2.5rem;
-    border: 2px solid var(--burgundy);
-    cursor: pointer;
-    transition: all 0.3s;
-    font-weight: 600;
-    text-decoration: none;
-    display: inline-block;
-  }
-
-  @media (hover: hover) {
-    .btn-primary:hover {
-      background: transparent;
-      color: var(--burgundy);
-      box-shadow: 0 0 22px rgba(201,168,76,0.35);
-      transform: translateY(-2px);
-    }
-  }
-
-  .btn-outline {
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.82rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    background: transparent;
-    color: var(--burgundy);
-    padding: 1rem 2.5rem;
-    border: 2px solid var(--burgundy);
-    cursor: pointer;
-    transition: all 0.3s;
-    font-weight: 600;
-    text-decoration: none;
-    display: inline-block;
-  }
-
-  @media (hover: hover) {
-    .btn-outline:hover {
-      background: var(--burgundy);
-      color: var(--cream);
-      box-shadow: 0 0 22px rgba(201,168,76,0.35);
-      transform: translateY(-2px);
-    }
-  }
-
-  .scroll-hint {
-    margin-top: 4rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-    opacity: 0.5;
-    animation: fadeUp 1.2s ease 1.2s both;
-  }
-
-  .scroll-hint span {
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.68rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--sepia);
-  }
-
-  .scroll-arrow {
-    width: 1px;
-    height: 40px;
-    background: var(--sepia);
-    animation: scrollPulse 2s ease-in-out infinite;
-  }
-
-  @keyframes scrollPulse {
-    0%, 100% { transform: scaleY(1); opacity: 0.5; }
-    50% { transform: scaleY(1.4); opacity: 1; }
-  }
-
-  /* SECTION STYLES */
-  .section {
-    padding: 7rem 2rem;
-  }
-
-  .section-inner {
-    max-width: 1400px;
-    margin: 0 auto;
-  }
-
-  .section-header {
-    text-align: center;
-    margin-bottom: 4.5rem;
-  }
-
-  .section-label {
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.72rem;
-    letter-spacing: 0.35em;
-    text-transform: uppercase;
-    color: #c9a84c;
-    margin-bottom: 1rem;
-    display: block;
-  }
-
-  .section-title {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 700;
-    color: var(--deep-brown);
-    line-height: 1.2;
-  }
-
-  .section-title em {
-    font-style: italic;
-    color: var(--burgundy);
-  }
-
-  .section-sub {
-    font-size: 1.1rem;
-    color: var(--text-mid);
-    margin-top: 1rem;
-    line-height: 1.8;
-  }
-
-  /* ORNAMENTAL DIVIDER */
-  .ornament-divider {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    margin: 1.5rem auto;
-    max-width: 400px;
-    justify-content: center;
-  }
-
-  .ornament-divider::before,
-  .ornament-divider::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(to right, transparent, var(--gold));
-  }
-
-  .ornament-divider::after {
-    background: linear-gradient(to left, transparent, var(--gold));
-  }
-
-  .ornament-heart {
-    color: var(--rose);
-    font-size: 1rem;
-  }
-
-  /* DEMO PROFILES */
-  .demo-section {
-    background: var(--parchment);
-    border-top: 1px solid rgba(139,111,71,0.3);
-    border-bottom: 1px solid rgba(139,111,71,0.3);
-  }
-
-  .demo-banner {
-    background: var(--deep-brown);
-    color: var(--light-gold);
-    text-align: center;
-    padding: 0.8rem;
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.78rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-  }
-
-  .profiles-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
-    margin-top: 3rem;
-  }
-
-  .profile-card {
-    background: var(--cream);
-    border: 1px solid rgba(139,111,71,0.4);
-    padding: 0;
-    overflow: hidden;
-    transition: transform 0.3s, box-shadow 0.3s;
-    position: relative;
-  }
-
-  @media (hover: hover) {
-    .profile-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 50px rgba(60,30,10,0.12);
-    }
-  }
-
-  .profile-card-top {
-    background: var(--deep-brown);
-    padding: 1.25rem;
-    text-align: center;
-    position: relative;
-  }
-
-  .profile-avatar {
-    width: 90px;
-    height: 90px;
-    border-radius: 50%;
-    border: 3px solid var(--light-gold);
-    margin: 0 auto 1rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(212,168,67,0.1);
-    overflow: hidden;
-  }
-
-  .avatar-silhouette {
-    width: 60px;
-    height: 60px;
-    opacity: 0.6;
-    filter: invert(80%) sepia(30%) saturate(400%) hue-rotate(10deg);
-  }
-
-  .profile-name {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.4rem;
-    font-weight: 600;
-    color: var(--cream);
-    font-style: italic;
-  }
-
-  .profile-meta {
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.72rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--light-gold);
-    margin-top: 0.3rem;
-  }
-
-  .profile-card-body {
-    padding: 0.8rem 1rem 1rem;
-  }
-
-  .profile-fields-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.05rem 0.4rem;
-    margin-bottom: 0.4rem;
-  }
-
-  .profile-field-full {
-    grid-column: 1 / -1;
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.15rem 0;
-  }
-
-  /* Tag chips row */
-  .profile-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-bottom: 1rem;
-  }
-
-  .profile-tag {
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.65rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 0.25rem 0.65rem;
-    border-radius: 20px;
-    font-weight: 600;
-  }
-
-  .tag-religion {
-    background: rgba(29,82,82,0.1);
-    color: var(--burgundy);
-    border: 1px solid rgba(29,82,82,0.25);
-  }
-
-  .tag-edu {
-    background: rgba(180,140,20,0.1);
-    color: var(--gold);
-    border: 1px solid rgba(180,140,20,0.25);
-  }
-
-  .tag-seeking {
-    background: rgba(196,120,32,0.1);
-    color: var(--rose);
-    border: 1px solid rgba(196,120,32,0.25);
-  }
-
-  /* Info rows */
-  .profile-field {
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.15rem 0;
-    font-size: 0.92rem;
-  }
-
-  .field-icon {
-    font-size: 0.8rem;
-    flex-shrink: 0;
-    width: 16px;
-    text-align: center;
-  }
-
-  .field-value {
-    color: var(--text-mid);
-    font-weight: 500;
-    font-size: 0.9rem;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 0.88rem;
-  }
-
-  .field-label {
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.68rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--sepia);
-  }
-
-  .profile-voice-btn {
-    width: 100%;
-    margin-top: 0.75rem;
-    padding: 0.5rem;
-    background: rgba(124,31,31,0.08);
-    border: 1px solid var(--burgundy);
-    color: var(--burgundy);
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.65rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    transition: all 0.3s;
-  }
-
-  @media (hover: hover) {
-    .profile-voice-btn:hover {
-      background: var(--burgundy);
-      color: var(--cream);
-    }
-  }
-
-  .voice-wave {
-    display: flex;
-    gap: 2px;
-    align-items: center;
-  }
-
-  .voice-wave span {
-    display: block;
-    width: 3px;
-    border-radius: 2px;
-    background: currentColor;
-    animation: waveBar 1.2s ease-in-out infinite;
-  }
-
-  .voice-wave span:nth-child(1) { height: 8px; animation-delay: 0s; }
-  .voice-wave span:nth-child(2) { height: 14px; animation-delay: 0.1s; }
-  .voice-wave span:nth-child(3) { height: 10px; animation-delay: 0.2s; }
-  .voice-wave span:nth-child(4) { height: 16px; animation-delay: 0.3s; }
-  .voice-wave span:nth-child(5) { height: 8px; animation-delay: 0.4s; }
-
-  @keyframes waveBar {
-    0%, 100% { transform: scaleY(1); }
-    50% { transform: scaleY(0.4); }
-  }
-
-  .reveal-locked {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    background: rgba(0,0,0,0.4);
-    padding: 0.3rem 0.6rem;
-    border-radius: 2px;
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.62rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--light-gold);
-    display: flex;
-    align-items: center;
-    gap: 0.3rem;
-  }
-
-  /* JOURNEY STEPS */
-  .journey-section { background: var(--parchment); }
-
-  .steps-flow {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0;
-    margin-top: 2.5rem;
-    position: relative;
-    border: 1px solid rgba(29,82,82,0.12);
-    border-radius: 10px;
-    overflow: hidden;
-  }
-
-  .step-item {
-    text-align: center;
-    padding: 2rem 1.75rem;
-    position: relative;
-    border: 1px solid rgba(29,82,82,0.15);
-    background: #fff;
-    transition: box-shadow 0.3s, transform 0.2s;
-  }
-
-  @media (hover: hover) {
-    .step-item:hover { box-shadow: 0 8px 28px rgba(29,82,82,0.10); transform: translateY(-3px); }
-  }
-
-  .step-number {
-    font-family: 'Playfair Display', serif;
-    font-size: 3.5rem;
-    font-weight: 700;
-    color: rgba(29,82,82,0.1);
-    line-height: 1;
-    margin-bottom: 0.5rem;
-  }
-
-  .step-icon {
-    font-size: 2rem;
-    margin-bottom: 1rem;
-    display: block;
-  }
-
-  .step-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--deep-brown);
-    margin-bottom: 0.65rem;
-    font-style: italic;
-  }
-
-  .step-desc {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 0.95rem;
-    line-height: 1.75;
-    color: var(--text-mid);
-    margin: 0;
-  }
-
-  /* ONLINE MEETING SHOWCASE */
-  .meeting-showcase {
-    background: var(--cream);
-    border-top: 1px solid rgba(27,58,107,0.12);
-    border-bottom: 1px solid rgba(27,58,107,0.12);
-  }
-
-  .meeting-showcase .section-label { color: var(--rose); }
-
-  .meeting-showcase .section-title {
-    color: var(--deep-brown);
-  }
-
-  .meeting-showcase .section-title em { color: var(--burgundy); }
-
-  .meeting-showcase .section-sub { color: var(--text-mid); }
-
-  .meeting-showcase .ornament-heart { color: var(--rose); }
-
-  .meeting-layout {
-    display: grid;
-    grid-template-columns: 2.2fr 1fr;
-    gap: 1.5rem;
-    align-items: center;
-    margin-top: 3rem;
-  }
-
-  /* LAPTOP FRAME */
-  .meeting-laptop-wrap {
-    perspective: 1000px;
-    width: 100%;
-  }
-
-  .laptop-frame {
-    animation: laptopFloat 5s ease-in-out infinite;
-  }
-
-  @keyframes laptopFloat {
-    0%, 100% { transform: translateY(0px) rotateX(2deg); }
-    50% { transform: translateY(-10px) rotateX(2deg); }
-  }
-
-  .laptop-screen {
-    background: #0a0a0a;
-    border-radius: 10px 10px 0 0;
-    border: 8px solid #1c1c1e;
-    border-bottom: none;
-    overflow: hidden;
-    position: relative;
-    box-shadow: 0 -2px 0 #3a3a3c inset, 0 30px 60px rgba(0,0,0,0.6);
-  }
-
-  .laptop-screen::before {
-    content: '';
-    position: absolute;
-    top: 6px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 6px;
-    height: 6px;
-    background: #3a3a3c;
-    border-radius: 50%;
-    z-index: 10;
-  }
-
-  .meeting-slideshow {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 4/3;
-    overflow: hidden;
-    border-radius: 4px 4px 0 0;
-  }
-
-  @keyframes slideFade {
-    0%, 100% { opacity: 0; }
-    3.33%, 13.33% { opacity: 1; }
-    16.67% { opacity: 0; }
-  }
-
-  .meeting-slide {
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    object-fit: cover;
-    opacity: 0;
-    animation: slideFade 30s infinite;
-    animation-fill-mode: backwards;
-  }
-  .meeting-slide:nth-child(1) { animation-delay: 0s; }
-  .meeting-slide:nth-child(2) { animation-delay: 5s; }
-  .meeting-slide:nth-child(3) { animation-delay: 10s; }
-  .meeting-slide:nth-child(4) { animation-delay: 15s; }
-  .meeting-slide:nth-child(5) { animation-delay: 20s; }
-  .meeting-slide:nth-child(6) { animation-delay: 25s; }
-  /* First slide stays visible as a static base layer — the box always shows an
-     image even when animations are paused, blocked, or reduced by the browser */
-  .meeting-slide:first-child { opacity: 1; animation: none; }
-
-  .meeting-img {
-    width: 100%;
-    display: block;
-    border-radius: 4px 4px 0 0;
-  }
-
-  .laptop-hinge {
-    height: 6px;
-    background: linear-gradient(to bottom, #2a2a2c, #1a1a1c);
-    border-radius: 0;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.4);
-  }
-
-  .laptop-base {
-    background: linear-gradient(to bottom, #2c2c2e, #1c1c1e);
-    height: 18px;
-    border-radius: 0 0 10px 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.5);
-  }
-
-  .laptop-notch {
-    width: 60px;
-    height: 4px;
-    background: #3a3a3c;
-    border-radius: 2px;
-  }
-
-  /* MEETING FEATURES */
-  .meeting-features {
-    display: flex;
-    flex-direction: column;
-    gap: 1.2rem;
-  }
-
-  .meeting-feat-item {
-    display: flex;
-    gap: 1.2rem;
-    align-items: flex-start;
-    padding: 1.2rem 1.4rem;
-    background: rgba(255,255,255,0.7);
-    border: 1px solid rgba(27,58,107,0.12);
-    border-left: 3px solid var(--burgundy);
-  }
-
-  .meeting-feat-icon {
-    font-size: 1.5rem;
-    flex-shrink: 0;
-    margin-top: 0.1rem;
-  }
-
-  .meeting-feat-item h4 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.05rem;
-    font-weight: 600;
-    color: var(--deep-brown);
-    font-style: italic;
-    margin-bottom: 0.3rem;
-  }
-
-  .meeting-feat-item p {
-    font-size: 0.9rem;
-    line-height: 1.7;
-    color: var(--text-mid);
-  }
-
-  /* MEETING MOBILE */
-  @media (max-width: 900px) {
-    .meeting-layout {
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-    }
-    .meeting-laptop-wrap { max-width: 100%; margin: 0 auto; }
-  }
-
-  @media (max-width: 600px) {
-    .meeting-layout { gap: 2rem; }
-    .laptop-screen { border-width: 5px; border-radius: 7px 7px 0 0; }
-    .laptop-base { height: 12px; border-radius: 0 0 7px 7px; }
-    .meeting-feat-item h4 { font-size: 0.95rem; }
-    .meeting-feat-item p { font-size: 0.85rem; }
-  }
-
-  .oliver-card-top {
-    position: relative;
-    min-height: 260px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    padding-bottom: 1rem;
-  }
-
-  .oliver-card-top .reveal-locked {
-    position: absolute !important;
-    top: 1rem !important;
-    right: 1rem !important;
-    z-index: 3;
-  }
-
-  .oliver-card-top .profile-avatar { display: none; }
-
-  .james-card-top {
-    background: url('/members/rahul-k.jpg') center 20%/cover no-repeat !important;
-  }
-
-  .james-card-top::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(13,31,60,0.7) 0%, rgba(13,31,60,0.1) 55%, transparent 100%);
-    z-index: 1;
-  }
-
-  .james-card-top .reveal-locked,
-  .james-card-top .profile-avatar,
-  .james-card-top .profile-name,
-  .james-card-top .profile-meta {
-    position: relative;
-    z-index: 2;
-  }
-
-  .sophie-card-top {
-    background: url('/members/ananya-p.jpg') center 20%/cover no-repeat !important;
-  }
-
-  .sophie-card-top::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(13,31,60,0.7) 0%, rgba(13,31,60,0.1) 55%, transparent 100%);
-    z-index: 1;
-  }
-
-  .sophie-card-top .reveal-locked,
-  .sophie-card-top .profile-avatar,
-  .sophie-card-top .profile-name,
-  .sophie-card-top .profile-meta {
-    position: relative;
-    z-index: 2;
-  }
-
-  /* PERSONALITY */
-  .personality-section { background: var(--parchment); }
-
-  .personality-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.75rem;
-    margin-top: 3rem;
-  }
-
-  .personality-card {
-    background: var(--cream);
-    border: 1px solid rgba(139,111,71,0.4);
-    padding: 2rem;
-    transition: transform 0.3s;
-  }
-
-  @media (hover: hover) {
-    .personality-card:hover { transform: translateY(-4px); }
-  }
-
-  .personality-card-icon {
-    width: 50px;
-    height: 50px;
-    background: var(--deep-brown);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.3rem;
-    margin-bottom: 1.2rem;
-  }
-
-  .personality-card h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.2rem;
-    font-weight: 600;
-    color: var(--deep-brown);
-    margin-bottom: 0.8rem;
-    font-style: italic;
-  }
-
-  .personality-card p {
-    font-size: 0.9rem;
-    line-height: 1.7;
-    color: var(--text-mid);
-  }
-
-  .personality-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-top: 1rem;
-  }
-
-  .tag {
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 0.3rem 0.7rem;
-    background: rgba(124,31,31,0.08);
-    border: 1px solid rgba(124,31,31,0.3);
-    color: var(--burgundy);
-  }
-
-  /* PRICING */
-  .pricing-section { background: var(--deep-brown); }
-
-  .pricing-section .section-title { color: var(--cream); }
-  .pricing-section .section-label { color: var(--light-gold); }
-  .pricing-section .section-sub { color: rgba(245,239,224,0.6); }
-
-  .pricing-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-    margin-top: 3rem;
-  }
-
-  .pricing-addon {
-    margin-top: 2rem;
-    border: 1px solid rgba(212,168,67,0.2);
-    padding: 1.5rem 2.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-    flex-wrap: wrap;
-    background: rgba(255,255,255,0.02);
-  }
-
-  .pricing-addon-price {
-    text-align: right;
-    flex-shrink: 0;
-  }
-
-  .pricing-card {
-    border: 1px solid rgba(212,168,67,0.3);
-    padding: 3rem 2.5rem;
-    text-align: center;
-    position: relative;
-    transition: border-color 0.3s, transform 0.3s;
-    background: rgba(255,255,255,0.03);
-  }
-
-  @media (hover: hover) {
-    .pricing-card:hover {
-      border-color: var(--light-gold);
-      transform: translateY(-4px);
-    }
-  }
-
-  .pricing-card.featured {
-    border-color: var(--light-gold);
-    background: rgba(212,168,67,0.06);
-  }
-
-  .pricing-badge {
-    position: absolute;
-    top: -1px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--light-gold);
-    color: var(--deep-brown);
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    padding: 0.3rem 1rem;
-    font-weight: 600;
-  }
-
-  .pricing-name {
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.75rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--light-gold);
-    margin-bottom: 1.5rem;
-  }
-
-  .pricing-price {
-    font-family: 'Playfair Display', serif;
-    font-size: 3.5rem;
-    font-weight: 700;
-    color: var(--cream);
-    line-height: 1;
-  }
-
-  .pricing-price sup {
-    font-size: 1.5rem;
-    vertical-align: top;
-    margin-top: 0.8rem;
-    display: inline-block;
-  }
-
-  .pricing-period {
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.72rem;
-    letter-spacing: 0.15em;
-    color: rgba(245,239,224,0.5);
-    margin-bottom: 2rem;
-    margin-top: 0.3rem;
-  }
-
-  .pricing-features {
-    list-style: none;
-    margin-bottom: 2.5rem;
-  }
-
-  .pricing-features li {
-    font-size: 0.95rem;
-    color: rgba(245,239,224,0.8);
-    padding: 0.6rem 0;
-    border-bottom: 1px solid rgba(212,168,67,0.15);
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-  }
-
-  .pricing-features li::before {
-    content: '✦';
-    color: var(--light-gold);
-    font-size: 0.6rem;
-    flex-shrink: 0;
-  }
-
-  .pricing-features li.unavailable {
-    color: rgba(245,239,224,0.28);
-    border-bottom-color: rgba(212,168,67,0.07);
-  }
-
-  .pricing-features li.unavailable::before {
-    content: '✕';
-    color: rgba(245,239,224,0.22);
-  }
-
-  .free-trial-callout {
-    background: linear-gradient(135deg, rgba(8,40,20,0.75), rgba(4,28,12,0.6));
-    border: 1px solid rgba(80,200,100,0.22);
-    border-radius: 14px;
-    padding: 2.25rem 2.5rem;
-    margin-bottom: 2.5rem;
-    text-align: center;
-  }
-  .free-trial-callout .ftc-label {
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.62rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: rgba(100,210,120,0.85);
-    margin: 0 0 0.6rem;
-  }
-  .free-trial-callout h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 2.1rem;
-    font-weight: 700;
-    color: var(--cream);
-    margin: 0 0 0.3rem;
-    line-height: 1.2;
-  }
-  .free-trial-callout .ftc-hindi {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.15rem;
-    color: rgba(245,239,224,0.6);
-    font-style: italic;
-    margin: 0 0 1.5rem;
-  }
-  .free-trial-callout .ftc-chips {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-    margin-bottom: 1.4rem;
-  }
-  .free-trial-callout .ftc-chip {
-    background: rgba(201,168,76,0.07);
-    border: 1px solid rgba(201,168,76,0.2);
-    border-radius: 30px;
-    padding: 0.55rem 1.15rem;
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: var(--light-gold);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.15rem;
-  }
-  .free-trial-callout .ftc-chip em {
-    font-style: normal;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 0.82rem;
-    color: rgba(245,239,224,0.45);
-    font-weight: 400;
-  }
-  .free-trial-callout .ftc-note {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    color: rgba(245,239,224,0.45);
-    font-size: 0.92rem;
-    margin: 0 0 1.5rem;
-    max-width: 560px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-  @media (max-width: 768px) {
-    .free-trial-callout { padding: 1.75rem 1.25rem; }
-    .free-trial-callout h3 { font-size: 1.55rem; }
-    .free-trial-callout .ftc-chips { gap: 0.6rem; }
-    .free-trial-callout .ftc-chip { font-size: 0.65rem; padding: 0.45rem 0.9rem; }
-  }
-  @media (max-width: 600px) {
-    .free-trial-callout { padding: 1.4rem 1rem; border-radius: 10px; }
-    .free-trial-callout h3 { font-size: 1.3rem; }
-    .free-trial-callout .ftc-hindi { font-size: 1rem; margin-bottom: 1rem; }
-    .free-trial-callout .ftc-chips { flex-direction: column; align-items: center; gap: 0.5rem; }
-    .free-trial-callout .ftc-chip { width: 100%; max-width: 260px; justify-content: center; }
-    .free-trial-callout .ftc-note { font-size: 0.85rem; }
-  }
-
-  .btn-gold {
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.78rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    background: var(--light-gold);
-    color: var(--deep-brown);
-    padding: 0.9rem 2rem;
-    border: none;
-    cursor: pointer;
-    font-weight: 700;
-    transition: all 0.3s;
-    width: 100%;
-  }
-
-  @media (hover: hover) {
-    .btn-gold:hover { background: var(--gold); }
-  }
-
-  .btn-gold-outline {
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.78rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    background: transparent;
-    color: var(--light-gold);
-    padding: 0.9rem 2rem;
-    border: 1px solid var(--light-gold);
-    cursor: pointer;
-    font-weight: 600;
-    transition: all 0.3s;
-    width: 100%;
-  }
-
-  @media (hover: hover) {
-    .btn-gold-outline:hover {
-      background: var(--light-gold);
-      color: var(--deep-brown);
-    }
-  }
-
-  /* SAFETY */
-  .safety-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.25rem;
-    margin-top: 2.5rem;
-  }
-
-  .safety-item {
-    text-align: center;
-    padding: 2.25rem 1.75rem;
-    border: 1px solid rgba(29,82,82,0.15);
-    background: #fff;
-    border-radius: 10px;
-    transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s;
-  }
-
-  @media (hover: hover) {
-    .safety-item:hover {
-      border-color: #1D5252;
-      box-shadow: 0 8px 28px rgba(29,82,82,0.1);
-      transform: translateY(-3px);
-    }
-  }
-
-  .safety-icon {
-    font-size: 2.75rem;
-    margin-bottom: 1.1rem;
-    display: block;
-    line-height: 1;
-  }
-
-  .safety-item h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--deep-brown);
-    margin-bottom: 0.6rem;
-    font-style: italic;
-  }
-
-  .safety-item p {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1rem;
-    color: var(--text-mid);
-    line-height: 1.7;
-    margin: 0;
-  }
-
-  /* REGISTRATION MODAL TEASER */
-  .register-section {
-    text-align: center;
-    background: linear-gradient(135deg, var(--cream) 0%, var(--parchment) 100%);
-  }
-
-  .register-form {
-    max-width: 480px;
-    margin: 2.5rem auto 0;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-  }
-
-  .form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-    text-align: left;
-  }
-
-  .form-label {
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.68rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--sepia);
-  }
-
-  .form-input {
-    padding: 0.8rem 1rem;
-    border: 1px solid rgba(139,111,71,0.4);
-    background: rgba(255,255,255,0.7);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1rem;
-    color: var(--text-dark);
-    outline: none;
-    transition: border-color 0.3s;
-  }
-
-  .form-input:focus { border-color: var(--burgundy); }
-
-  .form-input::placeholder { color: rgba(139,111,71,0.5); }
-
-  .form-select {
-    padding: 0.8rem 1rem;
-    border: 1px solid rgba(139,111,71,0.4);
-    background: rgba(255,255,255,0.7);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1rem;
-    color: var(--text-dark);
-    outline: none;
-    transition: border-color 0.3s;
-    -webkit-appearance: none;
-    cursor: pointer;
-  }
-
-  .form-select:focus { border-color: var(--burgundy); }
-
-  .step-indicator {
-    display: flex;
-    justify-content: center;
-    gap: 0.5rem;
-    margin-bottom: 2rem;
-  }
-
-  .step-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: rgba(139,111,71,0.3);
-    transition: background 0.3s;
-  }
-
-  .step-dot.active { background: var(--burgundy); }
-
-  /* USP */
-  .usp-section {
-    background: var(--deep-brown);
-    overflow: hidden;
-  }
-
-  .usp-section .section-title { color: var(--cream); }
-  .usp-section .section-label { color: var(--light-gold); }
-
-  .usp-marquee-wrap {
-    overflow: hidden;
-    margin: 3rem 0 0;
-    border-top: 1px solid rgba(212,168,67,0.2);
-    border-bottom: 1px solid rgba(212,168,67,0.2);
-    padding: 1.2rem 0;
-  }
-
-  .usp-marquee {
-    display: flex;
-    gap: 4rem;
-    animation: marquee 25s linear infinite;
-    white-space: nowrap;
-    width: max-content;
-  }
-
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-
-  .usp-item {
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.75rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--light-gold);
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    flex-shrink: 0;
-  }
-
-  .usp-item::before { content: '✦'; color: var(--rose); }
-
-  .usp-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-    margin-top: 3rem;
-  }
-
-  .usp-card {
-    padding: 2rem;
-    border: 1px solid rgba(212,168,67,0.2);
-    background: rgba(255,255,255,0.02);
-    transition: border-color 0.3s, background 0.3s;
-  }
-
-  @media (hover: hover) {
-    .usp-card:hover {
-      border-color: rgba(212,168,67,0.5);
-      background: rgba(255,255,255,0.04);
-    }
-  }
-
-  .usp-card-icon { font-size: 2rem; margin-bottom: 1rem; }
-
-  .usp-card h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.1rem;
-    color: var(--cream);
-    margin-bottom: 0.7rem;
-    font-style: italic;
-  }
-
-  .usp-card p {
-    font-size: 0.9rem;
-    color: rgba(245,239,224,0.6);
-    line-height: 1.7;
-  }
-
-  /* FOOTER */
-  footer {
-    background: var(--text-dark);
-    padding: 3rem 0 2rem;
-    text-align: center;
-  }
-
-  .footer-logo-img-wrap {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 2rem;
-  }
-
-  .footer-logo-inner {
-    background: #fff;
-    border: 2px solid #111;
-    border-radius: 14px;
-    width: 220px;
-    height: 220px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .footer-logo-img {
-    max-width: 200px;
-    max-height: 200px;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    display: block;
-  }
-
-  .footer-links {
-    display: flex;
-    gap: 2.5rem;
-    justify-content: center;
-    flex-wrap: wrap;
-    list-style: none;
-    margin-bottom: 2.5rem;
-  }
-
-  .footer-links a {
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.72rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: rgba(245,239,224,0.4);
-    text-decoration: none;
-    transition: color 0.3s;
-  }
-
-  @media (hover: hover) {
-    .footer-links a:hover { color: var(--light-gold); }
-  }
-
-  .footer-social {
-    display: flex;
-    justify-content: center;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-    margin-bottom: 2.5rem;
-  }
-  .footer-social a {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 1rem;
-    border: 1px solid rgba(212,168,67,0.2);
-    border-radius: 6px;
-    background: rgba(212,168,67,0.05);
-    text-decoration: none;
-    transition: border-color 0.2s, background 0.2s;
-  }
-  @media (hover: hover) {
-    .footer-social a:hover {
-      border-color: rgba(212,168,67,0.45);
-      background: rgba(212,168,67,0.10);
-    }
-  }
-  .footer-social-icon {
-    width: 26px;
-    height: 26px;
-    border-radius: 5px;
-    background: rgba(212,168,67,0.18);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: Arial, sans-serif;
-    font-size: 0.6rem;
-    font-weight: 900;
-    color: var(--light-gold);
-    letter-spacing: 0.04em;
-    flex-shrink: 0;
-  }
-  .footer-social-name {
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: rgba(245,239,224,0.6);
-  }
-
-  .footer-bottom {
-    border-top: 1px solid rgba(212,168,67,0.1);
-    padding-top: 2rem;
-    font-size: 0.85rem;
-    color: rgba(245,239,224,0.3);
-  }
-
-  /* ANIMATED REVEAL */
-  .reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* ── MOTION GRAPHICS ── */
-
-  /* Golden sparks drifting up through the hero, like diya embers */
-  .hero-sparks { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-  .hero-sparks span {
-    position: absolute;
-    bottom: -4%;
-    color: rgba(201,168,76,0.55);
-    text-shadow: 0 0 12px rgba(201,168,76,0.8);
-    opacity: 0;
-    animation: sparkRise var(--d) linear var(--delay) infinite;
-  }
-  @keyframes sparkRise {
-    0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
-    12%  { opacity: 0.85; }
-    75%  { opacity: 0.35; }
-    100% { transform: translateY(-105vh) rotate(200deg); opacity: 0; }
-  }
-
-  /* Soft gold sheen sweeping across primary CTAs */
-  .btn-primary, .btn-gold, .nav-cta, .mm-begin { position: relative; overflow: hidden; }
-  .btn-primary::after, .btn-gold::after, .nav-cta::after, .mm-begin::after {
-    content: '';
-    position: absolute;
-    top: 0; left: -80%;
-    width: 45%; height: 100%;
-    background: linear-gradient(105deg, transparent, rgba(255,255,255,0.32), transparent);
-    transform: skewX(-20deg) translateX(0);
-    animation: btnSheen 5.5s ease-in-out infinite;
-    pointer-events: none;
-  }
-  /* transform-only animation: GPU-composited, no layout work on mobile */
-  @keyframes btnSheen {
-    0%, 72% { transform: skewX(-20deg) translateX(0); }
-    100%    { transform: skewX(-20deg) translateX(470%); }
-  }
-
-  /* Gold underline draws itself in as section titles scroll into view */
-  .section-header .section-title::after {
-    content: '';
-    display: block;
-    width: 0;
-    height: 2px;
-    background: linear-gradient(to right, transparent, #c9a84c, transparent);
-    margin: 0.9rem auto 0;
-    transition: width 1.1s ease 0.35s;
-  }
-  .section-header.reveal.visible .section-title::after { width: 130px; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-sparks { display: none; }
-    .btn-primary::after, .btn-gold::after, .nav-cta::after, .mm-begin::after { animation: none; }
-    .section-header .section-title::after { transition: none; }
-  }
-
-  /* Respect reduced-motion preferences: stop movement but keep all content visible.
-     Note: animation:none leaves elements at their base styles, so anything whose
-     base state is invisible needs an explicit visibility override below. */
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto !important; }
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    .reveal { opacity: 1 !important; transform: none !important; }
-    .meeting-slide:first-child { opacity: 1 !important; }
-  }
-
-  /* MODAL */
-  /* ── MODAL ── */
-  .modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(20, 8, 4, 0.80);
-    z-index: 9999;
-    display: none !important;   /* replaced by Next.js auth flow */
-    align-items: center;
-    justify-content: center;
-    padding: 1rem;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.35s;
-    backdrop-filter: blur(2px);
-  }
-
-  .modal-overlay.open {
-    opacity: 1;
-    pointer-events: all;
-  }
-
-  .modal {
-    background: #f3ede3;
-    max-width: 580px;
-    width: 100%;
-    padding: 2rem 2.5rem 2.2rem;
-    position: relative;
-    transform: translateY(24px);
-    transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
-    max-height: 96vh;
-    overflow-y: auto;
-  }
-
-  .modal-overlay.open .modal { transform: translateY(0); }
-
-  .modal-close {
-    position: absolute;
-    top: 0.5rem;
-    right: 0.5rem;
-    background: none;
-    border: none;
-    font-size: 1.3rem;
-    cursor: pointer;
-    color: #7a6a5a;
-    line-height: 1;
-    transition: color 0.2s;
-    min-width: 44px;
-    min-height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  @media (hover: hover) {
-    .modal-close:hover { color: #1b3a6b; }
-  }
-
-  .modal-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.7rem;
-    font-weight: 700;
-    font-style: italic;
-    color: #1b2d4f;
-    margin-bottom: 0.25rem;
-    line-height: 1.1;
-  }
-
-  .modal-subtitle {
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.65rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: #8b7a6a;
-    margin-bottom: 1.2rem;
-  }
-
-  /* Tabs */
-  .modal-tabs {
-    display: flex;
-    border-bottom: 1px solid #d6cfc4;
-    margin-bottom: 1.2rem;
-    gap: 0;
-  }
-
-  .modal-tab {
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.65rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    font-weight: 700;
-    padding: 0.65rem 1.6rem 0.7rem;
-    border: none;
-    background: none;
-    cursor: pointer;
-    color: #a09080;
-    border-bottom: 2.5px solid transparent;
-    margin-bottom: -1px;
-    transition: all 0.25s;
-  }
-
-  .modal-tab.active {
-    color: #1b3a6b;
-    border-bottom-color: #1b3a6b;
-  }
-
-  @media (hover: hover) {
-    .modal-tab:hover:not(.active) { color: #1b3a6b; }
-  }
-
-  /* Step dots */
-  .modal-step-dots {
-    display: flex;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-  }
-
-  .m-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #d6cfc4;
-    transition: background 0.3s;
-  }
-
-  .m-dot.active { background: #1b3a6b; }
-
-  /* Tab panels */
-  .tab-panel { display: none; animation: mFadeIn 0.3s ease both; }
-  .tab-panel.active { display: block; }
-
-  @keyframes mFadeIn {
-    from { opacity:0; transform:translateY(8px); }
-    to   { opacity:1; transform:translateY(0); }
-  }
-
-  /* Form fields inside modal */
-  .m-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.8rem;
-    margin-bottom: 0.8rem;
-  }
-
-  .m-row.full { grid-template-columns: 1fr; }
-
-  .m-group { display: flex; flex-direction: column; gap: 0.3rem; }
-
-  .m-label {
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.62rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: #6b5a3e;
-    font-weight: 600;
-  }
-
-  .m-input, .m-select {
-    padding: 0.65rem 0.8rem;
-    background: rgba(255,255,255,0.75);
-    border: 1px solid #d6cfc4;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 0.95rem;
-    color: #1a1208;
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
-    width: 100%;
-    -webkit-appearance: none;
-  }
-
-  .m-input:focus, .m-select:focus {
-    border-color: #1b3a6b;
-    box-shadow: 0 0 0 3px rgba(27,58,107,0.07);
-  }
-
-  .m-input::placeholder { color: #b0a090; }
-
-  .m-select {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b5a3e' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 1rem center;
-    padding-right: 2.5rem;
-    cursor: pointer;
-  }
-
-  /* Continue button */
-  .m-btn-continue {
-    width: 100%;
-    padding: 1.05rem;
-    margin-top: 1.5rem;
-    background: #1b3a6b;
-    color: #fff;
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.75rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    font-weight: 700;
-    border: none;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
-
-  @media (hover: hover) {
-    .m-btn-continue:hover { background: #0d2248; }
-  }
-
-  .m-btn-row {
-    display: flex;
-    gap: 0.8rem;
-    margin-top: 1.5rem;
-  }
-
-  .m-btn-back {
-    flex: 1;
-    padding: 0.9rem;
-    background: transparent;
-    color: #6b5a3e;
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.72rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    font-weight: 600;
-    border: 1px solid #d6cfc4;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-
-  @media (hover: hover) {
-    .m-btn-back:hover { border-color: #1b3a6b; color: #1b3a6b; }
-  }
-
-  /* OTP boxes */
-  .m-otp-wrap {
-    display: flex;
-    gap: 0.5rem;
-    justify-content: center;
-    margin: 1rem 0 1.2rem;
-  }
-
-  .otp-box {
-    width: 48px;
-    height: 56px;
-    border: 1px solid #d6cfc4;
-    background: rgba(255,255,255,0.75);
-    font-family: 'Playfair Display', serif;
-    font-size: 1.5rem;
-    text-align: center;
-    color: #1b2d4f;
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
-  }
-
-  .otp-box:focus {
-    border-color: #1b3a6b;
-    box-shadow: 0 0 0 3px rgba(27,58,107,0.08);
-  }
-
-  .otp-sep { color: #d6cfc4; font-size: 1.2rem; display:flex; align-items:center; }
-
-  @media (max-width: 600px) {
-    .modal { padding: 2rem 1.4rem; }
-    .modal-title { font-size: 1.6rem; }
-    .m-row { grid-template-columns: 1fr; }
-    .otp-box { width: 40px; height: 48px; font-size: 1.2rem; }
-  }
-
-  /* NOTIFICATION TOAST */
-  .toast {
-    position: fixed;
-    bottom: 2rem;
-    right: 2rem;
-    background: var(--deep-brown);
-    color: var(--cream);
-    padding: 1rem 1.5rem;
-    border-left: 3px solid var(--light-gold);
-    z-index: 9998;
-    transform: translateX(200%);
-    transition: transform 0.4s;
-    max-width: 300px;
-  }
-
-  .toast.show { transform: translateX(0); }
-
-  .toast-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 1rem;
-    font-weight: 600;
-    margin-bottom: 0.3rem;
-    font-style: italic;
-  }
-
-  .toast-msg {
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.72rem;
-    letter-spacing: 0.1em;
-    opacity: 0.7;
-  }
-
-  /* HEART ANIMATION */
-  @keyframes heartbeat {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.15); }
-  }
-
-  .heartbeat { animation: heartbeat 2s ease-in-out infinite; }
-
-  /* PHOTO REVEAL */
-  .photo-reveal-btn {
-    width: 100%;
-    padding: 0.7rem;
-    background: transparent;
-    border: 1px solid rgba(139,111,71,0.4);
-    color: var(--sepia);
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.68rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    cursor: pointer;
-    margin-top: 0.5rem;
-    transition: all 0.3s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-  }
-
-  @media (hover: hover) {
-    .photo-reveal-btn:hover {
-      background: rgba(139,111,71,0.1);
-      color: var(--deep-brown);
-    }
-  }
-
-  /* HOW IT WORKS VISUAL */
-  .flow-visual {
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 0;
-    margin-top: 3.5rem;
-    flex-wrap: nowrap;
-  }
-
-  .flow-node {
-    text-align: center;
-    width: 125px;
-    padding: 1.5rem 0.5rem;
-    flex-shrink: 0;
-  }
-
-  .flow-icon-wrap {
-    width: 68px;
-    height: 68px;
-    border: 2.5px solid #1D5252;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 0.85rem;
-    font-size: 1.5rem;
-    background: rgba(255,255,255,0.8);
-    transition: background 0.3s, transform 0.3s;
-    box-shadow: 0 4px 12px rgba(29,82,82,0.1);
-  }
-
-  @media (hover: hover) {
-    .flow-node:hover .flow-icon-wrap {
-      background: rgba(29,82,82,0.08);
-      transform: scale(1.1);
-    }
-  }
-
-  .flow-label {
-    font-family: 'Playfair Display', serif;
-    font-size: 0.85rem;
-    color: var(--deep-brown);
-    font-style: italic;
-    line-height: 1.35;
-  }
-
-  .flow-arrow {
-    align-self: center;
-    color: #1D5252;
-    font-size: 1.1rem;
-    padding: 0 0.25rem;
-    flex-shrink: 0;
-    margin-top: -0.5rem;
-    opacity: 0.45;
-  }
-
-  /* ── HAMBURGER MENU ── */
-  .hamburger {
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 5px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 4px;
-    min-width: 44px;
-    min-height: 44px;
-    z-index: 1100;
-  }
-  .hamburger span {
-    display: block;
-    width: 24px;
-    height: 2px;
-    background: var(--burgundy);
-    border-radius: 2px;
-    transition: all 0.3s;
-  }
-  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .hamburger.open span:nth-child(2) { opacity: 0; }
-  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-  .mobile-menu {
-    display: none;
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: var(--deep-brown);
-    z-index: 1050;
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    overflow-y: auto;
-  }
-  .mobile-menu.open { display: flex; }
-  .mobile-menu-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.75rem 1.25rem;
-    border-bottom: 1px solid rgba(201,168,76,0.18);
-    flex-shrink: 0;
-  }
-  .mobile-menu-header img { height: 34px; object-fit: contain; }
-  .mobile-menu a {
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.88rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: rgba(245,240,230,0.82);
-    text-decoration: none;
-    padding: 0.95rem 1.5rem;
-    border-bottom: 1px solid rgba(255,255,255,0.05);
-    transition: color 0.2s, background 0.2s;
-    display: block;
-  }
-  @media (hover: hover) {
-    .mobile-menu a:hover { color: var(--light-gold); background: rgba(201,168,76,0.05); }
-  }
-  .mobile-menu-actions {
-    display: flex;
-    gap: 0.75rem;
-    padding: 1.25rem 1.5rem;
-    margin-top: auto;
-    border-top: 1px solid rgba(201,168,76,0.15);
-    flex-shrink: 0;
-  }
-  .mobile-menu-actions .mm-signin {
-    flex: 1; padding: 0.75rem 1rem; min-height: 44px;
-    background: transparent; border: 1px solid rgba(201,168,76,0.35);
-    color: var(--light-gold); font-family: 'Raleway', sans-serif;
-    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
-    text-transform: uppercase; text-decoration: none;
-    border-radius: 4px; display: flex; align-items: center; justify-content: center;
-    cursor: pointer;
-  }
-  .mobile-menu-actions .mm-begin {
-    flex: 1.6; padding: 0.75rem 1rem; min-height: 44px;
-    background: linear-gradient(135deg,#e8c876,#c9a84c); border: none;
-    color: var(--navy); font-family: 'Raleway', sans-serif;
-    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
-    text-transform: uppercase; border-radius: 4px;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer;
-  }
-  .mobile-menu-close {
-    background: none; border: none;
-    color: rgba(245,240,230,0.6); font-size: 1.5rem;
-    cursor: pointer; line-height: 1;
-    min-width: 44px; min-height: 44px;
-    display: flex; align-items: center; justify-content: center;
-    border-radius: 50%;
-  }
-
-  /* ── TABLET (≤900px) ── */
-  @media (max-width: 1100px) {
-    .meeting-layout { grid-template-columns: 1fr !important; }
-    .nav-links { display: none; }
-    .nav-cta { display: none; }
-    .nav-signin-btn { display: none; }
-    .hamburger { display: flex; }
-
-    .pricing-grid { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
-    .pricing-grid > div:nth-child(1) { order: 1; }
-    .pricing-grid > div:nth-child(2) { order: 2; }
-    .pricing-grid > div:nth-child(3) { order: 3; }
-    .usp-cards { grid-template-columns: 1fr 1fr; }
-    .safety-grid { grid-template-columns: 1fr 1fr; }
-    .personality-grid { grid-template-columns: 1fr 1fr; }
-    .steps-flow { grid-template-columns: 1fr 1fr; }
-  }
-
-  /* ── MOBILE (≤600px) ── */
-  @media (max-width: 600px) {
-    /* MEETING - First Conversation */
-    .meeting-layout { grid-template-columns: 1fr !important; gap: 1.5rem; }
-    .meeting-laptop-wrap { max-width: 100%; margin: 0 auto; }
-    .meeting-slideshow { aspect-ratio: 16/9; }
-    .laptop-screen { border-width: 4px !important; }
-    .laptop-base { height: 10px !important; }
-    .meeting-features { margin-top: 0; }
-    .meeting-feat-item { padding: 0.75rem 0.85rem; }
-    .meeting-feat-item h4 { font-size: 1rem !important; }
-    .meeting-feat-item p { font-size: 0.85rem !important; }
-
-    /* NAV */
-    nav { padding: 0.5rem 1rem; overflow: hidden; }
-    .nav-logo-inner { width: 54px !important; height: 54px !important; border-radius: 8px !important; }
-    .nav-logo-img { max-width: 48px !important; max-height: 48px !important; height: auto !important; }
-    .nav-signin-btn { display: none; }
-
-    /* HERO */
-    .hero { padding: 3.5rem 1.2rem 3rem; }
-    .hero-logo-img { width: 150px; height: 150px; }
-    .hero h1 { font-size: 2.2rem; }
-    .hero-tagline { font-size: 0.62rem; letter-spacing: 0.18em; }
-    .hero-desc { font-size: 1rem; }
-    .hero-buttons { flex-direction: column; align-items: center; gap: 0.8rem; }
-    .btn-primary, .btn-outline { width: 100%; max-width: 280px; text-align: center; }
-
-    /* SECTIONS */
-    .section { padding: 3rem 1rem; }
-    .section-title { font-size: 1.55rem; }
-    .section-sub { font-size: 0.95rem; }
-
-    /* PROFILES */
-    .profiles-grid { grid-template-columns: 1fr; gap: 1.25rem; }
-
-    /* STEPS */
-    .steps-flow { grid-template-columns: 1fr; }
-    .flow-visual { flex-direction: column; align-items: center; }
-    .flow-arrow { transform: rotate(90deg); }
-    .flow-node { width: 130px; }
-    .flow-icon-wrap { width: 52px; height: 52px; font-size: 1.2rem; }
-
-    /* PERSONALITY */
-    .personality-grid { grid-template-columns: 1fr; }
-
-    /* PRICING */
-    .pricing-grid { grid-template-columns: 1fr; max-width: 100%; }
-    .pricing-card { padding: 2rem 1.25rem; }
-    .pricing-price { font-size: 2.8rem; }
-    .pricing-addon { padding: 1.25rem; flex-direction: column; align-items: flex-start; gap: 1rem; }
-    .pricing-addon-price { text-align: left; }
-
-    /* USP */
-    .usp-cards { grid-template-columns: 1fr; }
-
-    /* SAFETY */
-    .safety-grid { grid-template-columns: 1fr 1fr; gap: 0.85rem; }
-    .safety-item { padding: 1.2rem 1rem; }
-    .safety-icon { font-size: 1.8rem; }
-
-    /* MODAL */
-    .modal { padding: 2rem 1.2rem; margin: 0.5rem; }
-    .modal-title { font-size: 1.4rem; }
-    .otp-input-group { gap: 0.3rem; }
-    .otp-box { width: 40px; height: 48px; font-size: 1.2rem; }
-    .form-row { grid-template-columns: 1fr; }
-
-    /* FOOTER */
-    footer { padding: 3rem 1.5rem 1.5rem; }
-    .footer-logo-inner { width: 160px !important; height: 160px !important; }
-    .footer-logo-img { max-width: 145px !important; max-height: 145px !important; }
-    .footer-links { gap: 1.2rem; flex-wrap: wrap; justify-content: center; }
-
-    /* TOAST */
-    .toast { right: 1rem; left: 1rem; max-width: 100%; }
-
-    /* DEMO BANNER */
-
-    .demo-banner { font-size: 0.65rem; letter-spacing: 0.1em; padding: 0.7rem; }
-
-    /* SCROLL HINT */
-    .scroll-hint { margin-top: 2.5rem; }
-  }
-
-
-  /* ── BLOOD TEST SECTION ── */
-  .bloodtest-section { background: var(--parchment); border-top: 1px solid rgba(29,82,82,0.1); }
-
-  /* Big health note cards (HIV / Privacy) */
-  .bloodtest-notes {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    margin-top: 1.75rem;
-  }
-
-  .bloodtest-note {
-    display: flex;
-    align-items: flex-start;
-    gap: 1.5rem;
-    background: #fff;
-    border: 1px solid rgba(29,82,82,0.12);
-    border-radius: 10px;
-    padding: 1.75rem 2rem;
-    transition: box-shadow 0.3s, transform 0.2s;
-  }
-
-  @media (hover: hover) {
-    .bloodtest-note:hover {
-      box-shadow: 0 8px 28px rgba(13,31,60,0.08);
-      transform: translateY(-3px);
-    }
-  }
-
-  .bloodtest-note--alert { border-left: 4px solid #dc2626; }
-  .bloodtest-note--privacy { border-left: 4px solid var(--burgundy); }
-
-  .bloodtest-note-icon { font-size: 2.5rem; flex-shrink: 0; line-height: 1; }
-
-  .bloodtest-note-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.66rem;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    border-radius: 20px;
-    padding: 0.35rem 0.9rem;
-    margin-bottom: 0.85rem;
-  }
-
-  .bloodtest-note-badge--alert { background: rgba(220,38,38,0.08); color: #dc2626; border: 1px solid rgba(220,38,38,0.25); }
-  .bloodtest-note-badge--privacy { background: rgba(29,82,82,0.08); color: var(--burgundy); border: 1px solid rgba(29,82,82,0.25); }
-
-  .bloodtest-note h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.4rem;
-    font-weight: 700;
-    color: var(--deep-brown);
-    margin: 0 0 0.5rem;
-  }
-
-  .bloodtest-note p {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1rem;
-    color: var(--text-mid);
-    line-height: 1.75;
-    margin: 0;
-  }
-
-  @media (max-width: 600px) {
-    .bloodtest-note { flex-direction: column; gap: 0.75rem; padding: 1.25rem 1.25rem; }
-    .bloodtest-note-icon { font-size: 2rem; }
-  }
-
-  /* ── VERY SMALL (≤380px) ── */
-  @media (max-width: 380px) {
-    .hero h1 { font-size: 1.85rem; }
-    .safety-grid { grid-template-columns: 1fr; }
-    .otp-box { width: 34px; height: 42px; }
-  }
-</style>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Mukta:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Gurmukhi:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/home/home.css">
 <script>
-  const supabase = window.supabase.createClient(
-    'https://xkgorkcrkignmpkjlbda.supabase.co',
-    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhrZ29ya2Nya2lnbm1wa2psYmRhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg5MjkxOTgsImV4cCI6MjA5NDUwNTE5OH0.JutL1S7keioI9zCOtQfq8iV6-LBQfPTPjctHfmYvkEo'
-  )
-
-  async function initAuthNav() {
-    try {
-      const { data: { session } } = await supabase.auth.getSession()
-      if (!session?.user) return
-
-      const user = session.user
-      const { data: profile } = await supabase
-        .from('profiles')
-        .select('full_name, onboarding_complete')
-        .eq('id', user.id)
-        .maybeSingle()
-
-      const name = profile?.full_name
-        || user.user_metadata?.full_name
-        || user.email?.split('@')[0]
-        || 'Member'
-
-      const isOnboarded = profile?.onboarding_complete
-      const profileHref = isOnboarded ? '/discover' : '/onboarding'
-      const profileLabel = isOnboarded ? 'My Profile' : 'Create Profile'
-
-      const authArea = document.getElementById('nav-auth-area')
-      if (!authArea) return
-
-      authArea.innerHTML = `
-        <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
-          <span style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--text-mid);font-style:italic;">
-            ${name}
-          </span>
-          <span style="font-family:'Raleway',sans-serif;font-size:0.55rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:0.2rem 0.65rem;background:rgba(139,105,20,0.08);border:1px solid rgba(139,105,20,0.3);color:var(--gold);border-radius:20px;">
-            Free Plan
-          </span>
-          <a href="${profileHref}" class="nav-cta" style="margin:0;text-decoration:none;">${profileLabel}</a>
-          <button onclick="handleSignOut()" style="font-family:'Raleway',sans-serif;font-size:0.6rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--sepia);background:none;border:1px solid rgba(90,110,130,0.3);border-radius:4px;cursor:pointer;padding:0.45rem 0.75rem;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--burgundy)';this.style.color='var(--burgundy)'" onmouseout="this.style.borderColor='rgba(90,110,130,0.3)';this.style.color='var(--sepia)'">
-            Sign Out
-          </button>
-        </div>
-      `
-    } catch (e) { console.warn('Auth nav error', e) }
+  // Signed in? The app stores its Supabase session in this cookie. Read only: the app
+  // itself checks the session, and /discover redirects to login or onboarding as needed.
+  function isSignedIn() {
+    return /(?:^|;\s*)sb-lslrojmffvresxtkqyle-auth-token(?:\.0)?=/.test(document.cookie)
   }
-
-  async function handleSignOut() {
-    await supabase.auth.signOut()
-    window.location.reload()
-  }
-
-  document.addEventListener('DOMContentLoaded', initAuthNav)
-
-  supabase.auth.onAuthStateChange((event) => {
-    if (event === 'SIGNED_IN' || event === 'SIGNED_OUT') initAuthNav()
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!isSignedIn()) return
+    var auth = document.getElementById('nav-auth-area')
+    if (auth) auth.innerHTML = '<div class="auth"><a href="/discover" class="nav-cta">My Profile</a></div>'
+    var signin = document.querySelector('.mm-signin')
+    if (signin) { signin.textContent = 'My Profile'; signin.setAttribute('href', '/discover') }
+    var begin = document.querySelector('.mm-begin')
+    if (begin) begin.hidden = true
   })
 </script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- Icons: Phosphor, MIT licence -->
+<svg class="sprite" aria-hidden="true"><symbol id="i-airplane-tilt" viewBox="0 0 256 256"><path d="M185.33,114.21l29.14-27.42.17-.17a32,32,0,0,0-45.26-45.26c0,.06-.11.11-.17.17L141.79,70.67l-83-30.2a8,8,0,0,0-8.39,1.86l-24,24a8,8,0,0,0,1.22,12.31l63.89,42.59L76.69,136H56a8,8,0,0,0-5.65,2.34l-24,24A8,8,0,0,0,29,175.42l36.82,14.73,14.7,36.75.06.16a8,8,0,0,0,13.18,2.47l23.87-23.88A8,8,0,0,0,120,200V179.31l14.76-14.76,42.59,63.89a8,8,0,0,0,12.31,1.22l24-24a8,8,0,0,0,1.86-8.39Zm-.07,97.23-42.59-63.88A8,8,0,0,0,136.8,144c-.27,0-.53,0-.79,0a8,8,0,0,0-5.66,2.35l-24,24A8,8,0,0,0,104,176v20.69L90.93,209.76,79.43,181A8,8,0,0,0,75,176.57l-28.74-11.5L59.32,152H80a8,8,0,0,0,5.66-2.34l24-24a8,8,0,0,0-1.22-12.32L44.56,70.74l13.5-13.49,83.22,30.26a8,8,0,0,0,8.56-2L180.78,52.6A16,16,0,0,1,203.4,75.23l-32.87,30.93a8,8,0,0,0-2,8.56l30.26,83.22Z"/></symbol><symbol id="i-bell" viewBox="0 0 256 256"><path d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"/></symbol><symbol id="i-brain" viewBox="0 0 256 256"><path d="M248,124a56.11,56.11,0,0,0-32-50.61V72a48,48,0,0,0-88-26.49A48,48,0,0,0,40,72v1.39a56,56,0,0,0,0,101.2V176a48,48,0,0,0,88,26.49A48,48,0,0,0,216,176v-1.41A56.09,56.09,0,0,0,248,124ZM88,208a32,32,0,0,1-31.81-28.56A55.87,55.87,0,0,0,64,180h8a8,8,0,0,0,0-16H64A40,40,0,0,1,50.67,86.27,8,8,0,0,0,56,78.73V72a32,32,0,0,1,64,0v68.26A47.8,47.8,0,0,0,88,128a8,8,0,0,0,0,16,32,32,0,0,1,0,64Zm104-44h-8a8,8,0,0,0,0,16h8a55.87,55.87,0,0,0,7.81-.56A32,32,0,1,1,168,144a8,8,0,0,0,0-16,47.8,47.8,0,0,0-32,12.26V72a32,32,0,0,1,64,0v6.73a8,8,0,0,0,5.33,7.54A40,40,0,0,1,192,164Zm16-52a8,8,0,0,1-8,8h-4a36,36,0,0,1-36-36V80a8,8,0,0,1,16,0v4a20,20,0,0,0,20,20h4A8,8,0,0,1,208,112ZM60,120H56a8,8,0,0,1,0-16h4A20,20,0,0,0,80,84V80a8,8,0,0,1,16,0v4A36,36,0,0,1,60,120Z"/></symbol><symbol id="i-calendar-blank" viewBox="0 0 256 256"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"/></symbol><symbol id="i-camera" viewBox="0 0 256 256"><path d="M208,56H180.28L166.65,35.56A8,8,0,0,0,160,32H96a8,8,0,0,0-6.65,3.56L75.71,56H48A24,24,0,0,0,24,80V192a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V80A24,24,0,0,0,208,56Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H80a8,8,0,0,0,6.66-3.56L100.28,48h55.43l13.63,20.44A8,8,0,0,0,176,72h32a8,8,0,0,1,8,8ZM128,88a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,88Zm0,72a28,28,0,1,1,28-28A28,28,0,0,1,128,160Z"/></symbol><symbol id="i-device-mobile" viewBox="0 0 256 256"><path d="M176,16H80A24,24,0,0,0,56,40V216a24,24,0,0,0,24,24h96a24,24,0,0,0,24-24V40A24,24,0,0,0,176,16ZM72,64H184V192H72Zm8-32h96a8,8,0,0,1,8,8v8H72V40A8,8,0,0,1,80,32Zm96,192H80a8,8,0,0,1-8-8v-8H184v8A8,8,0,0,1,176,224Z"/></symbol><symbol id="i-device-mobile-slash" viewBox="0 0 256 256"><path d="M213.92,210.62l-160-176A8,8,0,1,0,42.08,45.38L56,60.69V216a24,24,0,0,0,24,24h96a24,24,0,0,0,23.82-21.11l2.26,2.49a8,8,0,1,0,11.84-10.76ZM184,216a8,8,0,0,1-8,8H80a8,8,0,0,1-8-8V78.29l112,123.2ZM68.7,24a8,8,0,0,1,8-8H176a24,24,0,0,1,24,24V150.83a8,8,0,1,1-16,0V40a8,8,0,0,0-8-8H76.7A8,8,0,0,1,68.7,24Z"/></symbol><symbol id="i-diamond" viewBox="0 0 256 256"><path d="M235.33,116.72,139.28,20.66a16,16,0,0,0-22.56,0l-96,96.06a16,16,0,0,0,0,22.56l96.05,96.06h0a16,16,0,0,0,22.56,0l96.05-96.06a16,16,0,0,0,0-22.56ZM128,224h0L32,128,128,32,224,128Z"/></symbol><symbol id="i-drop" viewBox="0 0 256 256"><path d="M174,47.75a254.19,254.19,0,0,0-41.45-38.3,8,8,0,0,0-9.18,0A254.19,254.19,0,0,0,82,47.75C54.51,79.32,40,112.6,40,144a88,88,0,0,0,176,0C216,112.6,201.49,79.32,174,47.75ZM128,216a72.08,72.08,0,0,1-72-72c0-57.23,55.47-105,72-118,16.53,13,72,60.75,72,118A72.08,72.08,0,0,1,128,216Zm55.89-62.66a57.6,57.6,0,0,1-46.56,46.55A8.75,8.75,0,0,1,136,200a8,8,0,0,1-1.32-15.89c16.57-2.79,30.63-16.85,33.44-33.45a8,8,0,0,1,15.78,2.68Z"/></symbol><symbol id="i-eye" viewBox="0 0 256 256"><path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/></symbol><symbol id="i-film-slate" viewBox="0 0 256 256"><path d="M216,104H102.09L210,75.51a8,8,0,0,0,5.68-9.84l-8.16-30a15.93,15.93,0,0,0-19.42-11.13L35.81,64.74a15.75,15.75,0,0,0-9.7,7.4,15.51,15.51,0,0,0-1.55,12L32,111.56c0,.14,0,.29,0,.44v88a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V112A8,8,0,0,0,216,104ZM192.16,40l6,22.07-22.62,6L147.42,51.83Zm-66.69,17.6,28.12,16.24-36.94,9.75L88.53,67.37Zm-79.4,44.62-6-22.08,26.5-7L94.69,89.4ZM208,200H48V120H208v80Z"/></symbol><symbol id="i-fork-knife" viewBox="0 0 256 256"><path d="M72,88V40a8,8,0,0,1,16,0V88a8,8,0,0,1-16,0ZM216,40V224a8,8,0,0,1-16,0V176H152a8,8,0,0,1-8-8,268.75,268.75,0,0,1,7.22-56.88c9.78-40.49,28.32-67.63,53.63-78.47A8,8,0,0,1,216,40ZM200,53.9c-32.17,24.57-38.47,84.42-39.7,106.1H200ZM119.89,38.69a8,8,0,1,0-15.78,2.63L112,88.63a32,32,0,0,1-64,0l7.88-47.31a8,8,0,1,0-15.78-2.63l-8,48A8.17,8.17,0,0,0,32,88a48.07,48.07,0,0,0,40,47.32V224a8,8,0,0,0,16,0V135.32A48.07,48.07,0,0,0,128,88a8.17,8.17,0,0,0-.11-1.31Z"/></symbol><symbol id="i-gift" viewBox="0 0 256 256"><path d="M216,72H180.92c.39-.33.79-.65,1.17-1A29.53,29.53,0,0,0,192,49.57,32.62,32.62,0,0,0,158.44,16,29.53,29.53,0,0,0,137,25.91a54.94,54.94,0,0,0-9,14.48,54.94,54.94,0,0,0-9-14.48A29.53,29.53,0,0,0,97.56,16,32.62,32.62,0,0,0,64,49.57,29.53,29.53,0,0,0,73.91,71c.38.33.78.65,1.17,1H40A16,16,0,0,0,24,88v32a16,16,0,0,0,16,16v64a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V136a16,16,0,0,0,16-16V88A16,16,0,0,0,216,72ZM149,36.51a13.69,13.69,0,0,1,10-4.5h.49A16.62,16.62,0,0,1,176,49.08a13.69,13.69,0,0,1-4.5,10c-9.49,8.4-25.24,11.36-35,12.4C137.7,60.89,141,45.5,149,36.51Zm-64.09.36A16.63,16.63,0,0,1,96.59,32h.49a13.69,13.69,0,0,1,10,4.5c8.39,9.48,11.35,25.2,12.39,34.92-9.72-1-25.44-4-34.92-12.39a13.69,13.69,0,0,1-4.5-10A16.6,16.6,0,0,1,84.87,36.87ZM40,88h80v32H40Zm16,48h64v64H56Zm144,64H136V136h64Zm16-80H136V88h80v32Z"/></symbol><symbol id="i-graduation-cap" viewBox="0 0 256 256"><path d="M251.76,88.94l-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V240a8,8,0,0,0,16,0V199.51a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12ZM128,200c-43.27,0-68.72-21.14-80-33.71V126.4l76.24,40.66a8,8,0,0,0,7.52,0L176,143.47v46.34C163.4,195.69,147.52,200,128,200Zm80-33.75a97.83,97.83,0,0,1-16,14.25V134.93l16-8.53ZM188,118.94l-.22-.13-56-29.87a8,8,0,0,0-7.52,14.12L171,128l-43,22.93L25,96,128,41.07,231,96Z"/></symbol><symbol id="i-hands-praying" viewBox="0 0 256 256"><path d="M235.32,180l-36.24-36.25L162.62,23.46A21.76,21.76,0,0,0,128,12.93,21.76,21.76,0,0,0,93.38,23.46L56.92,143.76,20.68,180a16,16,0,0,0,0,22.62l32.69,32.69a16,16,0,0,0,22.63,0L124.28,187a40.68,40.68,0,0,0,3.72-4.29,40.68,40.68,0,0,0,3.72,4.29L180,235.32a16,16,0,0,0,22.63,0l32.69-32.69A16,16,0,0,0,235.32,180ZM64.68,224,32,191.32l12.69-12.69,32.69,32.69ZM120,158.75a23.85,23.85,0,0,1-7,17L88.68,200,56,167.32l13.65-13.66a8,8,0,0,0,2-3.34l37-122.22A5.78,5.78,0,0,1,120,29.78Zm23,17a23.85,23.85,0,0,1-7-17v-129a5.78,5.78,0,0,1,11.31-1.68l37,122.22a8,8,0,0,0,2,3.34l14.49,14.49-33.4,32ZM191.32,224l-12.56-12.57,33.39-32L224,191.32Z"/></symbol><symbol id="i-handshake" viewBox="0 0 256 256"><path d="M254.3,107.91,228.78,56.85a16,16,0,0,0-21.47-7.15L182.44,62.13,130.05,48.27a8.14,8.14,0,0,0-4.1,0L73.56,62.13,48.69,49.7a16,16,0,0,0-21.47,7.15L1.7,107.9a16,16,0,0,0,7.15,21.47l27,13.51,55.49,39.63a8.06,8.06,0,0,0,2.71,1.25l64,16a8,8,0,0,0,7.6-2.1l55.07-55.08,26.42-13.21a16,16,0,0,0,7.15-21.46Zm-54.89,33.37L165,113.72a8,8,0,0,0-10.68.61C136.51,132.27,116.66,130,104,122L147.24,80h31.81l27.21,54.41ZM41.53,64,62,74.22,36.43,125.27,16,115.06Zm116,119.13L99.42,168.61l-49.2-35.14,28-56L128,64.28l9.8,2.59-45,43.68-.08.09a16,16,0,0,0,2.72,24.81c20.56,13.13,45.37,11,64.91-5L188,152.66Zm62-57.87-25.52-51L214.47,64,240,115.06Zm-87.75,92.67a8,8,0,0,1-7.75,6.06,8.13,8.13,0,0,1-1.95-.24L80.41,213.33a7.89,7.89,0,0,1-2.71-1.25L51.35,193.26a8,8,0,0,1,9.3-13l25.11,17.94L126,208.24A8,8,0,0,1,131.82,217.94Z"/></symbol><symbol id="i-heart" viewBox="0 0 256 256"><path d="M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z"/></symbol><symbol id="i-house" viewBox="0 0 256 256"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></symbol><symbol id="i-identification-card" viewBox="0 0 256 256"><path d="M200,112a8,8,0,0,1-8,8H152a8,8,0,0,1,0-16h40A8,8,0,0,1,200,112Zm-8,24H152a8,8,0,0,0,0,16h40a8,8,0,0,0,0-16Zm40-80V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56ZM216,200V56H40V200H216Zm-80.26-34a8,8,0,1,1-15.5,4c-2.63-10.26-13.06-18-24.25-18s-21.61,7.74-24.25,18a8,8,0,1,1-15.5-4,39.84,39.84,0,0,1,17.19-23.34,32,32,0,1,1,45.12,0A39.76,39.76,0,0,1,135.75,166ZM96,136a16,16,0,1,0-16-16A16,16,0,0,0,96,136Z"/></symbol><symbol id="i-image" viewBox="0 0 256 256"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V158.75l-26.07-26.06a16,16,0,0,0-22.63,0l-20,20-44-44a16,16,0,0,0-22.62,0L40,149.37V56ZM40,172l52-52,80,80H40Zm176,28H194.63l-36-36,20-20L216,181.38V200ZM144,100a12,12,0,1,1,12,12A12,12,0,0,1,144,100Z"/></symbol><symbol id="i-lock" viewBox="0 0 256 256"><path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Zm-68-56a12,12,0,1,1-12-12A12,12,0,0,1,140,152Z"/></symbol><symbol id="i-lock-key" viewBox="0 0 256 256"><path d="M128,112a28,28,0,0,0-8,54.83V184a8,8,0,0,0,16,0V166.83A28,28,0,0,0,128,112Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,128,152Zm80-72H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></symbol><symbol id="i-magnifying-glass" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol><symbol id="i-map-pin" viewBox="0 0 256 256"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></symbol><symbol id="i-microphone" viewBox="0 0 256 256"><path d="M128,176a48.05,48.05,0,0,0,48-48V64a48,48,0,0,0-96,0v64A48.05,48.05,0,0,0,128,176ZM96,64a32,32,0,0,1,64,0v64a32,32,0,0,1-64,0Zm40,143.6V240a8,8,0,0,1-16,0V207.6A80.11,80.11,0,0,1,48,128a8,8,0,0,1,16,0,64,64,0,0,0,128,0,8,8,0,0,1,16,0A80.11,80.11,0,0,1,136,207.6Z"/></symbol><symbol id="i-note-pencil" viewBox="0 0 256 256"><path d="M229.66,58.34l-32-32a8,8,0,0,0-11.32,0l-96,96A8,8,0,0,0,88,128v32a8,8,0,0,0,8,8h32a8,8,0,0,0,5.66-2.34l96-96A8,8,0,0,0,229.66,58.34ZM124.69,152H104V131.31l64-64L188.69,88ZM200,76.69,179.31,56,192,43.31,212.69,64ZM224,128v80a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32h80a8,8,0,0,1,0,16H48V208H208V128a8,8,0,0,1,16,0Z"/></symbol><symbol id="i-prohibit" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm88,104a87.56,87.56,0,0,1-20.41,56.28L71.72,60.4A88,88,0,0,1,216,128ZM40,128A87.56,87.56,0,0,1,60.41,71.72L184.28,195.6A88,88,0,0,1,40,128Z"/></symbol><symbol id="i-robot" viewBox="0 0 256 256"><path d="M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48Zm16,144a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V80A16,16,0,0,1,56,64H200a16,16,0,0,1,16,16Zm-52-56H92a28,28,0,0,0,0,56h72a28,28,0,0,0,0-56Zm-24,16v24H116V152ZM80,164a12,12,0,0,1,12-12h8v24H92A12,12,0,0,1,80,164Zm84,12h-8V152h8a12,12,0,0,1,0,24ZM72,108a12,12,0,1,1,12,12A12,12,0,0,1,72,108Zm88,0a12,12,0,1,1,12,12A12,12,0,0,1,160,108Z"/></symbol><symbol id="i-shield-check" viewBox="0 0 256 256"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></symbol><symbol id="i-star" viewBox="0 0 256 256"><path d="M239.18,97.26A16.38,16.38,0,0,0,224.92,86l-59-4.76L143.14,26.15a16.36,16.36,0,0,0-30.27,0L90.11,81.23,31.08,86a16.46,16.46,0,0,0-9.37,28.86l45,38.83L53,211.75a16.38,16.38,0,0,0,24.5,17.82L128,198.49l50.53,31.08A16.4,16.4,0,0,0,203,211.75l-13.76-58.07,45-38.83A16.43,16.43,0,0,0,239.18,97.26Zm-15.34,5.47-48.7,42a8,8,0,0,0-2.56,7.91l14.88,62.8a.37.37,0,0,1-.17.48c-.18.14-.23.11-.38,0l-54.72-33.65a8,8,0,0,0-8.38,0L69.09,215.94c-.15.09-.19.12-.38,0a.37.37,0,0,1-.17-.48l14.88-62.8a8,8,0,0,0-2.56-7.91l-48.7-42c-.12-.1-.23-.19-.13-.5s.18-.27.33-.29l63.92-5.16A8,8,0,0,0,103,91.86l24.62-59.61c.08-.17.11-.25.35-.25s.27.08.35.25L153,91.86a8,8,0,0,0,6.75,4.92l63.92,5.16c.15,0,.24,0,.33.29S224,102.63,223.84,102.73Z"/></symbol><symbol id="i-video-camera" viewBox="0 0 256 256"><path d="M251.77,73a8,8,0,0,0-8.21.39L208,97.05V72a16,16,0,0,0-16-16H32A16,16,0,0,0,16,72V184a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V159l35.56,23.71A8,8,0,0,0,248,184a8,8,0,0,0,8-8V80A8,8,0,0,0,251.77,73ZM192,184H32V72H192V184Zm48-22.95-32-21.33V116.28L240,95Z"/></symbol><symbol id="i-warning" viewBox="0 0 256 256"><path d="M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z"/></symbol><symbol id="i-youtube-logo" viewBox="0 0 256 256"><path d="M164.44,121.34l-48-32A8,8,0,0,0,104,96v64a8,8,0,0,0,12.44,6.66l48-32a8,8,0,0,0,0-13.32ZM120,145.05V111l25.58,17ZM234.33,69.52a24,24,0,0,0-14.49-16.4C185.56,39.88,131,40,128,40s-57.56-.12-91.84,13.12a24,24,0,0,0-14.49,16.4C19.08,79.5,16,97.74,16,128s3.08,48.5,5.67,58.48a24,24,0,0,0,14.49,16.41C69,215.56,120.4,216,127.34,216h1.32c6.94,0,58.37-.44,91.18-13.11a24,24,0,0,0,14.49-16.41c2.59-10,5.67-28.22,5.67-58.48S236.92,79.5,234.33,69.52Zm-15.49,113a8,8,0,0,1-4.77,5.49c-31.65,12.22-85.48,12-86,12H128c-.54,0-54.33.2-86-12a8,8,0,0,1-4.77-5.49C34.8,173.39,32,156.57,32,128s2.8-45.39,5.16-54.47A8,8,0,0,1,41.93,68c30.52-11.79,81.66-12,85.85-12h.27c.54,0,54.38-.18,86,12a8,8,0,0,1,4.77,5.49C221.2,82.61,224,99.43,224,128S221.2,173.39,218.84,182.47Z"/></symbol></svg>
 
-<div id="cursor-glow" aria-hidden style="position:fixed;inset:0;pointer-events:none;z-index:40;mix-blend-mode:screen;"></div>
-<script>
-(function () {
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var isDesktop = window.matchMedia('(min-width: 601px)').matches;
-  if (reduceMotion || !isDesktop) return;
 
-  var el = document.getElementById('cursor-glow');
-  var frame = null, x = window.innerWidth / 2, y = window.innerHeight / 3;
-
-  function paint() {
-    el.style.background = 'radial-gradient(90px circle at ' + x + 'px ' + y + 'px, rgba(255,255,255,1) 0%, rgba(255,221,120,0.85) 15%, rgba(255,183,51,0.35) 40%, transparent 65%)';
-    frame = null;
-  }
-
-  paint();
-  window.addEventListener('mousemove', function (e) {
-    x = e.clientX; y = e.clientY;
-    if (!frame) frame = requestAnimationFrame(paint);
-  });
-  document.addEventListener('mouseleave', function () { el.style.background = 'none'; });
-})();
-</script>
 
 <!-- NAV -->
 <nav>
   <div class="nav-logo">
     <div class="nav-logo-inner">
-      <img src="/arrangemarriage-logo.png" alt="Arrange Marriage" class="nav-logo-img" />
+      <img src="/home/logo.webp" alt="Arrange Marriage" class="nav-logo-img" />
     </div>
   </div>
   <ul class="nav-links">
@@ -2527,8 +104,8 @@
     <li><a href="/blog">Blog</a></li>
     <li><a href="/contact">Contact</a></li>
   </ul>
-  <div id="nav-auth-area" style="flex-shrink:0;padding-right:0.5rem;">
-    <div style="display:flex;align-items:center;gap:0.75rem;">
+  <div id="nav-auth-area">
+    <div>
       <a href="/login" class="nav-signin-btn">Sign In</a>
       <button class="nav-cta" onclick="openModal()">Begin Journey</button>
     </div>
@@ -2541,8 +118,8 @@
 <!-- MOBILE MENU -->
 <div class="mobile-menu" id="mobileMenu">
   <div class="mobile-menu-header">
-    <div style="background:#fff;border:2px solid #111;border-radius:8px;width:56px;height:56px;display:inline-flex;align-items:center;justify-content:center;">
-      <img src="/arrangemarriage-logo.png" alt="Arrange Marriage" style="max-width:50px;max-height:50px;width:auto;height:auto;object-fit:contain;display:block;" />
+    <div>
+      <img src="/home/logo.webp" alt="Arrange Marriage" />
     </div>
     <button class="mobile-menu-close" onclick="toggleMenu()">×</button>
   </div>
@@ -2562,23 +139,24 @@
 </div>
 
 <!-- HERO -->
-<header class="hero">
+<header class="hero" id="main">
 
   <div class="hero-sparks" aria-hidden="true">
-    <span style="left:6%;  font-size:13px; --d:13s; --delay:0s;">✦</span>
-    <span style="left:18%; font-size:9px;  --d:17s; --delay:4s;">✦</span>
-    <span style="left:33%; font-size:11px; --d:15s; --delay:8s;">✦</span>
-    <span style="left:52%; font-size:8px;  --d:19s; --delay:2s;">✦</span>
-    <span style="left:68%; font-size:12px; --d:14s; --delay:6s;">✦</span>
-    <span style="left:81%; font-size:9px;  --d:18s; --delay:10s;">✦</span>
-    <span style="left:93%; font-size:11px; --d:16s; --delay:3s;">✦</span>
+    <span>✦</span>
+    <span>✦</span>
+    <span>✦</span>
+    <span>✦</span>
+    <span>✦</span>
+    <span>✦</span>
+    <span>✦</span>
   </div>
 
-  <p id="lang-cycle" style="font-family:'Noto Sans Devanagari',sans-serif;font-size:clamp(1.4rem,4vw,2.2rem);color:var(--rose);font-weight:700;margin-bottom:0.5rem;letter-spacing:0.02em;animation:fadeUp 1.2s ease 0.1s both;transition:opacity 0.6s ease;">आपका जीवनसाथी यहाँ है</p>
+  <div class="hero-copy">
+  <p id="lang-cycle">आपका जीवनसाथी यहाँ है</p>
   <h1>Find Your <em>Perfect Match</em></h1>
 
-  <p class="hero-tagline">✦ आवाज़ पहले · व्यक्तित्व पहले · गोपनीयता पहले ✦</p>
-  <p class="hero-tagline" style="font-size:0.7rem;margin-top:-1rem;margin-bottom:2rem;">✦ Voice First · Personality First · Privacy First ✦</p>
+  <p class="hero-tagline">आवाज़ पहले · व्यक्तित्व पहले · गोपनीयता पहले</p>
+  <p class="hero-tagline">Voice First · Personality First · Privacy First</p>
 
   <div class="hero-divider">
     <div class="ornament-line"></div>
@@ -2587,22 +165,28 @@
   </div>
 
   <p class="hero-desc">
-    Arrange Marriage — भारत का सबसे विश्वसनीय विवाह मंच। यहाँ पहले आवाज़ सुनें, व्यक्तित्व जानें, और फिर तस्वीर देखें।<br><span style="font-family:'Raleway',sans-serif;font-size:0.9rem;color:var(--sepia);">India's privacy-first matrimony platform — hear their voice, know their heart, then reveal their face.</span>
+    Arrange Marriage — भारत का सबसे विश्वसनीय विवाह मंच। यहाँ पहले आवाज़ सुनें, व्यक्तित्व जानें, और फिर तस्वीर देखें।<br><span>India's privacy-first matrimony platform — hear their voice, know their heart, then reveal their face.</span>
   </p>
 
   <div class="hero-buttons">
     <button class="btn-primary" onclick="openModal()">Start Your Journey</button>
     <a href="#demo" class="btn-outline">Browse Profiles</a>
   </div>
+  </div>
 
+  <div class="antarpat">
+    <div class="antarpat-behind"><img src="/home/meeting3.webp" alt="South Indian video call"></div>
+    <div class="antarpat-cloth"><img class="antarpat-still" src="/home/curtain.webp" alt=""></div>
+    <div class="antarpat-rod" aria-hidden="true"></div>
+  </div>
 </header>
 
 <!-- DEMO PROFILES -->
 <section class="section demo-section" id="demo">
   <div class="demo-banner">
-    ✦ Guest Mode — Browse without signing up. Interactions require registration. ✦
+    Guest Mode — Browse without signing up. Interactions require registration.
   </div>
-  <div class="section-inner" style="padding-top: 3rem;">
+  <div class="section-inner">
     <div class="section-header reveal">
       <span class="section-label">Real Connections Await</span>
       <h2 class="section-title">Meet Our <em>Members</em></h2>
@@ -2615,37 +199,37 @@
       <!-- Profile 1 -->
       <div class="profile-card reveal">
         <div class="profile-card-top oliver-card-top">
-          <div class="reveal-locked">🔒 Face Hidden</div>
-          <div class="oliver-bg-img" style="position:absolute;inset:0;overflow:hidden;border-radius:0;">
-            <img src="/members/arjun-s.jpg" alt="Arjun S." style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;" />
+          <div class="reveal-locked"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg> Face Hidden</div>
+          <div class="oliver-bg-img">
+            <img src="/home/arjun-s.webp" loading="lazy" alt="Arjun S." />
           </div>
-          <div class="profile-avatar" style="position:relative;z-index:2;border-color:rgba(201,168,76,0.8);">
+          <div class="profile-avatar">
             <svg class="avatar-silhouette" viewBox="0 0 60 80" fill="none">
               <ellipse cx="30" cy="22" rx="14" ry="15" fill="#f4f1eb"/>
               <path d="M8 75 Q8 48 30 46 Q52 48 52 75" fill="#f4f1eb"/>
             </svg>
           </div>
-          <div class="profile-name" style="position:relative;z-index:2;">Arjun S.</div>
-          <div class="profile-meta" style="position:relative;z-index:2;">28 · Mumbai, Maharashtra · Software Engineer</div>
+          <div class="profile-name">Arjun S.</div>
+          <div class="profile-meta">28 · Mumbai, Maharashtra · Software Engineer</div>
         </div>
         <div class="profile-card-body">
           <div class="profile-fields-grid">
-            <div class="profile-field"><span class="field-icon">🕉️</span><span class="field-value">Hindu · Brahmin</span></div>
-            <div class="profile-field"><span class="field-icon">💍</span><span class="field-value">Never Married</span></div>
-            <div class="profile-field"><span class="field-icon">🎓</span><span class="field-value">IIT Bombay, B.Tech</span></div>
-            <div class="profile-field"><span class="field-icon">💝</span><span class="field-value">Life Partner</span></div>
-            <div class="profile-field"><span class="field-icon">📍</span><span class="field-value">Pune, Maharashtra</span></div>
-            <div class="profile-field"><span class="field-icon">🏠</span><span class="field-value">Mumbai, Maharashtra</span></div>
-            <div class="profile-field-full"><span class="field-icon">❤️</span><span class="field-value">Cricket · Biryani · Mountains</span></div>
+            <div class="profile-field"><span class="field-icon"><svg class="ic" aria-hidden="true"><use href="#i-hands-praying"/></svg></span><span class="field-value">Hindu · Brahmin</span></div>
+            <div class="profile-field"><span class="field-icon"><svg class="ic" aria-hidden="true"><use href="#i-diamond"/></svg></span><span class="field-value">Never Married</span></div>
+            <div class="profile-field"><span class="field-icon"><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg></span><span class="field-value">IIT Bombay, B.Tech</span></div>
+            <div class="profile-field"><span class="field-icon"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg></span><span class="field-value">Life Partner</span></div>
+            <div class="profile-field"><span class="field-icon"><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg></span><span class="field-value">Pune, Maharashtra</span></div>
+            <div class="profile-field"><span class="field-icon"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg></span><span class="field-value">Mumbai, Maharashtra</span></div>
+            <div class="profile-field-full"><span class="field-icon"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></span><span class="field-value">Cricket · Biryani · Mountains</span></div>
           </div>
-          <button class="profile-voice-btn" onclick="showToast('🎙️ Playing voice introduction...', 'Arjun speaks about his love for cricket, travel and family values.')">
+          <button class="profile-voice-btn" onclick="showToast('Playing voice introduction...', 'Arjun speaks about his love for cricket, travel and family values.')">
             <div class="voice-wave">
               <span></span><span></span><span></span><span></span><span></span>
             </div>
             Listen to Voice Intro
           </button>
-          <button class="photo-reveal-btn" onclick="showToast('📸 Reveal Request Sent!', 'Arjun has been notified you\'d like to see his photo.')">
-            👁 Request Photo Reveal
+          <button class="photo-reveal-btn" onclick="showToast('Reveal Request Sent!', 'Arjun has been notified you\'d like to see his photo.')">
+            <svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg> Request Photo Reveal
           </button>
         </div>
       </div>
@@ -2653,38 +237,38 @@
       <!-- Profile 2 -->
       <div class="profile-card reveal">
         <div class="profile-card-top oliver-card-top">
-          <div class="reveal-locked">🔒 Face Hidden</div>
-          <div style="position:absolute;inset:0;overflow:hidden;">
-            <img src="/members/priya-m.jpg" alt="Priya M." style="width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;" />
+          <div class="reveal-locked"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg> Face Hidden</div>
+          <div>
+            <img src="/home/priya-m.webp" loading="lazy" alt="Priya M." />
           </div>
-          <div class="profile-avatar" style="position:relative;z-index:2;border-color:rgba(201,168,76,0.8);">
+          <div class="profile-avatar">
             <svg class="avatar-silhouette" viewBox="0 0 60 80" fill="none">
               <ellipse cx="30" cy="20" rx="12" ry="14" fill="#f4f1eb"/>
               <path d="M10 75 Q10 46 30 44 Q50 46 50 75" fill="#f4f1eb"/>
               <path d="M18 18 Q20 8 30 8 Q42 10 42 20" fill="none" stroke="#f4f1eb" stroke-width="3"/>
             </svg>
           </div>
-          <div class="profile-name" style="position:relative;z-index:2;">Priya M.</div>
-          <div class="profile-meta" style="position:relative;z-index:2;">26 · Delhi, NCR · Doctor</div>
+          <div class="profile-name">Priya M.</div>
+          <div class="profile-meta">26 · Delhi, NCR · Doctor</div>
         </div>
         <div class="profile-card-body">
           <div class="profile-fields-grid">
-            <div class="profile-field"><span class="field-icon">🕉️</span><span class="field-value">Buddhist · Theravada</span></div>
-            <div class="profile-field"><span class="field-icon">💍</span><span class="field-value">Never Married</span></div>
-            <div class="profile-field"><span class="field-icon">🎓</span><span class="field-value">AIIMS Delhi, MBBS</span></div>
-            <div class="profile-field"><span class="field-icon">💝</span><span class="field-value">Soulful Connection</span></div>
-            <div class="profile-field"><span class="field-icon">📍</span><span class="field-value">Jaipur, Rajasthan</span></div>
-            <div class="profile-field"><span class="field-icon">🏠</span><span class="field-value">Delhi, NCR</span></div>
-            <div class="profile-field-full"><span class="field-icon">❤️</span><span class="field-value">Bharatanatyam · Travel · Chai</span></div>
+            <div class="profile-field"><span class="field-icon"><svg class="ic" aria-hidden="true"><use href="#i-hands-praying"/></svg></span><span class="field-value">Buddhist · Theravada</span></div>
+            <div class="profile-field"><span class="field-icon"><svg class="ic" aria-hidden="true"><use href="#i-diamond"/></svg></span><span class="field-value">Never Married</span></div>
+            <div class="profile-field"><span class="field-icon"><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg></span><span class="field-value">AIIMS Delhi, MBBS</span></div>
+            <div class="profile-field"><span class="field-icon"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg></span><span class="field-value">Soulful Connection</span></div>
+            <div class="profile-field"><span class="field-icon"><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg></span><span class="field-value">Jaipur, Rajasthan</span></div>
+            <div class="profile-field"><span class="field-icon"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg></span><span class="field-value">Delhi, NCR</span></div>
+            <div class="profile-field-full"><span class="field-icon"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></span><span class="field-value">Bharatanatyam · Travel · Chai</span></div>
           </div>
-          <button class="profile-voice-btn" onclick="showToast('🎙️ Playing voice introduction...', 'Priya shares her passion for medicine, family values and classical dance.')">
+          <button class="profile-voice-btn" onclick="showToast('Playing voice introduction...', 'Priya shares her passion for medicine, family values and classical dance.')">
             <div class="voice-wave">
               <span></span><span></span><span></span><span></span><span></span>
             </div>
             Listen to Voice Intro
           </button>
-          <button class="photo-reveal-btn" onclick="showToast('📸 Reveal Request Sent!', 'Priya has been notified you\'d like to see her photo.')">
-            👁 Request Photo Reveal
+          <button class="photo-reveal-btn" onclick="showToast('Reveal Request Sent!', 'Priya has been notified you\'d like to see her photo.')">
+            <svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg> Request Photo Reveal
           </button>
         </div>
       </div>
@@ -2692,28 +276,28 @@
       <!-- Profile 3 -->
       <div class="profile-card reveal">
         <div class="profile-card-top oliver-card-top james-card-top">
-          <div class="reveal-locked">🔒 Face Hidden</div>
-          <div class="profile-name" style="position:relative;z-index:2;color:#f5efe0;">Rahul K.</div>
-          <div class="profile-meta" style="position:relative;z-index:2;">30 · Bengaluru, Karnataka · Architect</div>
+          <div class="reveal-locked"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg> Face Hidden</div>
+          <div class="profile-name">Rahul K.</div>
+          <div class="profile-meta">30 · Bengaluru, Karnataka · Architect</div>
         </div>
         <div class="profile-card-body">
           <div class="profile-fields-grid">
-            <div class="profile-field"><span class="field-icon">🕉️</span><span class="field-value">Christian · Catholic</span></div>
-            <div class="profile-field"><span class="field-icon">💍</span><span class="field-value">Never Married</span></div>
-            <div class="profile-field"><span class="field-icon">🎓</span><span class="field-value">NIT Surathkal, B.Arch</span></div>
-            <div class="profile-field"><span class="field-icon">💝</span><span class="field-value">Marriage</span></div>
-            <div class="profile-field"><span class="field-icon">📍</span><span class="field-value">Mangalore, Karnataka</span></div>
-            <div class="profile-field"><span class="field-icon">🏠</span><span class="field-value">Bengaluru, Karnataka</span></div>
-            <div class="profile-field-full"><span class="field-icon">❤️</span><span class="field-value">Yoga · Carnatic Music · Filter Coffee</span></div>
+            <div class="profile-field"><span class="field-icon"><svg class="ic" aria-hidden="true"><use href="#i-hands-praying"/></svg></span><span class="field-value">Christian · Catholic</span></div>
+            <div class="profile-field"><span class="field-icon"><svg class="ic" aria-hidden="true"><use href="#i-diamond"/></svg></span><span class="field-value">Never Married</span></div>
+            <div class="profile-field"><span class="field-icon"><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg></span><span class="field-value">NIT Surathkal, B.Arch</span></div>
+            <div class="profile-field"><span class="field-icon"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg></span><span class="field-value">Marriage</span></div>
+            <div class="profile-field"><span class="field-icon"><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg></span><span class="field-value">Mangalore, Karnataka</span></div>
+            <div class="profile-field"><span class="field-icon"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg></span><span class="field-value">Bengaluru, Karnataka</span></div>
+            <div class="profile-field-full"><span class="field-icon"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></span><span class="field-value">Yoga · Carnatic Music · Filter Coffee</span></div>
           </div>
-          <button class="profile-voice-btn" onclick="showToast('🎙️ Playing voice introduction...', 'Rahul speaks about architecture, Carnatic music and his love for South Indian culture.')">
+          <button class="profile-voice-btn" onclick="showToast('Playing voice introduction...', 'Rahul speaks about architecture, Carnatic music and his love for South Indian culture.')">
             <div class="voice-wave">
               <span></span><span></span><span></span><span></span><span></span>
             </div>
             Listen to Voice Intro
           </button>
-          <button class="photo-reveal-btn" onclick="showToast('📸 Reveal Request Sent!', 'Rahul has been notified you\'d like to see his photo.')">
-            👁 Request Photo Reveal
+          <button class="photo-reveal-btn" onclick="showToast('Reveal Request Sent!', 'Rahul has been notified you\'d like to see his photo.')">
+            <svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg> Request Photo Reveal
           </button>
         </div>
       </div>
@@ -2722,35 +306,35 @@
       <!-- Profile 4 -->
       <div class="profile-card reveal">
         <div class="profile-card-top oliver-card-top sophie-card-top">
-          <div class="reveal-locked">🔒 Face Hidden</div>
-          <div class="profile-name" style="position:relative;z-index:2;color:#f5efe0;">Ananya P.</div>
-          <div class="profile-meta" style="position:relative;z-index:2;">27 · Chennai, Tamil Nadu · Teacher</div>
+          <div class="reveal-locked"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg> Face Hidden</div>
+          <div class="profile-name">Ananya P.</div>
+          <div class="profile-meta">27 · Chennai, Tamil Nadu · Teacher</div>
         </div>
         <div class="profile-card-body">
           <div class="profile-fields-grid">
-            <div class="profile-field"><span class="field-icon">🕉️</span><span class="field-value">Jain · Digambar</span></div>
-            <div class="profile-field"><span class="field-icon">💍</span><span class="field-value">Never Married</span></div>
-            <div class="profile-field"><span class="field-icon">🎓</span><span class="field-value">University of Madras, B.Ed</span></div>
-            <div class="profile-field"><span class="field-icon">💝</span><span class="field-value">Long-term Partnership</span></div>
-            <div class="profile-field"><span class="field-icon">📍</span><span class="field-value">Madurai, Tamil Nadu</span></div>
-            <div class="profile-field"><span class="field-icon">🏠</span><span class="field-value">Chennai, Tamil Nadu</span></div>
-            <div class="profile-field-full"><span class="field-icon">❤️</span><span class="field-value">Kolam · Cooking · Tamil Cinema</span></div>
+            <div class="profile-field"><span class="field-icon"><svg class="ic" aria-hidden="true"><use href="#i-hands-praying"/></svg></span><span class="field-value">Jain · Digambar</span></div>
+            <div class="profile-field"><span class="field-icon"><svg class="ic" aria-hidden="true"><use href="#i-diamond"/></svg></span><span class="field-value">Never Married</span></div>
+            <div class="profile-field"><span class="field-icon"><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg></span><span class="field-value">University of Madras, B.Ed</span></div>
+            <div class="profile-field"><span class="field-icon"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg></span><span class="field-value">Long-term Partnership</span></div>
+            <div class="profile-field"><span class="field-icon"><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg></span><span class="field-value">Madurai, Tamil Nadu</span></div>
+            <div class="profile-field"><span class="field-icon"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg></span><span class="field-value">Chennai, Tamil Nadu</span></div>
+            <div class="profile-field-full"><span class="field-icon"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></span><span class="field-value">Kolam · Cooking · Tamil Cinema</span></div>
           </div>
-          <button class="profile-voice-btn" onclick="showToast('🎙️ Playing voice introduction...', 'Ananya talks about Tamil traditions, her love for teaching and family values.')">
+          <button class="profile-voice-btn" onclick="showToast('Playing voice introduction...', 'Ananya talks about Tamil traditions, her love for teaching and family values.')">
             <div class="voice-wave">
               <span></span><span></span><span></span><span></span><span></span>
             </div>
             Listen to Voice Intro
           </button>
-          <button class="photo-reveal-btn" onclick="showToast('📸 Reveal Request Sent!', 'Ananya has been notified you\'d like to see her photo.')">
-            👁 Request Photo Reveal
+          <button class="photo-reveal-btn" onclick="showToast('Reveal Request Sent!', 'Ananya has been notified you\'d like to see her photo.')">
+            <svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg> Request Photo Reveal
           </button>
         </div>
       </div>
 
     </div>
 
-    <div style="text-align:center; margin-top: 3rem;">
+    <div>
       <button class="btn-primary" onclick="openModal()">Create Your Profile to Connect</button>
     </div>
   </div>
@@ -2767,73 +351,79 @@
 
     <div class="flow-visual reveal">
       <div class="flow-node">
-        <div class="flow-icon-wrap">📝</div>
+        <div class="flow-icon-wrap"><svg class="ic" aria-hidden="true"><use href="#i-note-pencil"/></svg></div>
         <div class="flow-label">Create Profile</div>
       </div>
       <div class="flow-arrow">→</div>
       <div class="flow-node">
-        <div class="flow-icon-wrap">🎙️</div>
+        <div class="flow-icon-wrap"><svg class="ic" aria-hidden="true"><use href="#i-microphone"/></svg></div>
         <div class="flow-label">Record Voice</div>
       </div>
       <div class="flow-arrow">→</div>
       <div class="flow-node">
-        <div class="flow-icon-wrap">🖼️</div>
+        <div class="flow-icon-wrap"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg></div>
         <div class="flow-label">Back-Side Photos</div>
       </div>
       <div class="flow-arrow">→</div>
       <div class="flow-node">
-        <div class="flow-icon-wrap">🔍</div>
+        <div class="flow-icon-wrap"><svg class="ic" aria-hidden="true"><use href="#i-magnifying-glass"/></svg></div>
         <div class="flow-label">Browse & Listen</div>
       </div>
       <div class="flow-arrow">→</div>
       <div class="flow-node">
-        <div class="flow-icon-wrap">❤️</div>
+        <div class="flow-icon-wrap"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></div>
         <div class="flow-label">Like &amp; Mutual Like</div>
       </div>
       <div class="flow-arrow">→</div>
       <div class="flow-node">
-        <div class="flow-icon-wrap">🎥</div>
+        <div class="flow-icon-wrap"><svg class="ic" aria-hidden="true"><use href="#i-video-camera"/></svg></div>
         <div class="flow-label">Secure Meeting</div>
       </div>
     </div>
 
-    <div class="steps-flow reveal" style="margin-top: 3rem;">
+    <div class="how-body">
+    <div class="unveil" aria-hidden="true">
+      <svg class="unveil-voice" viewBox="0 0 600 72" preserveAspectRatio="none"><path d="M0 36.0 L5 36.1 L10 36.4 L15 35.7 L20 33.9 L25 34.1 L30 38.0 L35 41.3 L40 38.3 L45 31.3 L50 29.0 L55 35.0 L60 41.9 L65 41.3 L70 35.4 L75 32.9 L80 35.1 L85 36.4 L90 39.7 L95 39.2 L100 30.8 L105 24.4 L110 32.2 L115 48.1 L120 51.9 L125 36.4 L130 19.6 L135 22.0 L140 39.7 L145 50.1 L150 43.1 L155 32.2 L160 31.5 L165 35.9 L170 38.7 L175 44.2 L180 38.1 L185 22.2 L190 18.5 L195 38.0 L200 59.6 L205 54.8 L210 27.3 L215 10.4 L220 23.6 L225 47.7 L230 53.5 L235 39.9 L240 29.7 L245 33.0 L250 35.9 L255 42.7 L260 46.3 L265 32.5 L270 14.7 L275 20.0 L280 48.1 L285 65.5 L290 48.6 L295 17.2 L300 9.3 L305 31.4 L310 53.2 L315 50.7 L320 35.3 L325 30.1 L330 35.4 L335 37.5 L340 46.1 L345 44.1 L350 25.7 L355 13.2 L360 27.9 L365 55.7 L370 62.1 L375 38.0 L380 13.2 L385 16.5 L390 39.6 L395 52.4 L400 44.2 L405 32.7 L410 32.8 L415 35.3 L420 39.8 L425 45.9 L430 38.9 L435 22.7 L440 19.2 L445 36.8 L450 55.2 L455 51.4 L460 30.4 L465 18.2 L470 27.2 L475 42.7 L480 46.0 L485 38.3 L490 33.4 L495 35.4 L500 35.8 L505 40.1 L510 41.7 L515 34.7 L520 26.8 L525 29.2 L530 40.0 L535 46.0 L540 40.3 L545 31.1 L550 29.3 L555 34.7 L560 39.2 L565 38.4 L570 36.0 L575 35.5 L580 35.9 L585 36.1 L590 36.6 L595 36.3 L600 36.0"/></svg>
+      <div class="unveil-photo"><img src="/home/meeting1.webp" loading="lazy" alt=""><div class="unveil-cover"></div></div>
+    </div>
+    <div class="steps-flow reveal">
       <div class="step-item">
         <div class="step-number">01</div>
-        <div class="step-icon">📝</div>
+        <div class="step-icon"><svg class="ic" aria-hidden="true"><use href="#i-note-pencil"/></svg></div>
         <div class="step-title">Basic Information</div>
         <p class="step-desc">Name, age, religion, sub-religion, location, education, and what you're looking for in a partner.</p>
       </div>
       <div class="step-item">
         <div class="step-number">02</div>
-        <div class="step-icon">🎙️</div>
+        <div class="step-icon"><svg class="ic" aria-hidden="true"><use href="#i-microphone"/></svg></div>
         <div class="step-title">Voice Introduction</div>
         <p class="step-desc">Record a 60–120 second audio introduction. This is what others hear first — before any photos.</p>
       </div>
       <div class="step-item">
         <div class="step-number">03</div>
-        <div class="step-icon">📷</div>
+        <div class="step-icon"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg></div>
         <div class="step-title">Back-Side Photos</div>
         <p class="step-desc">Upload 2 back-side or silhouette photos. Your face remains private until you choose to reveal it.</p>
       </div>
       <div class="step-item">
         <div class="step-number">04</div>
-        <div class="step-icon">🌟</div>
+        <div class="step-icon"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></div>
         <div class="step-title">Personality Section</div>
         <p class="step-desc">Share your favourite reels, YouTube channels, web series, travel destinations, foods, and AI tools.</p>
       </div>
       <div class="step-item">
         <div class="step-number">05</div>
-        <div class="step-icon">❤️</div>
+        <div class="step-icon"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></div>
         <div class="step-title">Like &amp; Mutual Like</div>
         <p class="step-desc">Browse profiles, listen to voices, and explore personalities. When you find someone interesting, like their profile. Once both of you have liked each other — a Mutual Like — your video meeting request is activated.</p>
       </div>
       <div class="step-item">
         <div class="step-number">06</div>
-        <div class="step-icon">🎥</div>
+        <div class="step-icon"><svg class="ic" aria-hidden="true"><use href="#i-video-camera"/></svg></div>
         <div class="step-title">Request a Video Meeting</div>
         <p class="step-desc">After a Mutual Like, send a video meeting request with your preferred date and time. Once accepted, both of you join a secure private video call — no phone numbers shared, your family welcome to join.</p>
       </div>
+    </div>
     </div>
   </div>
 </section>
@@ -2855,12 +445,12 @@
         <div class="laptop-frame">
           <div class="laptop-screen">
             <div class="meeting-slideshow">
-              <img src="/meeting1.png" class="meeting-slide meeting-img" alt="Indian couple video call">
-              <img src="/meeting2.png" class="meeting-slide meeting-img" alt="Indian family video call">
-              <img src="/meeting3.png" class="meeting-slide meeting-img" alt="South Indian video call">
-              <img src="/meeting4.png" class="meeting-slide meeting-img" alt="Muslim couple video call">
-              <img src="/meeting5.png" class="meeting-slide meeting-img" alt="Sikh family video call">
-              <img src="/meeting6.png" class="meeting-slide meeting-img" alt="Arrange Marriage" style="object-fit:contain;background:#FFF9F2;">
+              <img src="/home/meeting1.webp" loading="lazy" class="meeting-slide meeting-img" alt="Indian couple video call">
+              <img src="/home/meeting2.webp" loading="lazy" class="meeting-slide meeting-img" alt="Indian family video call">
+              <img src="/home/meeting3.webp" loading="lazy" class="meeting-slide meeting-img" alt="South Indian video call">
+              <img src="/home/meeting4.webp" loading="lazy" class="meeting-slide meeting-img" alt="Muslim couple video call">
+              <img src="/home/meeting5.webp" loading="lazy" class="meeting-slide meeting-img" alt="Sikh family video call">
+              <img src="/home/meeting6.webp" loading="lazy" class="meeting-slide meeting-img" alt="Arrange Marriage">
             </div>
           </div>
           <div class="laptop-hinge"></div>
@@ -2873,34 +463,34 @@
       <!-- RIGHT: feature list -->
       <div class="meeting-features">
         <div class="meeting-feat-item">
-          <div class="meeting-feat-icon">🔒</div>
+          <div class="meeting-feat-icon"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></div>
           <div>
             <h4>No contact details shared</h4>
             <p>Phone numbers and emails remain private. Everything happens within the Arrange Marriage platform.</p>
           </div>
         </div>
         <div class="meeting-feat-item">
-          <div class="meeting-feat-icon">📅</div>
+          <div class="meeting-feat-icon"><svg class="ic" aria-hidden="true"><use href="#i-calendar-blank"/></svg></div>
           <div>
             <h4>You choose the date &amp; time</h4>
             <p>Click "Request Video Meeting", select your preferred date and time, add a short message, and send your request. The other person accepts or declines — you are notified instantly.</p>
           </div>
         </div>
         <div class="meeting-feat-item">
-          <div class="meeting-feat-icon">🎥</div>
+          <div class="meeting-feat-icon"><svg class="ic" aria-hidden="true"><use href="#i-video-camera"/></svg></div>
           <div>
             <h4>Secure in-app video call</h4>
             <p>Once accepted, both of you receive a private meeting link. No phone numbers exchanged, no third-party apps required — everything stays within Arrange Marriage.</p>
           </div>
         </div>
         <div class="meeting-feat-item">
-          <div class="meeting-feat-icon">🛡️</div>
+          <div class="meeting-feat-icon"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg></div>
           <div>
             <h4>Optional support moderator</h4>
             <p>On paid plans, you may request a Arrange Marriage team member to join your call as a neutral support moderator — providing an extra layer of comfort and safety.</p>
           </div>
         </div>
-        <button class="btn-primary" onclick="openModal()" style="margin-top:1.5rem; width:100%; max-width:100%;">
+        <button class="btn-primary" onclick="openModal()">
           Request Your First Meeting
         </button>
       </div>
@@ -2920,7 +510,7 @@
 
     <div class="personality-grid">
       <div class="personality-card reveal">
-        <div class="personality-card-icon">📱</div>
+        <div class="personality-card-icon"><svg class="ic" aria-hidden="true"><use href="#i-device-mobile"/></svg></div>
         <h3>Favourite Reels</h3>
         <p>The content someone watches and shares reveals their humour, values, and worldview more honestly than any bio.</p>
         <div class="personality-tags">
@@ -2930,7 +520,7 @@
         </div>
       </div>
       <div class="personality-card reveal">
-        <div class="personality-card-icon">▶️</div>
+        <div class="personality-card-icon"><svg class="ic" aria-hidden="true"><use href="#i-youtube-logo"/></svg></div>
         <h3>YouTube Channels</h3>
         <p>Whether they watch TED Talks, cooking tutorials, or technology reviews — their subscriptions say everything.</p>
         <div class="personality-tags">
@@ -2940,7 +530,7 @@
         </div>
       </div>
       <div class="personality-card reveal">
-        <div class="personality-card-icon">🎬</div>
+        <div class="personality-card-icon"><svg class="ic" aria-hidden="true"><use href="#i-film-slate"/></svg></div>
         <h3>Web Series</h3>
         <p>Shared tastes in storytelling create a natural connection. Find someone who loved the same shows you did.</p>
         <div class="personality-tags">
@@ -2950,7 +540,7 @@
         </div>
       </div>
       <div class="personality-card reveal">
-        <div class="personality-card-icon">✈️</div>
+        <div class="personality-card-icon"><svg class="ic" aria-hidden="true"><use href="#i-airplane-tilt"/></svg></div>
         <h3>Dream Destinations</h3>
         <p>Travel compatibility is deeply underrated. Knowing someone wants to see Kyoto or Patagonia tells you who they are.</p>
         <div class="personality-tags">
@@ -2960,7 +550,7 @@
         </div>
       </div>
       <div class="personality-card reveal">
-        <div class="personality-card-icon">🍽️</div>
+        <div class="personality-card-icon"><svg class="ic" aria-hidden="true"><use href="#i-fork-knife"/></svg></div>
         <h3>Favourite Foods</h3>
         <p>From comfort food to culinary adventures — food preferences hint at lifestyle, culture, and weekend plans.</p>
         <div class="personality-tags">
@@ -2970,7 +560,7 @@
         </div>
       </div>
       <div class="personality-card reveal">
-        <div class="personality-card-icon">🤖</div>
+        <div class="personality-card-icon"><svg class="ic" aria-hidden="true"><use href="#i-robot"/></svg></div>
         <h3>Favourite AI Tools</h3>
         <p>A uniquely modern signal of curiosity, innovation mindset, and how someone engages with technology and the future.</p>
         <div class="personality-tags">
@@ -2984,7 +574,7 @@
 </section>
 
 <!-- TESTIMONIALS -->
-<section class="section" id="stories" style="background: var(--parchment);">
+<section class="section" id="stories">
   <div class="section-inner">
     <div class="section-header reveal">
       <span class="section-label">Love Stories</span>
@@ -2992,49 +582,49 @@
       <p class="section-sub">Real couples who met on Arrange Marriage</p>
     </div>
 
-    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 3rem;">
+    <div class="stories-list">
 
       <!-- Card 1 -->
-      <div class="reveal" style="background:#fff; border-radius:1.25rem; padding:2rem; box-shadow:0 4px 24px rgba(13,31,60,0.07); display:flex; flex-direction:column; gap:1.5rem;">
-        <span style="font-size:2rem; color:var(--rose); line-height:1; font-family:'Playfair Display',serif;">&ldquo;</span>
-        <p style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; line-height:1.7; color:var(--text-mid); flex:1;">
+      <div class="reveal story">
+        <span class="story-mark">&ldquo;</span>
+        <blockquote>
           हमने voice intro सुनकर एक दूसरे को पहचाना। दो video calls के बाद हम मिले, और छह महीने में सगाई हो गई। Arrange Marriage ने हमें बिना किसी दबाव के मिलने का मौका दिया।
-        </p>
-        <div style="display:flex; align-items:center; gap:0.9rem;">
-          <div style="width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,var(--rose),var(--burgundy)); display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0;">💑</div>
-          <div>
-            <p style="font-family:'Playfair Display',serif; font-weight:600; color:var(--text-dark); font-size:1rem;">Priya &amp; Arjun</p>
-            <p style="font-size:0.8rem; color:var(--text-light);">Mumbai, Maharashtra</p>
+        </blockquote>
+        <div>
+          <div class="story-avatar" aria-hidden="true"></div>
+          <div class="story-who">
+            <p>Priya &amp; Arjun</p>
+            <p>Mumbai, Maharashtra</p>
           </div>
         </div>
       </div>
 
       <!-- Card 2 -->
-      <div class="reveal" style="background:#fff; border-radius:1.25rem; padding:2rem; box-shadow:0 4px 24px rgba(13,31,60,0.07); display:flex; flex-direction:column; gap:1.5rem;">
-        <span style="font-size:2rem; color:var(--rose); line-height:1; font-family:'Playfair Display',serif;">&ldquo;</span>
-        <p style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; line-height:1.7; color:var(--text-mid); flex:1;">
+      <div class="reveal story">
+        <span class="story-mark">&ldquo;</span>
+        <blockquote>
           Voice intro सुनकर ही लगा कि यह इंसान सच्चा है। पहली call से पहले ही दिल ने हाँ कह दिया। Photo से कहीं ज़्यादा आवाज़ में इंसान की असली पहचान होती है।
-        </p>
-        <div style="display:flex; align-items:center; gap:0.9rem;">
-          <div style="width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,var(--rose),var(--burgundy)); display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0;">💑</div>
-          <div>
-            <p style="font-family:'Playfair Display',serif; font-weight:600; color:var(--text-dark); font-size:1rem;">Kavya &amp; Rohan</p>
-            <p style="font-size:0.8rem; color:var(--text-light);">Bengaluru, Karnataka</p>
+        </blockquote>
+        <div>
+          <div class="story-avatar" aria-hidden="true"></div>
+          <div class="story-who">
+            <p>Kavya &amp; Rohan</p>
+            <p>Bengaluru, Karnataka</p>
           </div>
         </div>
       </div>
 
       <!-- Card 3 -->
-      <div class="reveal" style="background:#fff; border-radius:1.25rem; padding:2rem; box-shadow:0 4px 24px rgba(13,31,60,0.07); display:flex; flex-direction:column; gap:1.5rem;">
-        <span style="font-size:2rem; color:var(--rose); line-height:1; font-family:'Playfair Display',serif;">&ldquo;</span>
-        <p style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; line-height:1.7; color:var(--text-mid); flex:1;">
+      <div class="reveal story">
+        <span class="story-mark">&ldquo;</span>
+        <blockquote>
           मेरी photo तब तक private रही जब तक मैं तैयार नहीं थी। इससे बहुत सुकून मिला। पहली बार लगा कि मेरी शादी की कहानी मेरे हाथ में है।
-        </p>
-        <div style="display:flex; align-items:center; gap:0.9rem;">
-          <div style="width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,var(--rose),var(--burgundy)); display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0;">💑</div>
-          <div>
-            <p style="font-family:'Playfair Display',serif; font-weight:600; color:var(--text-dark); font-size:1rem;">Simran &amp; Harpreet</p>
-            <p style="font-size:0.8rem; color:var(--text-light);">Amritsar, Punjab</p>
+        </blockquote>
+        <div>
+          <div class="story-avatar" aria-hidden="true"></div>
+          <div class="story-who">
+            <p>Simran &amp; Harpreet</p>
+            <p>Amritsar, Punjab</p>
           </div>
         </div>
       </div>
@@ -3048,32 +638,32 @@
   <div class="section-inner">
     <div class="section-header reveal">
       <span class="section-label">Membership</span>
-      <h2 class="section-title" style="color: var(--cream);">Simple, Honest <em style="color:var(--light-gold);">Pricing</em></h2>
-      <div class="ornament-divider"><span class="ornament-heart" style="color: var(--light-gold);">♥</span></div>
-      <p class="section-sub" style="color: rgba(245,239,224,0.6);">Pay for meaningful meetings, not idle swiping.</p>
+      <h2 class="section-title">Simple, Honest <em>Pricing</em></h2>
+      <div class="ornament-divider"><span class="ornament-heart">♥</span></div>
+      <p class="section-sub">Pay for meaningful meetings, not idle swiping.</p>
     </div>
 
     <!-- FREE TRIAL CALLOUT -->
     <div class="free-trial-callout reveal">
-      <p class="ftc-label">✦ No Credit Card Required &nbsp;·&nbsp; क्रेडिट कार्ड की ज़रूरत नहीं</p>
+      <p class="ftc-label">No Credit Card Required &nbsp;·&nbsp; क्रेडिट कार्ड की ज़रूरत नहीं</p>
       <h3>Try One Month for Free</h3>
       <p class="ftc-hindi">एक महीना मुफ़्त आज़माएं — देखें कि यह आपके लिए सही है या नहीं</p>
       <div class="ftc-chips">
-        <div class="ftc-chip">❤️&nbsp; 5 Profile Likes<em>5 प्रोफ़ाइल लाइक</em></div>
-        <div class="ftc-chip">📸&nbsp; 5 Photo Reveals<em>5 फोटो रिवील</em></div>
-        <div class="ftc-chip">🎥&nbsp; 2 Video Meetings<em>2 वीडियो मीटिंग</em></div>
+        <div class="ftc-chip"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg>&nbsp; 5 Profile Likes<em>5 प्रोफ़ाइल लाइक</em></div>
+        <div class="ftc-chip"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg>&nbsp; 5 Photo Reveals<em>5 फोटो रिवील</em></div>
+        <div class="ftc-chip"><svg class="ic" aria-hidden="true"><use href="#i-video-camera"/></svg>&nbsp; 2 Video Meetings<em>2 वीडियो मीटिंग</em></div>
       </div>
       <p class="ftc-note">If you enjoy the experience, upgrade to a paid plan after your free month and continue your journey. No pressure — your choice, your time. &nbsp;·&nbsp; एक महीने बाद, पेड प्लान में अपग्रेड करें। कोई दबाव नहीं।</p>
-      <button class="btn-gold" onclick="openModal()">Start Your Free Month →<br><span style="font-size:0.78em; opacity:0.75; font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:400;">अभी शुरू करें</span></button>
+      <button class="btn-gold" onclick="openModal()">Start Your Free Month →<br><span>अभी शुरू करें</span></button>
     </div>
 
     <div class="pricing-grid reveal">
 
       <!-- FREE TRIAL -->
       <div class="pricing-card">
-        <div class="pricing-badge" style="background:rgba(80,200,100,0.15); color:rgba(100,220,120,0.9); border:1px solid rgba(80,200,100,0.25); font-size:0.6rem; padding:0.25rem 0.9rem;">1 Month Free</div>
-        <div class="pricing-name" style="margin-top:1.25rem;">Free Trial</div>
-        <div class="pricing-price"><sup style="font-size:1.5rem;vertical-align:top;margin-top:0.6rem;display:inline-block;">₹</sup>0</div>
+        <div class="pricing-badge">1 Month Free</div>
+        <div class="pricing-name">Free Trial</div>
+        <div class="pricing-price"><sup>₹</sup>0</div>
         <div class="pricing-period">valid for 1 month</div>
         <ul class="pricing-features">
           <li>Create profile with voice introduction</li>
@@ -3081,15 +671,15 @@
           <li>5 profile likes</li>
           <li>5 photo reveals</li>
           <li>2 video meetings — request or accept</li>
-          <li style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:0.88rem; color:rgba(245,239,224,0.45);">Upgrade after 1 month to continue</li>
+          <li>Upgrade after 1 month to continue</li>
         </ul>
         <button class="btn-gold-outline" onclick="openModal()">Start Free Trial</button>
       </div>
 
       <!-- STARTER -->
-      <div class="pricing-card" style="border-color: rgba(212,168,67,0.55);">
+      <div class="pricing-card">
         <div class="pricing-name">Starter</div>
-        <div class="pricing-price"><sup style="font-size:1.5rem;vertical-align:top;margin-top:0.6rem;display:inline-block;">₹</sup>350</div>
+        <div class="pricing-price"><sup>₹</sup>350</div>
         <div class="pricing-period">per month</div>
         <ul class="pricing-features">
           <li>Create profile with voice intro</li>
@@ -3107,7 +697,7 @@
       <div class="pricing-card featured">
         <div class="pricing-badge">Most Popular</div>
         <div class="pricing-name">Standard</div>
-        <div class="pricing-price"><sup style="font-size:1.5rem;vertical-align:top;margin-top:0.6rem;display:inline-block;">₹</sup>550</div>
+        <div class="pricing-price"><sup>₹</sup>550</div>
         <div class="pricing-period">per month</div>
         <ul class="pricing-features">
           <li>Create profile with voice intro</li>
@@ -3126,17 +716,17 @@
     <!-- Extra meetings add-on -->
     <div class="pricing-addon">
       <div class="pricing-addon-text">
-        <p style="font-family:'Raleway',sans-serif; font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--light-gold); margin:0 0 0.3rem;">Add-On</p>
-        <p style="font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--cream); margin:0 0 0.2rem;">Need more video meetings?</p>
-        <p style="font-family:'Cormorant Garamond',serif; font-size:0.95rem; font-style:italic; color:rgba(245,239,224,0.5); margin:0;">Purchase additional meeting slots anytime on any paid plan.</p>
+        <p>Add-On</p>
+        <p>Need more video meetings?</p>
+        <p>Purchase additional meeting slots anytime on any paid plan.</p>
       </div>
       <div class="pricing-addon-price">
-        <span style="font-family:'Playfair Display',serif; font-size:2rem; color:var(--light-gold); font-weight:700;"><sup style="font-size:1rem;vertical-align:top;margin-top:0.4rem;display:inline-block;">₹</sup>150</span>
-        <p style="font-family:'Raleway',sans-serif; font-size:0.6rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(245,239,224,0.4); margin:0;">per extra meeting</p>
+        <span><sup>₹</sup>150</span>
+        <p>per extra meeting</p>
       </div>
     </div>
 
-    <p style="text-align:center; margin-top:2rem; font-family:'Raleway',sans-serif; font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(245,239,224,0.35);">
+    <p class="pricing-note">
       Video meetings require a Mutual Like first · Booked in-app with your preferred date and time · Arrange Marriage advises not sharing personal contact details during your first meeting
     </p>
   </div>
@@ -3147,28 +737,28 @@
   <div class="section-inner">
     <div class="section-header reveal">
       <span class="section-label">Why Arrange Marriage</span>
-      <h2 class="section-title" style="color:var(--cream);">Built <em style="color:var(--light-gold);">Differently</em></h2>
-      <div class="ornament-divider"><span class="ornament-heart" style="color:var(--light-gold);">♥</span></div>
+      <h2 class="section-title">Built <em>Differently</em></h2>
+      <div class="ornament-divider"><span class="ornament-heart">♥</span></div>
     </div>
 
     <div class="usp-cards reveal">
       <div class="usp-card">
-        <div class="usp-card-icon">🎙️</div>
+        <div class="usp-card-icon"><svg class="ic" aria-hidden="true"><use href="#i-microphone"/></svg></div>
         <h3>Voice Before Face</h3>
         <p>Hear their personality, warmth, and sincerity before you ever see their photo. Authenticity over aesthetics.</p>
       </div>
       <div class="usp-card">
-        <div class="usp-card-icon">🧠</div>
+        <div class="usp-card-icon"><svg class="ic" aria-hidden="true"><use href="#i-brain"/></svg></div>
         <h3>Personality-Based Matching</h3>
         <p>Reels, channels, travel dreams, and food — six dimensions of personality that predict real compatibility.</p>
       </div>
       <div class="usp-card">
-        <div class="usp-card-icon">🔐</div>
+        <div class="usp-card-icon"><svg class="ic" aria-hidden="true"><use href="#i-lock-key"/></svg></div>
         <h3>Privacy-First Always</h3>
         <p>No contact details shared early. Face photos hidden until requested. Your journey, your pace, your control.</p>
       </div>
       <div class="usp-card">
-        <div class="usp-card-icon">🤝</div>
+        <div class="usp-card-icon"><svg class="ic" aria-hidden="true"><use href="#i-handshake"/></svg></div>
         <h3>Request a Video Meeting</h3>
         <p>Send a meeting request with your preferred date and time. Once accepted by the other person, you both join a secure in-app video call — fully private, with optional team support available.</p>
       </div>
@@ -3198,7 +788,7 @@
 </section>
 
 <!-- SAFETY -->
-<section class="section" id="safety" style="background:var(--cream);">
+<section class="section" id="safety">
   <div class="section-inner">
     <div class="section-header reveal">
       <span class="section-label">Your Protection</span>
@@ -3209,32 +799,32 @@
 
     <div class="safety-grid reveal">
       <div class="safety-item">
-        <span class="safety-icon">🪪</span>
+        <span class="safety-icon"><svg class="ic" aria-hidden="true"><use href="#i-identification-card"/></svg></span>
         <h3>ID Verification</h3>
         <p>Every profile verified with government ID before activation.</p>
       </div>
       <div class="safety-item">
-        <span class="safety-icon">🚫</span>
+        <span class="safety-icon"><svg class="ic" aria-hidden="true"><use href="#i-prohibit"/></svg></span>
         <h3>Report & Block</h3>
         <p>Instant block and report with immediate review by our safety team.</p>
       </div>
       <div class="safety-item">
-        <span class="safety-icon">📵</span>
+        <span class="safety-icon"><svg class="ic" aria-hidden="true"><use href="#i-device-mobile-slash"/></svg></span>
         <h3>Screenshot Protection</h3>
         <p>Photo pages are protected against screenshots and screen recording.</p>
       </div>
       <div class="safety-item">
-        <span class="safety-icon">👁️</span>
+        <span class="safety-icon"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></span>
         <h3>Profile Moderation</h3>
         <p>All profiles and content reviewed by our human moderation team.</p>
       </div>
       <div class="safety-item">
-        <span class="safety-icon">🔔</span>
+        <span class="safety-icon"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></span>
         <h3>Reveal Notifications</h3>
         <p>Know instantly via WhatsApp and email whenever someone views your face photo.</p>
       </div>
       <div class="safety-item">
-        <span class="safety-icon">🤝</span>
+        <span class="safety-icon"><svg class="ic" aria-hidden="true"><use href="#i-handshake"/></svg></span>
         <h3>Optional Support Moderator</h3>
         <p>On paid plans, you may request a Arrange Marriage team member to join your in-app video call as a neutral support moderator — for additional comfort and peace of mind.</p>
       </div>
@@ -3250,7 +840,7 @@
       <span class="section-label">Health &amp; Wellbeing</span>
       <h2 class="section-title">Your Health <em>Matters</em></h2>
       <div class="ornament-divider"><span class="ornament-heart">♥</span></div>
-      <p class="section-sub" style="max-width:600px;margin:0 auto;">
+      <p class="section-sub">
         A healthy marriage begins with informed, honest conversations about health — for you, your partner, and your future family.
       </p>
     </div>
@@ -3258,9 +848,9 @@
     <!-- HIV + Privacy notes -->
     <div class="bloodtest-notes reveal">
       <div class="bloodtest-note bloodtest-note--alert">
-        <span class="bloodtest-note-icon">💧</span>
+        <span class="bloodtest-note-icon"><svg class="ic" aria-hidden="true"><use href="#i-drop"/></svg></span>
         <div>
-          <span class="bloodtest-note-badge bloodtest-note-badge--alert">⚠ Recommended Before Marriage</span>
+          <span class="bloodtest-note-badge bloodtest-note-badge--alert"><svg class="ic" aria-hidden="true"><use href="#i-warning"/></svg> Recommended Before Marriage</span>
           <h3>HIV Testing Before Marriage</h3>
           <p>
             HIV testing before marriage protects both partners and future children. Many people are unaware of their status as the virus can remain asymptomatic for years. Early detection enables timely treatment and prevents transmission.
@@ -3268,9 +858,9 @@
         </div>
       </div>
       <div class="bloodtest-note bloodtest-note--privacy">
-        <span class="bloodtest-note-icon">🔒</span>
+        <span class="bloodtest-note-icon"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span>
         <div>
-          <span class="bloodtest-note-badge bloodtest-note-badge--privacy">🔒 Complete Privacy</span>
+          <span class="bloodtest-note-badge bloodtest-note-badge--privacy"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg> Complete Privacy</span>
           <h3>Your Reports Stay Private</h3>
           <p>
             All reports are stored with end-to-end encryption and shared only between the two consenting parties. Reports are never disclosed to family members or third parties without explicit consent.
@@ -3291,8 +881,8 @@
       <div class="ornament-divider"><span class="ornament-heart">♥</span></div>
       <p class="section-sub">Join thousands who found their match through voice, personality, and genuine connection.</p>
     </div>
-    <div style="text-align:center; margin-top:2rem;">
-      <button class="btn-primary" onclick="openModal()" style="font-size:0.9rem; padding: 1.2rem 3rem;">
+    <div>
+      <button class="btn-primary" onclick="openModal()">
         Create Your Profile
       </button>
     </div>
@@ -3303,7 +893,7 @@
 <footer>
   <div class="footer-logo-img-wrap">
     <div class="footer-logo-inner">
-      <img src="/arrangemarriage-logo.png" alt="Arrange Marriage — Your Perfect Match Awaits" class="footer-logo-img" />
+      <img src="/home/logo.webp" alt="Arrange Marriage — Your Perfect Match Awaits" class="footer-logo-img" />
     </div>
   </div>
   <ul class="footer-links">
@@ -3333,7 +923,7 @@
   </div>
   <div class="footer-bottom">
     © 2026 Arrange Marriage · All rights reserved · Privacy-first matrimony platform
-    <p style="font-size:0.78rem; color:rgba(245,239,224,0.25); margin-top:0.6rem;">
+    <p>
       arrangemarriage.co.in is owned and operated by Keshav Vijaya IT Services Private Limited, registered with the Government of India, Ministry of Corporate Affairs, in June 2026.
     </p>
   </div>
@@ -3367,25 +957,25 @@
       <!-- Step 1: Basic Info -->
       <div id="mstep-1">
         <!-- Row 1: Name -->
-        <div class="m-row" style="margin-bottom:0.7rem;">
+        <div class="m-row">
           <div class="m-group">
             <label class="m-label">First Name</label>
-            <input class="m-input" type="text" placeholder="Aryan" id="m-fname" style="padding:0.6rem 0.8rem;">
+            <input class="m-input" type="text" placeholder="Aryan" id="m-fname">
           </div>
           <div class="m-group">
             <label class="m-label">Last Name</label>
-            <input class="m-input" type="text" placeholder="Sharma" id="m-lname" style="padding:0.6rem 0.8rem;">
+            <input class="m-input" type="text" placeholder="Sharma" id="m-lname">
           </div>
         </div>
         <!-- Row 2: Age + Gender -->
-        <div class="m-row" style="margin-bottom:0.7rem;">
+        <div class="m-row">
           <div class="m-group">
             <label class="m-label">Age</label>
-            <input class="m-input" type="number" placeholder="27" min="18" max="80" id="m-age" style="padding:0.6rem 0.8rem;">
+            <input class="m-input" type="number" placeholder="27" min="18" max="80" id="m-age">
           </div>
           <div class="m-group">
             <label class="m-label">Gender</label>
-            <select class="m-input m-select" id="m-gender" style="padding:0.6rem 0.8rem;">
+            <select class="m-input m-select" id="m-gender">
               <option value="">Select</option>
               <option>Male</option>
               <option>Female</option>
@@ -3394,34 +984,34 @@
           </div>
         </div>
         <!-- Row 3: Phone + Email -->
-        <div class="m-row" style="margin-bottom:0.7rem;">
+        <div class="m-row">
           <div class="m-group">
             <label class="m-label">Phone Number</label>
-            <input class="m-input" type="tel" placeholder="+44 7911 123456" id="m-phone" style="padding:0.6rem 0.8rem;">
+            <input class="m-input" type="tel" placeholder="+44 7911 123456" id="m-phone">
           </div>
           <div class="m-group">
             <label class="m-label">Email Address</label>
-            <input class="m-input" type="email" placeholder="you@email.com" id="m-email" style="padding:0.6rem 0.8rem;">
+            <input class="m-input" type="email" placeholder="you@email.com" id="m-email">
           </div>
         </div>
         <!-- Row 4: Password -->
-        <div class="m-row" style="margin-bottom:0.7rem;">
+        <div class="m-row">
           <div class="m-group">
             <label class="m-label">Create Password</label>
-            <input class="m-input" type="password" placeholder="Min. 8 characters" id="m-password" style="padding:0.6rem 0.8rem;">
+            <input class="m-input" type="password" placeholder="Min. 8 characters" id="m-password">
           </div>
           <div class="m-group">
             <label class="m-label">Confirm Password</label>
-            <input class="m-input" type="password" placeholder="Repeat password" id="m-password2" style="padding:0.6rem 0.8rem;">
+            <input class="m-input" type="password" placeholder="Repeat password" id="m-password2">
           </div>
         </div>
-        <button class="m-btn-continue" onclick="mStep1Continue()" style="margin-top:0.8rem;">Continue &rarr;</button>
+        <button class="m-btn-continue" onclick="mStep1Continue()">Continue &rarr;</button>
       </div>
 
       <!-- Step 2: OTP -->
       <div id="mstep-2" style="display:none;">
-        <p style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:#6b5a3e;line-height:1.6;margin-bottom:1rem;">
-          Enter the 6-digit OTP sent to your phone. <strong style="color:#1b3a6b;">(Demo: 123456)</strong>
+        <p>
+          Enter the 6-digit OTP sent to your phone. <strong>(Demo: 123456)</strong>
         </p>
         <div class="m-otp-wrap">
           <input class="otp-box" type="text" maxlength="1" id="motp0" oninput="mOtpMove(this,1)">
@@ -3434,13 +1024,13 @@
         </div>
         <div class="m-btn-row">
           <button class="m-btn-back" onclick="mNextStep(1)">&larr; Back</button>
-          <button class="m-btn-continue" style="flex:2;margin-top:0;" onclick="mVerifyOtp()">Verify &rarr;</button>
+          <button class="m-btn-continue" onclick="mVerifyOtp()">Verify &rarr;</button>
         </div>
       </div>
 
       <!-- Step 3: Plan + redirect -->
       <div id="mstep-3" style="display:none;">
-        <div class="m-row full" style="margin-bottom:1rem;">
+        <div class="m-row full">
           <div class="m-group">
             <label class="m-label">Choose Your Plan</label>
             <select class="m-input m-select">
@@ -3449,12 +1039,12 @@
             </select>
           </div>
         </div>
-        <p style="font-family:'Cormorant Garamond',serif;font-size:0.92rem;color:#8b7a6a;line-height:1.6;margin-bottom:0.5rem;">
+        <p>
           You'll complete your full profile — voice introduction, photos and personality — on the next screen.
         </p>
         <div class="m-btn-row">
           <button class="m-btn-back" onclick="mNextStep(2)">&larr; Back</button>
-          <button class="m-btn-continue" style="flex:2;margin-top:0;" onclick="goToRegister()">Create Profile &rarr;</button>
+          <button class="m-btn-continue" onclick="goToRegister()">Create Profile &rarr;</button>
         </div>
       </div>
 
@@ -3475,7 +1065,7 @@
         </div>
       </div>
       <button class="m-btn-continue" onclick="closeModal()">Sign In &rarr;</button>
-      <p style="text-align:center;margin-top:1rem;font-family:'Raleway',sans-serif;font-size:0.7rem;letter-spacing:0.12em;color:#8b7a6a;cursor:pointer;">
+      <p>
         Forgot password?
       </p>
     </div>
@@ -3518,21 +1108,11 @@
   // Simple in-memory user store (demo)
   const users = {};
 
-  async function openModal() {
-    try {
-      const { data: { session } } = await supabase.auth.getSession()
-      if (session?.user) {
-        const { data: p } = await supabase
-          .from('profiles').select('onboarding_complete')
-          .eq('id', session.user.id).maybeSingle()
-        window.location.href = p?.onboarding_complete ? '/discover' : '/onboarding'
-      } else {
-        window.location.href = '/signup'
-      }
-    } catch { window.location.href = '/signup' }
-  }
+  function openModal() {
+  window.location.href = isSignedIn() ? '/discover' : '/signup'
+}
 
-  function closeModal() {
+function closeModal() {
     document.getElementById('registerModal').classList.remove('open');
     document.body.style.overflow = '';
     // Re-build modal HTML in case goToRegister replaced it
@@ -3708,5 +1288,8 @@
     }, 3000);
   })();
 </script>
+<script src="/home/vendor/gsap.min.js"></script>
+<script src="/home/vendor/ScrollTrigger.min.js"></script>
+<script src="/home/home.js"></script>
 </body>
 </html>
