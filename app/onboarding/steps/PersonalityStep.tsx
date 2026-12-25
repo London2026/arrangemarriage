@@ -121,7 +121,7 @@ function ChipField({ icon, label, placeholder, value, onChange }: {
             onChange={e => setInput(e.target.value)}
             onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addChip() } }}
             placeholder={chips.length === 0 ? placeholder : 'Add another (optional)…'}
-            style={{ flex: 1, padding: '0.65rem 0.9rem', minHeight: '44px', border: `1px solid ${isEmpty ? 'rgba(158,42,43,0.3)' : c.border}`, background: 'rgba(244,241,235,0.5)', color: c.navy, fontFamily: '"Cormorant Garamond", serif', fontSize: '1rem', fontStyle: 'italic', borderRadius: '5px', outline: 'none' }}
+            style={{ flex: 1, padding: '0.65rem 0.9rem', minHeight: '44px', border: `1px solid ${isEmpty ? 'rgba(158,42,43,0.3)' : c.border}`, background: 'rgba(242,245,250,0.5)', color: c.navy, fontFamily: '"Cormorant Garamond", serif', fontSize: '1rem', fontStyle: 'italic', borderRadius: '5px', outline: 'none' }}
             onFocus={e => (e.target.style.borderColor = c.teal)}
             onBlur={e => (e.target.style.borderColor = isEmpty ? 'rgba(158,42,43,0.3)' : c.border)}
           />

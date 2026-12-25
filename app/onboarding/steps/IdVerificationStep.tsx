@@ -41,7 +41,7 @@ export default function IdVerificationStep({ idCountry, idFile, onIdChange }: Pr
     onIdChange(idCountry, f)
   }
 
-  const inp = { width: '100%', padding: '0.85rem 1rem', minHeight: '44px', border: '1px solid rgba(13,31,60,0.18)', background: 'rgba(244,241,235,0.4)', color: c.navy, fontSize: '1.05rem', fontFamily: '"Cormorant Garamond", Georgia, serif', outline: 'none', borderRadius: '4px', boxSizing: 'border-box' as const, transition: 'border-color 0.2s' }
+  const inp = { width: '100%', padding: '0.85rem 1rem', minHeight: '44px', border: '1px solid rgba(13,31,60,0.18)', background: 'rgba(242,245,250,0.4)', color: c.navy, fontSize: '1.05rem', fontFamily: '"Cormorant Garamond", Georgia, serif', outline: 'none', borderRadius: '4px', boxSizing: 'border-box' as const, transition: 'border-color 0.2s' }
   const label = { display: 'block', fontFamily: 'Raleway, sans-serif', fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase' as const, color: c.textMid, marginBottom: '0.5rem' }
 
   return (
@@ -106,7 +106,7 @@ export default function IdVerificationStep({ idCountry, idFile, onIdChange }: Pr
         </p>
 
         <button type="button" onClick={() => inputRef.current?.click()}
-          style={{ width: '100%', minHeight: '140px', borderRadius: '8px', border: idFile ? '1px solid rgba(22,163,74,0.4)' : '1px dashed rgba(13,31,60,0.25)', background: 'rgba(244,241,235,0.35)', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', overflow: 'hidden', padding: 0, position: 'relative' }}>
+          style={{ width: '100%', minHeight: '140px', borderRadius: '8px', border: idFile ? '1px solid rgba(22,163,74,0.4)' : '1px dashed rgba(13,31,60,0.25)', background: 'rgba(242,245,250,0.35)', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', overflow: 'hidden', padding: 0, position: 'relative' }}>
           {preview ? (
             <>
               <img src={preview} alt="ID preview" style={{ width: '100%', height: '160px', objectFit: 'cover', display: 'block' }} />

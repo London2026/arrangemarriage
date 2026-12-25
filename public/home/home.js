@@ -32,18 +32,28 @@
       });
     }
 
-    /* 2. the voice draws first, then the photo comes into focus */
-    var line = document.querySelector('.unveil-voice path');
-    var hidden = document.querySelector('.unveil-photo img');
-    if (line && hidden) {
-      var len = line.getTotalLength();
-      gsap.set(line, { strokeDasharray: len, strokeDashoffset: len });
-      gsap.timeline({ scrollTrigger: { trigger: '.how-body', start: 'top 85%', end: 'top 30%', scrub: 0.5 } })
-        .to(line, { strokeDashoffset: 0, ease: 'none', duration: 1 })
-        .fromTo(hidden, { filter: 'blur(22px)', scale: 1.12 }, { filter: 'blur(0px)', scale: 1, ease: 'none', duration: 0.8 });
+    /* 2. the six steps light up one after another, again and again */
+    var section = document.getElementById('how');
+    var nodes = gsap.utils.toArray('.flow-node'), arrows = gsap.utils.toArray('.flow-arrow'), cards = gsap.utils.toArray('.step-item');
+    function light(at) {
+      nodes.forEach(function (el, i) { el.classList.toggle('on', i <= at); el.classList.toggle('now', i === at); });
+      arrows.forEach(function (el, i) { el.classList.toggle('on', i < at); });
+      cards.forEach(function (el, i) { el.classList.toggle('now', i === at); });
     }
+    var walk = gsap.timeline({ repeat: -1, paused: true });
+    cards.forEach(function (_, i) { walk.call(light, [i], i * 2 + 0.01); });
+    walk.to({}, { duration: 2 }, (cards.length - 1) * 2);
+    ScrollTrigger.create({
+      trigger: section, start: 'top 70%', end: 'bottom 30%',
+      onToggle: function (self) { if (self.isActive) walk.play(); else walk.pause(); }
+    });
+    /* pointing at a step holds it there, so it can be read */
+    cards.forEach(function (card, i) {
+      card.addEventListener('pointerenter', function () { walk.pause(); light(i); });
+      card.addEventListener('pointerleave', function () { walk.seek(i * 2 + 0.02).play(); });
+    });
 
-    return function () { if (petals) petals.textContent = ''; };
+    return function () { if (petals) petals.textContent = ''; light(-1); };
   });
 
   function shower(layer, frame) {

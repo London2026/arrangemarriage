@@ -8,20 +8,20 @@ import { hasFirstAndLastName } from '@/lib/maskName'
 import { isOldEnough, MINIMUM_AGE } from '@/lib/age'
 
 const c = {
-  cream: '#f4f1eb', navy: '#0d1f3c', navyMid: '#1a3a5c',
+  cream: '#f2f5fa', navy: '#0d1f3c', navyMid: '#1a3a5c',
   burgundy: '#1b3a6b', gold: '#8b6914', goldLight: '#c9a84c',
   sepia: '#5a6e82', border: 'rgba(13,31,60,0.15)', rose: '#9e2a2b',
 }
 
 const STYLE = `
-  .auth-page { min-height:100dvh; background:#f4f1eb; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:2rem 1rem; box-sizing:border-box; }
+  .auth-page { min-height:100dvh; background:#f2f5fa; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:2rem 1rem; box-sizing:border-box; }
   .auth-logo-wrap { background:#fff; border:2px solid #111; border-radius:14px; width:190px; height:190px; display:inline-flex; align-items:center; justify-content:center; box-shadow:0 2px 18px rgba(13,31,60,0.09); margin-bottom:1.25rem; }
   .auth-logo { max-width:174px; max-height:174px; width:auto; height:auto; object-fit:contain; display:block; }
   .auth-card { width:100%; max-width:420px; background:#fff; border-radius:10px; box-shadow:0 16px 60px rgba(13,31,60,0.12); border:1px solid rgba(13,31,60,0.15); overflow:hidden; }
-  .auth-card-head { padding:1.8rem 2rem 1.4rem; border-bottom:1px solid rgba(13,31,60,0.15); text-align:center; background:#f4f1eb; }
+  .auth-card-head { padding:1.8rem 2rem 1.4rem; border-bottom:1px solid rgba(13,31,60,0.15); text-align:center; background:#f2f5fa; }
   .auth-card-body { padding:1.75rem 2rem; }
   .auth-lbl { display:block; font-family:Raleway,sans-serif; font-size:0.65rem; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:#2c4a6e; margin-bottom:0.45rem; }
-  .auth-inp { width:100%; padding:0.8rem 0.9rem; border:1px solid rgba(13,31,60,0.18); background:rgba(244,241,235,0.4); color:#0d1f3c; font-size:1rem; font-family:"Cormorant Garamond",Georgia,serif; outline:none; border-radius:4px; box-sizing:border-box; transition:border-color 0.2s; }
+  .auth-inp { width:100%; padding:0.8rem 0.9rem; border:1px solid rgba(13,31,60,0.18); background:rgba(242,245,250,0.4); color:#0d1f3c; font-size:1rem; font-family:"Cormorant Garamond",Georgia,serif; outline:none; border-radius:4px; box-sizing:border-box; transition:border-color 0.2s; }
   .auth-code-inp { font-size:2rem; text-align:center; letter-spacing:0.4em; font-family:"Courier New",monospace; font-weight:700; padding:0.9rem; }
   .auth-btn { width:100%; padding:0.9rem; border:none; border-radius:4px; font-family:Raleway,sans-serif; font-size:0.7rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; cursor:pointer; transition:background 0.2s; }
   .auth-footer { margin-top:1rem; font-family:Raleway,sans-serif; font-size:0.62rem; letter-spacing:0.1em; color:#5a6e82; text-align:center; }

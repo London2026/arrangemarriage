@@ -12,7 +12,7 @@ interface Props {
 
 const c = {
   navy: '#0d1f3c', teal: '#1D5252', gold: '#9A7020', goldLight: '#D4A835',
-  sepia: '#5A7870', rose: '#C47820', cream: '#FFF9F2', green: '#16a34a',
+  sepia: '#5A7870', rose: '#C47820', cream: '#f2f5fa', green: '#16a34a',
 }
 
 function Recorder({

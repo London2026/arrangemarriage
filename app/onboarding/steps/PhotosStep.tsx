@@ -85,7 +85,7 @@ export default function PhotosStep({ back1, back2, front, onPhotosChange, existi
               { icon: '🌅', label: 'Silhouette', sub: 'Against sky or window' },
               { icon: '↩️', label: 'Side profile', sub: 'Looking away, outdoors' },
             ].map(ex => (
-              <div key={ex.label} style={{ textAlign: 'center', padding: '0.6rem 0.4rem', background: 'rgba(244,241,235,0.5)', border: '1px dashed rgba(139,105,20,0.2)', borderRadius: '6px' }}>
+              <div key={ex.label} style={{ textAlign: 'center', padding: '0.6rem 0.4rem', background: 'rgba(242,245,250,0.5)', border: '1px dashed rgba(139,105,20,0.2)', borderRadius: '6px' }}>
                 <div className="ex-icon" style={{ fontSize: '1.75rem', marginBottom: '0.3rem' }}>{ex.icon}</div>
                 <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.68rem', fontWeight: 700, color: c.textMid, margin: '0 0 0.15rem' }}>{ex.label}</p>
                 <p style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '0.85rem', color: c.sepia, margin: 0 }}>{ex.sub}</p>
@@ -131,7 +131,7 @@ function PhotoBox({ label, preview, existingUrl, inputRef, onChange, blurred, re
   const isSaved = !preview && !!existingUrl
   return (
     <button type="button" onClick={() => inputRef.current?.click()}
-      style={{ position: 'relative', width: '100%', aspectRatio: '3/4', borderRadius: '6px', overflow: 'hidden', border: displayUrl ? '1px solid rgba(27,58,107,0.4)' : '1px dashed rgba(13,31,60,0.25)', background: 'rgba(244,241,235,0.4)', cursor: 'pointer', display: 'block' }}>
+      style={{ position: 'relative', width: '100%', aspectRatio: '3/4', borderRadius: '6px', overflow: 'hidden', border: displayUrl ? '1px solid rgba(27,58,107,0.4)' : '1px dashed rgba(13,31,60,0.25)', background: 'rgba(242,245,250,0.4)', cursor: 'pointer', display: 'block' }}>
       {displayUrl ? (
         <>
           <img src={displayUrl} alt={label} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: blurred ? 'blur(10px)' : 'none', transform: blurred ? 'scale(1.1)' : 'none' }} />

@@ -8,7 +8,7 @@ import { createClient } from '@/lib/supabase/client'
 interface Props { email?: string; phone?: string; name?: string; type: string }
 
 const c = {
-  cream: '#f4f1eb',
+  cream: '#f2f5fa',
   navy: '#0d1f3c',
   navyMid: '#1a3a5c',
   burgundy: '#1b3a6b',
@@ -131,7 +131,7 @@ export default function VerifyForm({ email, phone, name, type }: Props) {
                 onKeyDown={(e) => handleKeyDown(i, e)}
                 onPaste={handlePaste}
                 disabled={loading}
-                style={{ width: '46px', height: '54px', textAlign: 'center', fontSize: '1.4rem', fontWeight: 600, fontFamily: '"Playfair Display", serif', border: `1px solid ${digit ? c.burgundy : 'rgba(13,31,60,0.18)'}`, background: 'rgba(244,241,235,0.4)', color: c.navy, borderRadius: '6px', outline: 'none', transition: 'border-color 0.2s' }}
+                style={{ width: '46px', height: '54px', textAlign: 'center', fontSize: '1.4rem', fontWeight: 600, fontFamily: '"Playfair Display", serif', border: `1px solid ${digit ? c.burgundy : 'rgba(13,31,60,0.18)'}`, background: 'rgba(242,245,250,0.4)', color: c.navy, borderRadius: '6px', outline: 'none', transition: 'border-color 0.2s' }}
                 onFocus={(e) => (e.target.style.borderColor = c.burgundy)}
                 onBlur={(e) => (e.target.style.borderColor = digit ? c.burgundy : 'rgba(13,31,60,0.18)')} />
             ))}

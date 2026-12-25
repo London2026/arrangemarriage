@@ -19,7 +19,7 @@ const STEPS = ['About You', 'Lifestyle & Habits', 'Your Heritage', 'Preferences'
 const STEP_TIMES = [3, 1, 2, 2, 2, 2, 2, 1] // estimated minutes to fill each step's form
 
 const c = {
-  cream: '#f4f1eb', navy: '#0d1f3c', navyMid: '#1a3a5c',
+  cream: '#f2f5fa', navy: '#0d1f3c', navyMid: '#1a3a5c',
   gold: '#8b6914', goldLight: '#c9a84c', sepia: '#5a6e82', rose: '#9e2a2b',
 }
 
@@ -522,7 +522,7 @@ function OnboardingPage() {
         .ob-progress { width: 100%; max-width: 720px; margin-bottom: 1rem; }
         .ob-topnav { width: 100%; max-width: 720px; display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem; margin-bottom: 0.85rem; flex-wrap: wrap; }
         .ob-topnav a, .ob-topnav button { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; line-height: 1; font-family: Raleway, sans-serif; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; padding: 0.5rem 0.85rem; min-height: 36px; border-radius: 4px; cursor: pointer; border: 1px solid rgba(13,31,60,0.35); background: transparent; color: #2c4a6e; }
-        .ob-topnav button { color: #9e2a2b; }
+        .ob-topnav button { color: #0d1f3c; }
         .ob-card { width: 100%; max-width: 720px; background: #fff; border-radius: 10px; box-shadow: 0 16px 60px rgba(13,31,60,0.12); border: 1px solid rgba(13,31,60,0.08); overflow: hidden; }
         .ob-card-inner { padding: 2.5rem 2.5rem 1.5rem; }
         .ob-nav { padding: 1.25rem 2.5rem 2rem; display: flex; gap: 0.75rem; border-top: 1px solid rgba(13,31,60,0.06); align-items: center; flex-wrap: wrap; }

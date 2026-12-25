@@ -6,9 +6,9 @@ import Image from 'next/image'
 import Footer from '@/components/Footer'
 
 const c = {
-  cream: '#FFF9F2', navy: '#0D2B2B', navyMid: '#1A3D3D',
-  teal: '#1D5252', gold: '#9A7020', goldLight: '#D4A835',
-  sepia: '#5A7870', border: 'rgba(29,82,82,0.15)', rose: '#C47820',
+  cream: '#f2f5fa', navy: '#17264d', navyMid: '#22356a',
+  teal: '#17264d', gold: '#9A7020', goldLight: '#D4A835',
+  sepia: '#5A7870', border: 'rgba(23,38,77,0.15)', rose: '#C47820',
 }
 
 export default function ContactPage() {
@@ -48,7 +48,7 @@ export default function ContactPage() {
   const inp = {
     width: '100%', padding: '0.85rem 1rem', minHeight: '44px',
     border: `1px solid ${c.border}`, borderRadius: '6px',
-    background: 'rgba(255,249,242,0.6)', color: c.navy,
+    background: 'rgba(242,245,250,0.6)', color: c.navy,
     fontSize: '1rem', fontFamily: '"Cormorant Garamond", Georgia, serif',
     outline: 'none', boxSizing: 'border-box' as const,
     transition: 'border-color 0.2s',
@@ -89,7 +89,7 @@ export default function ContactPage() {
         {/* Header */}
         <div style={{ background: c.navy, padding: '1.75rem 2rem', textAlign: 'center' }}>
           <h1 style={{ fontFamily: 'var(--font-playfair,"Playfair Display",serif)', fontSize: '1.6rem', fontWeight: 600, color: c.goldLight, margin: '0 0 0.2rem' }}>Get in Touch</h1>
-          <p style={{ fontFamily: '"Cormorant Garamond",serif', fontSize: '1rem', color: 'rgba(255,249,242,0.7)', fontStyle: 'italic', margin: 0 }}>
+          <p style={{ fontFamily: '"Cormorant Garamond",serif', fontSize: '1rem', color: 'rgba(242,245,250,0.7)', fontStyle: 'italic', margin: 0 }}>
             We typically respond within 24 hours
           </p>
         </div>
@@ -102,13 +102,13 @@ export default function ContactPage() {
               <label style={lbl}>Your Name *</label>
               <input value={form.name} onChange={e => set('name', e.target.value)} placeholder="Arjun Sharma" required style={inp}
                 onFocus={e => (e.target.style.borderColor = c.teal)}
-                onBlur={e => (e.target.style.borderColor = `rgba(29,82,82,0.15)`)} />
+                onBlur={e => (e.target.style.borderColor = `rgba(23,38,77,0.15)`)} />
             </div>
             <div>
               <label style={lbl}>Email Address *</label>
               <input type="email" value={form.email} onChange={e => set('email', e.target.value)} placeholder="you@example.com" required style={inp}
                 onFocus={e => (e.target.style.borderColor = c.teal)}
-                onBlur={e => (e.target.style.borderColor = `rgba(29,82,82,0.15)`)} />
+                onBlur={e => (e.target.style.borderColor = `rgba(23,38,77,0.15)`)} />
             </div>
           </div>
 
@@ -116,7 +116,7 @@ export default function ContactPage() {
             <label style={lbl}>Subject</label>
             <input value={form.subject} onChange={e => set('subject', e.target.value)} placeholder="How can we help?" style={inp}
               onFocus={e => (e.target.style.borderColor = c.teal)}
-              onBlur={e => (e.target.style.borderColor = `rgba(29,82,82,0.15)`)} />
+              onBlur={e => (e.target.style.borderColor = `rgba(23,38,77,0.15)`)} />
           </div>
 
           <div style={{ marginBottom: '1.5rem' }}>
@@ -124,7 +124,7 @@ export default function ContactPage() {
             <textarea value={form.message} onChange={e => set('message', e.target.value)} placeholder="Tell us how we can help you..." required rows={5}
               style={{ ...inp, resize: 'vertical', minHeight: '120px', fontFamily: '"Cormorant Garamond",Georgia,serif' }}
               onFocus={e => (e.target.style.borderColor = c.teal)}
-              onBlur={e => (e.target.style.borderColor = `rgba(29,82,82,0.15)`)} />
+              onBlur={e => (e.target.style.borderColor = `rgba(23,38,77,0.15)`)} />
           </div>
 
           {error && (
@@ -156,7 +156,7 @@ export default function ContactPage() {
             { name: 'Facebook',  handle: 'Arrange Marriage',             href: 'https://www.facebook.com/share/1BbJWLsPok/?mibextid=wwXIfr' },
           ].map(s => (
             <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer"
-              style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.65rem 1rem', background: 'rgba(29,82,82,0.05)', border: `1px solid ${c.border}`, borderRadius: '8px', textDecoration: 'none' }}>
+              style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.65rem 1rem', background: 'rgba(23,38,77,0.05)', border: `1px solid ${c.border}`, borderRadius: '8px', textDecoration: 'none' }}>
               <div style={{ width: '32px', height: '32px', borderRadius: '6px', background: c.teal, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                 <span style={{ fontFamily: 'Arial,sans-serif', fontSize: '0.7rem', fontWeight: 900, color: '#fff', letterSpacing: '0.04em' }}>{s.name.slice(0, 2).toUpperCase()}</span>
               </div>
