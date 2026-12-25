@@ -144,6 +144,7 @@ export default function Navigation() {
           .nav-user-group { gap: 0.6rem; }
         }
         .nav-user-group a { white-space: nowrap; }
+        @media (max-width: 360px) { .nav-bar { padding: 0 0.75rem !important; } .nav-logo-box img { height: 34px !important; } .nav-user-group a { font-size: 0.9375rem !important; } }
         @media (max-width: 640px) {
           .nav-text-links { display: none; }
         }
@@ -332,7 +333,7 @@ export default function Navigation() {
             </div>
             <Link href="/login"    style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.0625rem', fontWeight: 600, color: '#1d2236', textDecoration: 'none', letterSpacing: '0' }}>Sign In</Link>
             <Link href="/signup"
-              style={{ padding: '0.5rem 1.25rem', background: '#fff', color: '#1d2236', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', borderRadius: '4px', textDecoration: 'none' }}>
+              style={{ padding: '0.5rem 1.25rem', background: '#17264d', color: '#fff', fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', borderRadius: '4px', textDecoration: 'none' }}>
               Get Started
             </Link>
           </div>
