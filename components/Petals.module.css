@@ -1,0 +1,27 @@
+.layer { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 40; }
+
+.petal {
+  position: absolute;
+  top: -24px;
+  width: var(--size);
+  height: calc(var(--size) * 1.25);
+  border-radius: 80% 0 70% 40%;
+  background: #e9a3ad;
+  opacity: 0;
+  animation: fall 8s linear infinite;
+}
+.petal:nth-child(3n) { background: #fff1e4; }
+.petal:nth-child(4n) { background: #d9758a; }
+
+/* falls for the first 65% of each cycle, then rests before the next shower */
+@keyframes fall {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+  5% { opacity: 0.85; }
+  58% { opacity: 0.85; }
+  65% { opacity: 0; transform: translate(var(--drift), 105vh) rotate(420deg) rotateX(360deg); }
+  100% { opacity: 0; transform: translate(var(--drift), 105vh) rotate(420deg) rotateX(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer { display: none; }
+}

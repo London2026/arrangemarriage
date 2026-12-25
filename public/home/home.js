@@ -9,15 +9,23 @@
     var photo = frame && frame.querySelector('img');
     var petals = frame && frame.querySelector('.petals');
 
-    /* 1. the wedding photo opens out from the couple, then petals fall once */
+    /* 1. every few seconds the wedding photo opens out from the couple and petals fall */
     if (photo) {
-      gsap.timeline()
-        .fromTo(frame, { clipPath: 'inset(18% 30% 18% 30% round 240px)' },
-          { clipPath: 'inset(0% 0% 0% 0% round 8px)', duration: 1.8, ease: 'power3.inOut', clearProps: 'clipPath' })
-        .fromTo(photo, { scale: 1.3 }, { scale: 1.04, duration: 2.6, ease: 'power2.out' }, 0)
-        .add(function () { shower(petals, frame); }, 1.1);
+      var closed = 'inset(12% 20% 12% 20% round 200px)', open = 'inset(0% 0% 0% 0% round 8px)';
+      var loop = gsap.timeline({ repeat: -1 })
+        .fromTo(frame, { clipPath: closed }, { clipPath: open, duration: 1.8, ease: 'power3.inOut' })
+        .fromTo(photo, { scale: 1.22 }, { scale: 1.04, duration: 2.6, ease: 'power2.out' }, 0)
+        .call(shower, [petals, frame], 1.1)
+        .to(frame, { clipPath: closed, duration: 1.2, ease: 'power3.inOut' }, 6.5)
+        .to(photo, { scale: 1.22, duration: 1.2, ease: 'power2.inOut' }, 6.5);
 
-      /* and draws gently closer to them as the page is scrolled */
+      /* rest while the photo is out of view */
+      ScrollTrigger.create({
+        trigger: frame, start: 'top bottom', end: 'bottom top',
+        onToggle: function (self) { if (self.isActive) loop.play(); else loop.pause(); }
+      });
+
+      /* and it draws gently closer as the page is scrolled */
       gsap.fromTo(frame, { '--zoom': 1 }, {
         '--zoom': 1.1, ease: 'none',
         scrollTrigger: { trigger: frame, start: 'top 88px', end: 'bottom top', scrub: 0.6 }
