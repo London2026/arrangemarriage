@@ -278,7 +278,7 @@ nav { position: fixed; inset: 0 0 auto 0; z-index: 1000; height: 72px; padding: 
 
 /* ── health ── */
 
-.bloodtest-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.bloodtest-notes { display: grid; grid-template-columns: minmax(0, 720px); justify-content: center; gap: 24px; }
 .bloodtest-note { background: var(--white); display: flex; gap: 16px; padding: 24px; border: 1px solid var(--line); border-radius: 8px; }
 .bloodtest-note--alert { border: 2px solid var(--gold); }
 .bloodtest-note-icon { font-size: 32px; color: var(--navy); line-height: 1; }
