@@ -15,7 +15,7 @@ const c = {
   bg: '#07111f', navy: '#0d1f3c', navyMid: '#1a3a5c',
   gold: '#8b6914', goldLight: '#c9a84c',
   sepia: '#5a6e82', ivory: '#f5f0e6', ivoryDim: '#bdb5a6',
-  border: 'rgba(201,168,76,0.18)', borderSub: 'rgba(201,168,76,0.08)',
+  border: '#dce1ec', borderSub: 'rgba(201,168,76,0.08)',
   green: '#16a34a',
 }
 
@@ -39,7 +39,7 @@ function splitChips(value: string): string[] {
 
 function SecHead({ icon, title }: { icon: string; title: string }) {
   return (
-    <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: c.goldLight, margin: '0 0 1rem', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+    <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', margin: '0 0 1rem', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
       <span style={{ fontSize: '1rem' }}>{icon}</span>{title}
     </p>
   )
@@ -49,8 +49,8 @@ function Row({ label, value }: { label: string; value: string | null | undefined
   if (!value && value !== 0) return null
   return (
     <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem', marginBottom: '0.8rem' }}>
-      <span className="prof-row-label" style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.85rem', fontWeight: 600, color: c.ivoryDim, minWidth: '185px', flexShrink: 0 }}>{label}</span>
-      <span style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '1.15rem', color: c.ivory, lineHeight: 1.5 }}>{value}</span>
+      <span className="prof-row-label" style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.85rem', fontWeight: 600, color: '#545a6e', minWidth: '185px', flexShrink: 0 }}>{label}</span>
+      <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.15rem', color: '#1d2236', lineHeight: 1.5 }}>{value}</span>
     </div>
   )
 }
@@ -150,16 +150,16 @@ export default async function ProfilePage() {
   const frontUrl    = profile.front_photo_path ? ownUrlMap[profile.front_photo_path] ?? null : null
 
   const personalityFields = [
-    { icon: '🎬', label: 'My Favourite Reels',           value: profile.fav_reels },
+    { icon: '', label: 'My Favourite Reels',           value: profile.fav_reels },
     { icon: '▶️', label: 'My Favourite YouTube Channel',  value: profile.fav_youtube },
-    { icon: '📺', label: 'My Favourite Web Series',       value: profile.fav_web_series },
-    { icon: '✈️', label: 'My Favourite Travel',           value: profile.fav_travel },
-    { icon: '🍽️', label: 'My Favourite Foods',            value: profile.fav_foods },
-    { icon: '🤖', label: 'My Favourite AI Tools',         value: profile.fav_ai_tools },
+    { icon: '', label: 'My Favourite Web Series',       value: profile.fav_web_series },
+    { icon: '', label: 'My Favourite Travel',           value: profile.fav_travel },
+    { icon: '', label: 'My Favourite Foods',            value: profile.fav_foods },
+    { icon: '', label: 'My Favourite AI Tools',         value: profile.fav_ai_tools },
   ].filter(f => f.value)
 
   return (
-    <div style={{ minHeight: '100vh', background: 'linear-gradient(160deg, #0d0a1a 0%, #07111f 45%, #0f0a18 100%)' }}>
+    <div style={{ minHeight: '100vh', background: 'linear-gradient(160deg, #fff 0%, #f2f5fa 45%, #fff 100%)' }}>
       <style>{`
         @keyframes petalFall {
           0%   { transform: translateY(-40px) translateX(0px) rotate(0deg); opacity: 0; }
@@ -212,7 +212,7 @@ export default async function ProfilePage() {
             left: p.l, fontSize: `${p.size}px`,
             ['--dur' as string]: p.dur, ['--delay' as string]: p.delay,
             ['--sway' as string]: p.sway, ['--spin' as string]: p.spin,
-          }}>🌹</span>
+          }}></span>
         ))}
       </div>
 
@@ -225,51 +225,51 @@ export default async function ProfilePage() {
         <FadeDown>
         <div className="prof-header">
           <div>
-            <h1 className="prof-h1" style={{ fontFamily: 'var(--font-playfair, "Playfair Display", serif)', fontWeight: 600, color: c.ivory, margin: '0 0 0.5rem' }}>My Profile</h1>
+            <h1 className="prof-h1" style={{ fontFamily: 'var(--font-display), serif', fontWeight: 600, color: '#1d2236', margin: '0 0 0.5rem' }}>My Profile</h1>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.45rem 1rem', background: 'rgba(201,168,76,0.1)', border: '1px solid rgba(201,168,76,0.35)', borderRadius: '8px' }}>
-                <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: c.sepia }}>Profile ID</span>
-                <span style={{ fontFamily: '"Courier New", monospace', fontSize: '1.2rem', fontWeight: 900, color: c.goldLight, letterSpacing: '0.12em' }}>AM-{user.id.slice(0, 8).toUpperCase()}</span>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.45rem 1rem', background: 'rgba(201,168,76,0.1)', border: '1px solid #dce1ec', borderRadius: '8px' }}>
+                <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#545a6e' }}>Profile ID</span>
+                <span style={{ fontFamily: '"Courier New", monospace', fontSize: '1.2rem', fontWeight: 900, color: '#7d590f', letterSpacing: '0' }}>AM-{user.id.slice(0, 8).toUpperCase()}</span>
               </div>
               {(!profile.plan || profile.plan === 'free') ? (
-                <Link href="/pricing" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 1rem', background: 'linear-gradient(135deg, rgba(232,200,118,0.18), rgba(201,168,76,0.12))', border: '1px solid rgba(201,168,76,0.5)', borderRadius: '8px', fontFamily: 'Raleway, sans-serif', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: c.goldLight, textDecoration: 'none', whiteSpace: 'nowrap' }}>
-                  ✦ Upgrade →
+                <Link href="/pricing" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 1rem', background: 'linear-gradient(135deg, rgba(232,200,118,0.18), rgba(201,168,76,0.12))', border: '1px solid #dce1ec', borderRadius: '8px', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', textDecoration: 'none', whiteSpace: 'nowrap' }}>
+                  Upgrade →
                 </Link>
               ) : (
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 1rem', background: profile.plan === 'standard' ? 'rgba(74,222,128,0.08)' : 'rgba(201,168,76,0.08)', border: `1px solid ${profile.plan === 'standard' ? 'rgba(74,222,128,0.3)' : 'rgba(201,168,76,0.3)'}`, borderRadius: '8px', fontFamily: 'Raleway, sans-serif', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: profile.plan === 'standard' ? '#4ade80' : c.goldLight }}>
-                  {profile.plan === 'standard' ? '💎 Standard Plan' : '⭐ Starter Plan'}
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 1rem', background: profile.plan === 'standard' ? 'rgba(74,222,128,0.08)' : 'rgba(201,168,76,0.08)', border: `1px solid ${profile.plan === 'standard' ? 'rgba(74,222,128,0.3)' : '#dce1ec'}`, borderRadius: '8px', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: profile.plan === 'standard' ? '#1b6e3c' : '#7d590f' }}>
+                  {profile.plan === 'standard' ? 'Standard Plan' : 'Starter Plan'}
                 </span>
               )}
             </div>
           </div>
-          <Link href="/onboarding?edit=true" style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: c.goldLight, textDecoration: 'none', padding: '0.55rem 1.1rem', border: `1px solid rgba(201,168,76,0.35)`, borderRadius: '6px', whiteSpace: 'nowrap' }}>
-            ✏ Edit Profile
+          <Link href="/onboarding?edit=true" style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', color: '#7d590f', textDecoration: 'none', padding: '0.55rem 1.1rem', border: `1px solid #dce1ec`, borderRadius: '6px', whiteSpace: 'nowrap' }}>
+            Edit Profile
           </Link>
         </div>
         <div style={{ height: '1px', background: `linear-gradient(to right, ${c.goldLight}, transparent)`, marginBottom: '1.75rem' }} />
         </FadeDown>
 
         {/* ── Main profile card ── */}
-        <div className="prof-card-enter" style={{ background: 'rgba(26,58,92,0.25)', border: `1px solid ${c.border}`, borderRadius: '14px', overflow: 'hidden', marginBottom: '2.5rem', boxShadow: '0 8px 40px rgba(0,0,0,0.4)' }}>
+        <div className="prof-card-enter" style={{ background: '#f2f5fa', border: `1px solid ${c.border}`, borderRadius: '14px', overflow: 'hidden', marginBottom: '2.5rem', boxShadow: '0 8px 40px rgba(0,0,0,0.4)' }}>
 
           {/* Header */}
           <div style={{ padding: '1.75rem 1.75rem 1.4rem', borderBottom: `1px solid ${c.borderSub}` }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.4rem', flexWrap: 'wrap' }}>
-              <h2 style={{ fontFamily: 'var(--font-playfair, "Playfair Display", serif)', fontSize: '2rem', fontWeight: 600, color: c.ivory, margin: 0 }}>
+              <h2 style={{ fontFamily: 'var(--font-display), serif', fontSize: '2rem', fontWeight: 600, color: '#1d2236', margin: 0 }}>
                 {profile.full_name}
               </h2>
               {profile.id_verified ? (
-                <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: c.green, background: 'rgba(22,163,74,0.1)', border: '1px solid rgba(22,163,74,0.3)', borderRadius: '20px', padding: '0.28rem 0.75rem' }}>✅ ID Verified</span>
+                <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: c.green, background: 'rgba(22,163,74,0.1)', border: '1px solid rgba(22,163,74,0.3)', borderRadius: '20px', padding: '0.28rem 0.75rem' }}>ID Verified</span>
               ) : (
-                <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#f59e0b', background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.25)', borderRadius: '20px', padding: '0.28rem 0.75rem' }}>⏳ Verification Pending</span>
+                <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', background: 'rgba(245,158,11,0.08)', border: '1px solid #dce1ec', borderRadius: '20px', padding: '0.28rem 0.75rem' }}>Verification Pending</span>
               )}
             </div>
-            <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '1.25rem', color: c.ivoryDim, margin: '0 0 1rem' }}>
+            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1.25rem', color: '#545a6e', margin: '0 0 1rem' }}>
               {profile.age} yrs · {profile.gender} · {profile.city}, {profile.country}
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
               {[profile.religion, profile.caste, profile.mother_tongue].filter(Boolean).map(tag => (
-                <span key={tag} style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.85rem', fontWeight: 600, letterSpacing: '0.08em', padding: '0.35rem 0.9rem', background: 'rgba(201,168,76,0.1)', border: `1px solid rgba(201,168,76,0.25)`, borderRadius: '20px', color: c.goldLight }}>{tag}</span>
+                <span key={tag} style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.85rem', fontWeight: 600, letterSpacing: '0', padding: '0.35rem 0.9rem', background: 'rgba(201,168,76,0.1)', border: `1px solid #dce1ec`, borderRadius: '20px', color: '#7d590f' }}>{tag}</span>
               ))}
             </div>
           </div>
@@ -278,7 +278,7 @@ export default async function ProfilePage() {
           {(back1Url || back2Url) && (
             <div style={{ display: 'grid', gridTemplateColumns: back1Url && back2Url ? '1fr 1fr' : '1fr', gap: '2px' }}>
               {[back1Url, back2Url].filter(Boolean).map((url, i) => (
-                <div key={i} style={{ aspectRatio: '3/4', backgroundColor: c.navy, overflow: 'hidden' }}>
+                <div key={i} style={{ aspectRatio: '3/4', backgroundColor: '#fff', overflow: 'hidden' }}>
                   <img src={url!} alt={`Back photo ${i + 1}`} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
                 </div>
               ))}
@@ -288,17 +288,17 @@ export default async function ProfilePage() {
           {/* Voice recordings */}
           {(voiceUrl || voiceEnUrl) && (
             <Section>
-              <SecHead icon="🎙" title="Voice Introduction" />
+              <SecHead icon="" title="Voice Introduction" />
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 {voiceUrl && (
                   <div>
-                    <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: c.ivoryDim, margin: '0 0 0.4rem' }}>🇮🇳 Mother Tongue</p>
+                    <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', color: '#545a6e', margin: '0 0 0.4rem' }}>Mother Tongue</p>
                     <audio controls src={voiceUrl} preload="none" style={{ width: '100%', accentColor: c.goldLight }} />
                   </div>
                 )}
                 {voiceEnUrl && (
                   <div>
-                    <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: c.ivoryDim, margin: '0 0 0.4rem' }}>🇬🇧 English</p>
+                    <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', color: '#545a6e', margin: '0 0 0.4rem' }}>English</p>
                     <audio controls src={voiceEnUrl} preload="none" style={{ width: '100%', accentColor: c.goldLight }} />
                   </div>
                 )}
@@ -309,11 +309,11 @@ export default async function ProfilePage() {
           {/* Face photo (own — shown clearly) */}
           {frontUrl && (
             <Section>
-              <SecHead icon="📸" title="Your Face Photo (Reveal Photo)" />
+              <SecHead icon="" title="Your Face Photo (Reveal Photo)" />
               <div style={{ borderRadius: '10px', overflow: 'hidden', aspectRatio: '3/4', maxWidth: '320px' }}>
                 <img src={frontUrl} alt="Your face photo" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
               </div>
-              <p style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '0.95rem', color: c.sepia, margin: '0.75rem 0 0', fontStyle: 'italic' }}>
+              <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.95rem', color: '#545a6e', margin: '0.75rem 0 0', fontStyle: 'normal' }}>
                 This photo is blurred for other members until they click &ldquo;Reveal Face Photo&rdquo; on your profile.
               </p>
             </Section>
@@ -321,7 +321,7 @@ export default async function ProfilePage() {
 
           {/* Personal Details */}
           <Section>
-            <SecHead icon="👤" title="Personal Details" />
+            <SecHead icon="" title="Personal Details" />
             <Row label="Birth Year"      value={profile.birth_year} />
             <Row label="Height"          value={profile.height} />
             <Row label="Weight"          value={profile.weight} />
@@ -335,7 +335,7 @@ export default async function ProfilePage() {
 
           {/* Education & Career */}
           <Section>
-            <SecHead icon="🎓" title="Education & Career" />
+            <SecHead icon="" title="Education & Career" />
             <Row label="Education Level"        value={profile.education} />
             <Row label="University / College"   value={profile.university_name} />
             <Row label="Subject / Specialisation" value={profile.education_subject} />
@@ -347,7 +347,7 @@ export default async function ProfilePage() {
 
           {/* Family Background */}
           <Section>
-            <SecHead icon="🏠" title="Family Background" />
+            <SecHead icon="" title="Family Background" />
             <Row label="No. of Brothers"    value={profile.brothers} />
             <Row label="No. of Sisters"     value={profile.sisters} />
             <Row label="Father's Occupation" value={profile.father_occupation} />
@@ -358,7 +358,7 @@ export default async function ProfilePage() {
 
           {/* Lifestyle */}
           <Section>
-            <SecHead icon="🌿" title="Lifestyle" />
+            <SecHead icon="" title="Lifestyle" />
             <Row label="Food Habits"       value={profile.food_habits} />
             <Row label="Smoking"           value={profile.smoking} />
             <Row label="Alcohol"           value={profile.alcohol} />
@@ -370,7 +370,7 @@ export default async function ProfilePage() {
           {/* Looking For */}
           {(profile.pref_gender || profile.pref_age_min || profile.pref_religion || profile.pref_caste || profile.pref_location || profile.pref_education || profile.pref_height || profile.pref_cooking || profile.pref_other) && (
             <Section>
-              <SecHead icon="💑" title="Looking For" />
+              <SecHead icon="" title="Looking For" />
               <Row label="Gender"           value={profile.pref_gender} />
               <Row label="Age Range"        value={profile.pref_age_min ? `${profile.pref_age_min} – ${profile.pref_age_max ?? 60} years` : null} />
               <Row label="Religion"         value={profile.pref_religion} />
@@ -380,9 +380,9 @@ export default async function ProfilePage() {
               <Row label="Preferred Height" value={profile.pref_height} />
               <Row label="Cooking"          value={profile.pref_cooking} />
               {profile.pref_other && (
-                <div style={{ marginTop: '0.5rem', padding: '0.85rem 1rem', background: 'rgba(201,168,76,0.05)', border: `1px solid rgba(201,168,76,0.15)`, borderRadius: '6px' }}>
-                  <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: c.ivoryDim, margin: '0 0 0.5rem' }}>Other Preferences</p>
-                  <p style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '1.1rem', color: c.ivory, margin: 0, lineHeight: 1.65 }}>{profile.pref_other}</p>
+                <div style={{ marginTop: '0.5rem', padding: '0.85rem 1rem', background: 'rgba(201,168,76,0.05)', border: `1px solid #dce1ec`, borderRadius: '6px' }}>
+                  <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', color: '#545a6e', margin: '0 0 0.5rem' }}>Other Preferences</p>
+                  <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.1rem', color: '#1d2236', margin: 0, lineHeight: 1.65 }}>{profile.pref_other}</p>
                 </div>
               )}
             </Section>
@@ -391,22 +391,22 @@ export default async function ProfilePage() {
           {/* Personality & Interests */}
           {personalityFields.length > 0 && (
             <Section>
-              <SecHead icon="✦" title="Personality & Interests" />
+              <SecHead icon="" title="Personality & Interests" />
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 {personalityFields.map(f => (
                   <div key={f.label} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
                     <span style={{ fontSize: '1.2rem', flexShrink: 0, marginTop: '0.1rem' }}>{f.icon}</span>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: c.goldLight, margin: '0 0 0.4rem' }}>{f.label}</p>
+                      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', margin: '0 0 0.4rem' }}>{f.label}</p>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
                         {splitChips(f.value!).map((chip, i) => (
                           isProfileUrl(chip) ? (
                             <a key={i} href={chip} target="_blank" rel="noopener noreferrer"
-                              style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '1.05rem', color: '#7fb3f5', textDecoration: 'underline', padding: '0.3rem 0.85rem', background: 'rgba(201,168,76,0.08)', border: '1px solid rgba(201,168,76,0.15)', borderRadius: '20px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', display: 'block' }}>
+                              style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', color: '#1d4ed8', textDecoration: 'underline', padding: '0.3rem 0.85rem', background: 'rgba(201,168,76,0.08)', border: '1px solid #dce1ec', borderRadius: '20px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', display: 'block' }}>
                               {shortProfileLabel(chip)}
                             </a>
                           ) : (
-                            <span key={i} style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '1.05rem', color: c.ivory, padding: '0.3rem 0.85rem', background: 'rgba(201,168,76,0.08)', border: '1px solid rgba(201,168,76,0.15)', borderRadius: '20px', display: 'inline-block' }}>
+                            <span key={i} style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', color: '#1d2236', padding: '0.3rem 0.85rem', background: 'rgba(201,168,76,0.08)', border: '1px solid #dce1ec', borderRadius: '20px', display: 'inline-block' }}>
                               {chip}
                             </span>
                           )
@@ -424,7 +424,7 @@ export default async function ProfilePage() {
         <div style={{ marginBottom: '2rem' }}>
           <SectionHeader title="Who Revealed Your Photo" count={viewers.length} />
           {viewers.length === 0 ? (
-            <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '1rem', color: c.sepia }}>
+            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#545a6e' }}>
               No one has revealed your photo yet.
             </p>
           ) : (
@@ -438,7 +438,7 @@ export default async function ProfilePage() {
         <div style={{ marginBottom: '2rem' }}>
           <SectionHeader title="Video Meetings" count={meetings.length} />
           {meetings.length === 0 ? (
-            <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '1rem', color: c.sepia }}>
+            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#545a6e' }}>
               No video meeting requests yet.
             </p>
           ) : (
@@ -527,33 +527,33 @@ function SubscriptionSection({ plan, nextBillingDate, planBonusUntil, hasSubscri
       ]
 
   return (
-    <div className="prof-sub" style={{ background: 'rgba(13,31,60,0.3)', border: `1px solid rgba(201,168,76,0.18)`, borderRadius: '12px', marginBottom: '1.5rem' }}>
-      <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: c.goldLight, margin: '0 0 1.25rem', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-        💳 Subscription
+    <div className="prof-sub" style={{ background: '#f2f5fa', border: `1px solid #dce1ec`, borderRadius: '12px', marginBottom: '1.5rem' }}>
+      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', margin: '0 0 1.25rem', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+        Subscription
       </p>
 
       {/* Plan badge + price */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1rem' }}>
         <div>
-          <p style={{ fontFamily: '"Playfair Display", serif', fontSize: '1.35rem', fontWeight: 600, color: c.ivory, margin: '0 0 0.2rem' }}>
-            {isStandard ? '💎 Premium Plan' : isStarter ? '⭐ Starter Plan' : '🔓 Free Plan'}
+          <p style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.35rem', fontWeight: 600, color: '#1d2236', margin: '0 0 0.2rem' }}>
+            {isStandard ? 'Premium Plan' : isStarter ? 'Starter Plan' : 'Free Plan'}
           </p>
-          <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '1rem', color: c.sepia, margin: 0 }}>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#545a6e', margin: 0 }}>
             {isStandard ? '₹550/month' : isStarter ? '₹350/month' : 'No charge · browse freely'}
           </p>
         </div>
         {renewalStr && hasSubscription && (
-          <div style={{ background: 'rgba(201,168,76,0.07)', border: '1px solid rgba(201,168,76,0.2)', borderRadius: '8px', padding: '0.5rem 1rem', textAlign: 'right' }}>
-            <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: c.sepia, margin: '0 0 0.15rem' }}>Next renewal</p>
-            <p style={{ fontFamily: '"Playfair Display", serif', fontSize: '0.95rem', color: c.goldLight, margin: 0 }}>{renewalStr}</p>
+          <div style={{ background: 'rgba(201,168,76,0.07)', border: '1px solid #dce1ec', borderRadius: '8px', padding: '0.5rem 1rem', textAlign: 'right' }}>
+            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#545a6e', margin: '0 0 0.15rem' }}>Next renewal</p>
+            <p style={{ fontFamily: 'var(--font-display), serif', fontSize: '0.95rem', color: '#7d590f', margin: 0 }}>{renewalStr}</p>
           </div>
         )}
       </div>
 
       {/* Referral bonus banner */}
       {bonusActive && bonusStr && (
-        <div style={{ background: 'rgba(74,222,128,0.07)', border: '1px solid rgba(74,222,128,0.25)', borderRadius: '8px', padding: '0.65rem 1rem', marginBottom: '1rem', fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '0.95rem', color: '#4ade80', lineHeight: 1.5 }}>
-          🎁 Referral bonus active — extended access until {bonusStr}
+        <div style={{ background: 'rgba(74,222,128,0.07)', border: '1px solid rgba(74,222,128,0.25)', borderRadius: '8px', padding: '0.65rem 1rem', marginBottom: '1rem', fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '0.95rem', color: '#1b6e3c', lineHeight: 1.5 }}>
+          Referral bonus active — extended access until {bonusStr}
         </div>
       )}
 
@@ -561,16 +561,16 @@ function SubscriptionSection({ plan, nextBillingDate, planBonusUntil, hasSubscri
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', marginBottom: '1.25rem' }}>
         {features.map((f, i) => (
           <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <span style={{ fontSize: '0.9rem', flexShrink: 0 }}>{f.ok ? '✓' : '✗'}</span>
-            <span style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '1rem', color: f.ok ? c.ivoryDim : 'rgba(90,110,130,0.6)', lineHeight: 1.4, textDecoration: f.ok ? 'none' : 'line-through' }}>{f.text}</span>
+            <span style={{ fontSize: '0.9rem', flexShrink: 0 }}>{f.ok ? '✓' : '✕'}</span>
+            <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', color: f.ok ? '#545a6e' : '#545a6e', lineHeight: 1.4, textDecoration: f.ok ? 'none' : 'line-through' }}>{f.text}</span>
           </div>
         ))}
       </div>
 
       {/* CTA */}
       {(isFree || isStarter) && (
-        <Link href="/pricing" className="prof-sub-cta" style={{ padding: '0.65rem 1.75rem', background: 'linear-gradient(135deg,#e8c876,#c9a84c)', color: '#0d1f3c', fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', borderRadius: '6px', textDecoration: 'none' }}>
-          {isFree ? '✦ Upgrade to Starter →' : '✦ Upgrade to Premium →'}
+        <Link href="/pricing" className="prof-sub-cta" style={{ padding: '0.65rem 1.75rem', background: '#17264d', color: '#fff', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', borderRadius: '6px', textDecoration: 'none' }}>
+          {isFree ? 'Upgrade to Starter →' : 'Upgrade to Premium →'}
         </Link>
       )}
     </div>
@@ -580,9 +580,9 @@ function SubscriptionSection({ plan, nextBillingDate, planBonusUntil, hasSubscri
 function SectionHeader({ title, count }: { title: string; count: number }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem' }}>
-      <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.88rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: c.goldLight, margin: 0 }}>✦ {title}</p>
+      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.88rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', margin: 0 }}>{title}</p>
       {count > 0 && (
-        <span style={{ width: '22px', height: '22px', borderRadius: '50%', background: c.goldLight, color: c.navy, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Raleway, sans-serif', fontSize: '0.68rem', fontWeight: 700 }}>{count}</span>
+        <span style={{ width: '22px', height: '22px', borderRadius: '50%', background: '#17264d', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700 }}>{count}</span>
       )}
     </div>
   )

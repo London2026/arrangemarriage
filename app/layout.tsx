@@ -1,15 +1,11 @@
 import './globals.css'
 import type { Metadata } from 'next'
-import { Inter, Playfair_Display } from 'next/font/google'
+import { Mukta, Tiro_Devanagari_Hindi } from 'next/font/google'
 import IdleTimeout from '@/components/IdleTimeout'
 import Petals from '@/components/Petals'
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  variable: '--font-playfair',
-  display: 'swap',
-})
+const text = Mukta({ subsets: ['latin', 'devanagari'], weight: ['400', '600', '700'], variable: '--font-text', display: 'swap' })
+const display = Tiro_Devanagari_Hindi({ subsets: ['latin', 'devanagari'], weight: '400', variable: '--font-display', display: 'swap' })
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.arrangemarriage.co.in'),
@@ -46,7 +42,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${playfair.variable} ${inter.className} antialiased bg-slate-950 text-white min-h-screen`}>
+      <body className={`${text.variable} ${display.variable} ${text.className} antialiased min-h-screen`}>
         <IdleTimeout />
         <Petals />
         {children}

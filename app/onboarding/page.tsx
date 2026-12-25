@@ -419,17 +419,17 @@ function OnboardingPage() {
 
   if (!ready) {
     return (
-      <div style={{ minHeight: '100vh', background: c.cream, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ minHeight: '100vh', background: '#f2f5fa', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ textAlign: 'center' }}>
           <style>{`
             @keyframes logoBreath { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
             @keyframes dotFade { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
             @media (prefers-reduced-motion: reduce) { .ob-load-logo, .ob-load-dot { animation: none !important; } }
           `}</style>
-          <div className="ob-load-logo" style={{ background: '#fff', border: '2px solid #111', borderRadius: 14, width: 160, height: 160, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 18px rgba(13,31,60,0.09)', marginBottom: '0.75rem', animation: 'logoBreath 2.8s ease-in-out infinite' }}>
-            <img src="/arrangemarriage-logo.png" alt="Arrange Marriage" style={{ maxWidth: '144px', maxHeight: '144px', width: 'auto', height: 'auto', objectFit: 'contain', display: 'block' }} />
+          <div className="ob-load-logo" style={{ background: '#fff', border: '2px solid #dce1ec', borderRadius: 14, width: 160, height: 160, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 18px rgba(13,31,60,0.09)', marginBottom: '0.75rem', animation: 'logoBreath 2.8s ease-in-out infinite' }}>
+            <img src="/home/logo.webp" alt="Arrange Marriage" style={{ maxWidth: '144px', maxHeight: '144px', width: 'auto', height: 'auto', objectFit: 'contain', display: 'block' }} />
           </div>
-          <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', color: c.sepia }}>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', color: '#545a6e' }}>
             Preparing your profile
             {[0, 1, 2].map(i => (
               <span key={i} className="ob-load-dot" style={{ animation: `dotFade 1.4s ease-in-out ${i * 0.25}s infinite` }}>.</span>
@@ -514,27 +514,27 @@ function OnboardingPage() {
   }
 
   return (
-    <div className="ob-page" style={{ minHeight: '100dvh', background: c.cream, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0.75rem 0.75rem' }}>
+    <div className="ob-page" style={{ minHeight: '100dvh', background: '#f2f5fa', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0.75rem 0.75rem' }}>
       <style>{`
         .ob-page { box-sizing: border-box; overflow-x: hidden; }
-        .ob-logo-wrap { background: #fff; border: 2px solid #111; border-radius: 14px; width: 190px; height: 190px; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 2px 18px rgba(13,31,60,0.09); margin-bottom: 1.25rem; }
+        .ob-logo-wrap { background: #fff; border: 2px solid #dce1ec; border-radius: 14px; width: 190px; height: 190px; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 2px 18px rgba(13,31,60,0.09); margin-bottom: 1.25rem; }
         .ob-logo { max-width: 174px; max-height: 174px; width: auto; height: auto; object-fit: contain; display: block; }
         .ob-progress { width: 100%; max-width: 720px; margin-bottom: 1rem; }
         .ob-topnav { width: 100%; max-width: 720px; display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem; margin-bottom: 0.85rem; flex-wrap: wrap; }
-        .ob-topnav a, .ob-topnav button { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; line-height: 1; font-family: Raleway, sans-serif; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; padding: 0.5rem 0.85rem; min-height: 36px; border-radius: 4px; cursor: pointer; border: 1px solid rgba(13,31,60,0.35); background: transparent; color: #2c4a6e; }
-        .ob-topnav button { color: #0d1f3c; }
-        .ob-card { width: 100%; max-width: 720px; background: #fff; border-radius: 10px; box-shadow: 0 16px 60px rgba(13,31,60,0.12); border: 1px solid rgba(13,31,60,0.08); overflow: hidden; }
+        .ob-topnav a, .ob-topnav button { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; line-height: 1; font-family: var(--font-text), sans-serif; font-size:0.8125rem; font-weight: 600; letter-spacing:0; text-transform: none; text-decoration: none; padding: 0.5rem 0.85rem; min-height: 36px; border-radius: 4px; cursor: pointer; border: 1px solid #dce1ec; background: transparent; color: #545a6e; }
+        .ob-topnav button { color: #17264d; }
+        .ob-card { width: 100%; max-width: 720px; background: #fff; border-radius: 10px; box-shadow: 0 16px 60px rgba(13,31,60,0.12); border: 1px solid #dce1ec; overflow: hidden; }
         .ob-card-inner { padding: 2.5rem 2.5rem 1.5rem; }
-        .ob-nav { padding: 1.25rem 2.5rem 2rem; display: flex; gap: 0.75rem; border-top: 1px solid rgba(13,31,60,0.06); align-items: center; flex-wrap: wrap; }
-        .ob-btn-back { padding: 0.85rem 1.5rem; min-height: 48px; background: transparent; border: 1px solid rgba(13,31,60,0.2); color: #5a6e82; font-family: Raleway, sans-serif; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; border-radius: 4px; white-space: nowrap; transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease; }
-        .ob-btn-back:hover { border-color: #1b3a6b; color: #1b3a6b; transform: translateY(-1px); }
-        .ob-btn-next { padding: 0.85rem 2.25rem; min-height: 48px; border: none; font-family: Raleway, sans-serif; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; border-radius: 4px; transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease; white-space: nowrap; }
+        .ob-nav { padding: 1.25rem 2.5rem 2rem; display: flex; gap: 0.75rem; border-top: 1px solid #dce1ec; align-items: center; flex-wrap: wrap; }
+        .ob-btn-back { padding: 0.85rem 1.5rem; min-height: 48px; background: transparent; border: 1px solid #dce1ec; color: #545a6e; font-family: var(--font-text), sans-serif; font-size: 0.85rem; font-weight: 600; letter-spacing:0; text-transform: none; cursor: pointer; border-radius: 4px; white-space: nowrap; transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease; }
+        .ob-btn-back:hover { border-color: #1b3a6b; color: #17264d; transform: translateY(-1px); }
+        .ob-btn-next { padding: 0.85rem 2.25rem; min-height: 48px; border: none; font-family: var(--font-text), sans-serif; font-size: 0.85rem; font-weight: 600; letter-spacing:0; text-transform: none; border-radius: 4px; transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease; white-space: nowrap; }
         .ob-btn-next:hover { box-shadow: 0 4px 18px rgba(139,105,20,0.3); transform: translateY(-1px); }
         @media (prefers-reduced-motion: reduce) {
           .ob-btn-back, .ob-btn-next { transition: none; }
           .ob-btn-back:hover, .ob-btn-next:hover { transform: none; }
         }
-        .ob-step-h2 { font-family: var(--font-playfair, "Playfair Display", serif); font-size: 1.9rem; font-weight: 600; }
+        .ob-step-h2 { font-family: var(--font-display), serif; font-size: 1.9rem; font-weight: 600; }
         .ob-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.1rem; }
         @media (max-width: 640px) {
           .ob-page { justify-content: flex-start !important; padding: 0.75rem 0.5rem 1.5rem !important; }
@@ -543,11 +543,11 @@ function OnboardingPage() {
           .ob-progress { margin-bottom: 0.6rem; }
           .ob-card-inner { padding: 1.25rem 1rem 1rem !important; }
           .ob-nav { padding: 0.75rem 1rem 1.25rem !important; gap: 0.5rem !important; }
-          .ob-btn-back { padding: 0.75rem 1rem !important; font-size: 0.78rem !important; min-height: 48px !important; }
-          .ob-btn-next { padding: 0.75rem 1.25rem !important; font-size: 0.78rem !important; min-height: 48px !important; flex: 1 !important; }
+          .ob-btn-back { padding: 0.75rem 1rem !important; font-size:0.8125rem !important; min-height: 48px !important; }
+          .ob-btn-next { padding: 0.75rem 1.25rem !important; font-size:0.8125rem !important; min-height: 48px !important; flex: 1 !important; }
           .ob-step-h2 { font-size: 1.35rem !important; }
           .ob-topnav { gap: 0.35rem !important; margin-bottom: 0.6rem !important; }
-          .ob-topnav a, .ob-topnav button { font-size: 0.68rem !important; padding: 0.5rem 0.65rem !important; min-height: 36px !important; }
+          .ob-topnav a, .ob-topnav button { font-size:0.8125rem !important; padding: 0.5rem 0.65rem !important; min-height: 36px !important; }
           .ob-row { grid-template-columns: 1fr !important; gap: 0.75rem !important; }
         }
         @media (max-width: 380px) {
@@ -568,26 +568,26 @@ function OnboardingPage() {
         <div style={{ textAlign: 'center', marginBottom: '1.25rem' }}>
           <Link href="/" style={{ textDecoration: 'none', display: 'inline-block' }}>
             <div className="ob-logo-wrap">
-              <img src="/arrangemarriage-logo.png" alt="Arrange Marriage" className="ob-logo" />
+              <img src="/home/logo.webp" alt="Arrange Marriage" className="ob-logo" />
             </div>
           </Link>
         </div>
 
         {/* Progress bar */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-          <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.85rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: c.gold }}>
+          <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.85rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f' }}>
             Step {step + 1} of {STEPS.length}
           </span>
-          <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.9rem', color: c.sepia }}>
-            {STEPS[step]} <span style={{ opacity: 0.7 }}>· ⏱ ~{STEP_TIMES[step]} min</span>
+          <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.9rem', color: '#545a6e' }}>
+            {STEPS[step]} <span style={{ opacity: 0.7 }}>·  ~{STEP_TIMES[step]} min</span>
           </span>
         </div>
-        <div style={{ height: '3px', background: 'rgba(13,31,60,0.08)', borderRadius: '2px' }}>
+        <div style={{ height: '3px', background: '#f2f5fa', borderRadius: '2px' }}>
           <div style={{ height: '100%', background: c.gold, borderRadius: '2px', width: `${progress}%`, transition: 'width 0.5s ease' }} />
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '0.4rem' }}>
           {STEPS.map((_, i) => (
-            <div key={i} style={{ width: '6px', height: '6px', borderRadius: '50%', background: i <= step ? c.gold : 'rgba(13,31,60,0.12)', transition: 'background 0.3s' }} />
+            <div key={i} style={{ width: '6px', height: '6px', borderRadius: '50%', background: i <= step ? c.gold : '#f2f5fa', transition: 'background 0.3s' }} />
           ))}
         </div>
       </div>
@@ -627,12 +627,12 @@ function OnboardingPage() {
           </MotionConfig>
 
           {error && (
-            <div style={{ marginTop: '1rem', background: 'rgba(158,42,43,0.07)', border: '1px solid rgba(158,42,43,0.2)', borderRadius: '4px', padding: '0.65rem 0.9rem', color: c.rose, fontSize: '0.9rem', fontFamily: '"Cormorant Garamond", serif', textAlign: 'center' }}>
+            <div style={{ marginTop: '1rem', background: 'rgba(158,42,43,0.07)', border: '1px solid #dce1ec', borderRadius: '4px', padding: '0.65rem 0.9rem', color: '#b3261e', fontSize: '0.9rem', fontFamily: 'var(--font-text), sans-serif', textAlign: 'center' }}>
               {error}
             </div>
           )}
           {savedMsg && (
-            <div style={{ marginTop: '1rem', background: 'rgba(29,82,82,0.07)', border: '1px solid rgba(29,82,82,0.25)', borderRadius: '4px', padding: '0.65rem 0.9rem', color: '#1d5252', fontSize: '0.9rem', fontFamily: '"Cormorant Garamond", serif', textAlign: 'center' }}>
+            <div style={{ marginTop: '1rem', background: '#f2f5fa', border: '1px solid #dce1ec', borderRadius: '4px', padding: '0.65rem 0.9rem', color: '#17264d', fontSize: '0.9rem', fontFamily: 'var(--font-text), sans-serif', textAlign: 'center' }}>
               ✓ {savedMsg}
             </div>
           )}
@@ -647,22 +647,22 @@ function OnboardingPage() {
               </button>
             )}
             <button onClick={saveProgress} disabled={saving} className="ob-btn-back"
-              style={{ color: '#1d5252', borderColor: 'rgba(29,82,82,0.35)' }}>
-              {saving ? '…' : '💾 Save'}
+              style={{ color: '#17264d', borderColor: '#dce1ec' }}>
+              {saving ? '…' : 'Save'}
             </button>
             {autoSaveStatus === 'saving' && (
-              <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.68rem', color: c.sepia, letterSpacing: '0.05em' }}>
+              <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', letterSpacing: '0' }}>
                 Saving…
               </span>
             )}
             {autoSaveStatus === 'saved' && (
-              <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.68rem', color: '#1d5252', letterSpacing: '0.05em' }}>
+              <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#17264d', letterSpacing: '0' }}>
                 ✓ Auto-saved
               </span>
             )}
           </div>
           <button onClick={handleNext} disabled={saving} className="ob-btn-next"
-            style={{ background: saving ? c.navyMid : c.navy, color: c.goldLight, cursor: saving ? 'default' : 'pointer' }}>
+            style={{ background: saving ? '#6b7391' : '#17264d', color: '#fff', cursor: saving ? 'default' : 'pointer' }}>
             {saving ? 'Saving…' : step === 6 ? (isEdit ? 'Save Changes ✓' : 'Complete Profile ✓') : 'Continue →'}
           </button>
         </div>
@@ -671,16 +671,16 @@ function OnboardingPage() {
       {/* Save & Exit */}
       <div style={{ marginTop: '1.25rem', textAlign: 'center' }}>
         <button onClick={saveAndExit} disabled={saving}
-          style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#3B5A5A', background: '#fff', border: '2px solid rgba(29,82,82,0.35)', borderRadius: '6px', padding: '0.7rem 2rem', cursor: saving ? 'default' : 'pointer', transition: 'all 0.2s', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' }}>
-          💾 Save &amp; Exit
+          style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#545a6e', background: '#fff', border: '2px solid #dce1ec', borderRadius: '6px', padding: '0.7rem 2rem', cursor: saving ? 'default' : 'pointer', transition: 'all 0.2s', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' }}>
+          Save &amp; Exit
         </button>
-        <p style={{ fontFamily: 'Raleway, sans-serif', fontWeight: 600, fontSize: '0.78rem', color: '#3B5A5A', margin: '0.55rem 0 0', lineHeight: 1.6, letterSpacing: '0.02em' }}>
+        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontWeight: 600, fontSize: '0.8125rem', color: '#545a6e', margin: '0.55rem 0 0', lineHeight: 1.6, letterSpacing: '0' }}>
           You can save your progress and come back anytime —<br />
           everything entered so far will be saved.
         </p>
       </div>
-      <p style={{ marginTop: '0.75rem', fontFamily: 'Raleway, sans-serif', fontSize: '0.58rem', letterSpacing: '0.1em', color: 'rgba(90,110,130,0.45)', textAlign: 'center' }}>
-        🔒 Your data is encrypted and private
+      <p style={{ marginTop: '0.75rem', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', color: '#545a6e', textAlign: 'center' }}>
+        Your data is encrypted and private
       </p>
     </div>
   )

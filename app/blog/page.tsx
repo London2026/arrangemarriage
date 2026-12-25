@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 }
 
 const c = {
-  page: '#07111f', card: '#1e3358', border: 'rgba(201,168,76,0.25)',
+  page: '#07111f', card: '#1e3358', border: '#dce1ec',
   ivory: '#f5f0e6', ivoryDim: '#bdb5a6', gold: '#c9a84c', navy: '#0d1f3c',
   sepia: '#5a6e82',
 }
@@ -24,7 +24,7 @@ export default function BlogIndexPage() {
   const posts = getSortedBlogPosts()
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: c.page }}>
+    <div style={{ minHeight: '100vh', backgroundColor: '#f2f5fa' }}>
       <style>{`
         .blog-main { padding: 6.5rem 1.5rem 6rem; }
         .blog-h1 { font-size: 2.4rem; }
@@ -39,13 +39,13 @@ export default function BlogIndexPage() {
 
       <main className="blog-main" style={{ maxWidth: '780px', margin: '0 auto' }}>
         <div style={{ marginBottom: '2.5rem' }}>
-          <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: c.gold, margin: '0 0 0.6rem' }}>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', margin: '0 0 0.6rem' }}>
             From Arrange Marriage
           </p>
-          <h1 className="blog-h1" style={{ fontFamily: 'var(--font-playfair, "Playfair Display", serif)', fontWeight: 600, color: c.ivory, margin: '0 0 0.75rem' }}>
+          <h1 className="blog-h1" style={{ fontFamily: 'var(--font-display), serif', fontWeight: 600, color: '#1d2236', margin: '0 0 0.75rem' }}>
             The Blog
           </h1>
-          <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '1.2rem', color: c.ivoryDim, maxWidth: '54ch', lineHeight: 1.6 }}>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1.2rem', color: '#545a6e', maxWidth: '54ch', lineHeight: 1.6 }}>
             Notes on finding the right partner, staying safe, and getting the most out of Arrange Marriage.
           </p>
           <div style={{ height: '1px', background: 'linear-gradient(to right, #c9a84c, transparent)', marginTop: '1.5rem' }} />
@@ -54,22 +54,22 @@ export default function BlogIndexPage() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
           {posts.map((post) => (
             <Link key={post.slug} href={`/blog/${post.slug}`} style={{ textDecoration: 'none' }}>
-              <article style={{ background: c.card, border: `1px solid ${c.border}`, borderRadius: '14px', padding: 'clamp(1.25rem, 4vw, 1.75rem)', transition: 'border-color 0.2s' }}>
+              <article style={{ background: '#fff', border: `1px solid ${c.border}`, borderRadius: '14px', padding: 'clamp(1.25rem, 4vw, 1.75rem)', transition: 'border-color 0.2s' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '0.6rem' }}>
-                  <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', background: 'rgba(201,168,76,0.12)', border: `1px solid ${c.border}`, color: c.gold, borderRadius: '20px', padding: '0.2rem 0.7rem' }}>
+                  <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', background: 'rgba(201,168,76,0.12)', border: `1px solid ${c.border}`, color: '#7d590f', borderRadius: '20px', padding: '0.2rem 0.7rem' }}>
                     {post.tag}
                   </span>
-                  <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', color: c.sepia, letterSpacing: '0.04em' }}>
+                  <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', letterSpacing: '0' }}>
                     {formatDate(post.date)}
                   </span>
                 </div>
-                <h2 style={{ fontFamily: 'var(--font-playfair, "Playfair Display", serif)', fontSize: '1.35rem', fontWeight: 600, color: c.ivory, margin: '0 0 0.5rem', lineHeight: 1.35, overflowWrap: 'anywhere' }}>
+                <h2 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.35rem', fontWeight: 600, color: '#1d2236', margin: '0 0 0.5rem', lineHeight: 1.35, overflowWrap: 'anywhere' }}>
                   {post.title}
                 </h2>
-                <p style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '1.05rem', color: c.ivoryDim, lineHeight: 1.6, margin: '0 0 0.75rem', overflowWrap: 'anywhere' }}>
+                <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', color: '#545a6e', lineHeight: 1.6, margin: '0 0 0.75rem', overflowWrap: 'anywhere' }}>
                   {post.description}
                 </p>
-                <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: c.gold }}>
+                <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f' }}>
                   Read more →
                 </span>
               </article>

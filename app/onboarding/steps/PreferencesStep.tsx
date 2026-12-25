@@ -1,8 +1,8 @@
 import React from 'react'
 
 const c = { navy: '#0d1f3c', gold: '#8b6914', sepia: '#5a6e82', textMid: '#2c4a6e' }
-const label = { display: 'block', fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', fontWeight: 600 as const, letterSpacing: '0.18em', textTransform: 'uppercase' as const, color: c.textMid, marginBottom: '0.45rem' }
-const inp = { width: '100%', padding: '0.75rem 0.9rem', minHeight: '44px', border: '1px solid rgba(13,31,60,0.18)', background: 'rgba(242,245,250,0.4)', color: c.navy, fontSize: '1rem', fontFamily: '"Cormorant Garamond", Georgia, serif', outline: 'none', borderRadius: '4px', boxSizing: 'border-box' as const, transition: 'border-color 0.2s', appearance: 'auto' as const }
+const label = { display: 'block', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600 as const, letterSpacing: '0', textTransform: 'none', color: '#545a6e', marginBottom: '0.45rem' }
+const inp = { width: '100%', padding: '0.75rem 0.9rem', minHeight: '44px', border: '1px solid #dce1ec', background: '#f2f5fa', color: '#17264d', fontSize: '1rem', fontFamily: 'var(--font-text), sans-serif', outline: 'none', borderRadius: '4px', boxSizing: 'border-box' as const, transition: 'border-color 0.2s', appearance: 'auto' as const }
 const field = { marginBottom: '1.1rem' }
 const focus = (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement>) => (e.target.style.borderColor = '#1b3a6b')
 const blur  = (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement>) => (e.target.style.borderColor = 'rgba(13,31,60,0.18)')
@@ -46,12 +46,12 @@ export default function PreferencesStep({ data, onChange }: Props) {
   return (
     <div>
       <style>{`
-        .pref-gender-btn{flex:1;min-height:48px;padding:0.75rem 0.5rem;border-radius:4px;font-family:Raleway,sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;touch-action:manipulation}
+        .pref-gender-btn{flex:1;min-height:48px;padding:0.75rem 0.5rem;border-radius:4px;font-family:var(--font-text), sans-serif;font-size:0.8125rem;font-weight:600;letter-spacing:0;text-transform:none;cursor:pointer;transition:all 0.2s;touch-action:manipulation}
         .pref-age-row{display:flex;align-items:center;gap:0.75rem}
         @media(max-width:480px){.pref-age-row{flex-direction:column;align-items:stretch;gap:0.5rem}.pref-age-sep{display:none}}
       `}</style>
-      <h2 className="ob-step-h2" style={{ color: c.navy, margin: '0 0 0.25rem' }}>Who are you looking for?</h2>
-      <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '1rem', color: c.sepia, margin: '0 0 1rem' }}>
+      <h2 className="ob-step-h2" style={{ color: '#17264d', margin: '0 0 0.25rem' }}>Who are you looking for?</h2>
+      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#545a6e', margin: '0 0 1rem' }}>
         Set your partner preferences
       </p>
       <div style={{ height: '1px', background: `linear-gradient(to right, ${c.gold}, transparent)`, marginBottom: '1.25rem' }} />
@@ -62,7 +62,7 @@ export default function PreferencesStep({ data, onChange }: Props) {
         <div style={{ display: 'flex', gap: '0.5rem' }}>
           {GENDERS.map(g => (
             <button key={g} type="button" onClick={() => onChange('prefGender', g)} className="pref-gender-btn"
-              style={{ border: data.prefGender === g ? '1px solid #1b3a6b' : '1px solid rgba(13,31,60,0.18)', background: data.prefGender === g ? 'rgba(27,58,107,0.07)' : 'transparent', color: data.prefGender === g ? '#1b3a6b' : c.sepia }}>
+              style={{ border: data.prefGender === g ? '1px solid #1b3a6b' : '1px solid #dce1ec', background: data.prefGender === g ? '#f2f5fa' : 'transparent', color: data.prefGender === g ? '#17264d' : '#545a6e' }}>
               {g}
             </button>
           ))}
@@ -76,7 +76,7 @@ export default function PreferencesStep({ data, onChange }: Props) {
           <input type="number" min={18} max={99} value={data.prefAgeMin}
             onChange={e => onChange('prefAgeMin', e.target.value)}
             style={{ ...inp, textAlign: 'center' }} onFocus={focus} onBlur={blur} />
-          <span className="pref-age-sep" style={{ fontFamily: '"Cormorant Garamond", serif', color: c.sepia, flexShrink: 0 }}>to</span>
+          <span className="pref-age-sep" style={{ fontFamily: 'var(--font-text), sans-serif', color: '#545a6e', flexShrink: 0 }}>to</span>
           <input type="number" min={18} max={100} value={data.prefAgeMax}
             onChange={e => onChange('prefAgeMax', e.target.value)}
             style={{ ...inp, textAlign: 'center' }} onFocus={focus} onBlur={blur} />
@@ -147,7 +147,7 @@ export default function PreferencesStep({ data, onChange }: Props) {
           onFocus={e => (e.target.style.borderColor = '#1b3a6b')}
           onBlur={e => (e.target.style.borderColor = 'rgba(13,31,60,0.18)')}
         />
-        <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.7rem', color: c.sepia, margin: '0.2rem 0 0' }}>
+        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', margin: '0.2rem 0 0' }}>
           Write freely — this helps members understand exactly what you are looking for
         </p>
       </div>

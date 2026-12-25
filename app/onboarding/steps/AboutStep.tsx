@@ -2,8 +2,8 @@ import React from 'react'
 import { COUNTRY_CODES, splitPhone, joinPhone } from '@/lib/validatePhone'
 
 const c = { navy: '#0d1f3c', gold: '#8b6914', sepia: '#5a6e82', textMid: '#2c4a6e', rose: '#9e2a2b', teal: '#1D5252' }
-const label = { display: 'block', fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', fontWeight: 600 as const, letterSpacing: '0.18em', textTransform: 'uppercase' as const, color: c.textMid, marginBottom: '0.45rem' }
-const inp = { width: '100%', padding: '0.75rem 0.9rem', minHeight: '44px', border: '1px solid rgba(13,31,60,0.18)', background: 'rgba(242,245,250,0.4)', color: c.navy, fontSize: '1rem', fontFamily: '"Cormorant Garamond", Georgia, serif', outline: 'none', borderRadius: '4px', boxSizing: 'border-box' as const, transition: 'border-color 0.2s', appearance: 'auto' as const }
+const label = { display: 'block', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600 as const, letterSpacing: '0', textTransform: 'none', color: '#545a6e', marginBottom: '0.45rem' }
+const inp = { width: '100%', padding: '0.75rem 0.9rem', minHeight: '44px', border: '1px solid #dce1ec', background: '#f2f5fa', color: '#17264d', fontSize: '1rem', fontFamily: 'var(--font-text), sans-serif', outline: 'none', borderRadius: '4px', boxSizing: 'border-box' as const, transition: 'border-color 0.2s', appearance: 'auto' as const }
 const field = { marginBottom: '1.1rem' }
 const focus = (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement>) => (e.target.style.borderColor = '#1b3a6b')
 const blur  = (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement>) => (e.target.style.borderColor = 'rgba(13,31,60,0.18)')
@@ -59,8 +59,8 @@ function Inp({ lbl, k, val, ph, type = 'text', onChange }: { lbl: string; k: str
 export default function AboutStep({ data, onChange }: Props) {
   return (
     <div>
-      <h2 className="ob-step-h2" style={{ color: c.navy, margin: '0 0 0.25rem' }}>Tell us about yourself</h2>
-      <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '1rem', color: c.sepia, margin: '0 0 1rem' }}>
+      <h2 className="ob-step-h2" style={{ color: '#17264d', margin: '0 0 0.25rem' }}>Tell us about yourself</h2>
+      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#545a6e', margin: '0 0 1rem' }}>
         Help us find your perfect match
       </p>
       <div style={{ height: '1px', background: `linear-gradient(to right, ${c.gold}, transparent)`, marginBottom: '1.25rem' }} />
@@ -68,7 +68,7 @@ export default function AboutStep({ data, onChange }: Props) {
       <style>{`
         .ob-name-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1.1rem}
         @media(max-width:640px){.ob-name-grid{grid-template-columns:1fr}}
-        .ob-gender-btn{flex:1;min-height:48px;padding:0.75rem 0.3rem;border-radius:4px;font-family:Raleway,sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;touch-action:manipulation}
+        .ob-gender-btn{flex:1;min-height:48px;padding:0.75rem 0.3rem;border-radius:4px;font-family:var(--font-text), sans-serif;font-size:0.8125rem;font-weight:600;letter-spacing:0;text-transform:none;cursor:pointer;transition:all 0.2s;touch-action:manipulation}
       `}</style>
 
       {/* Name */}
@@ -76,7 +76,7 @@ export default function AboutStep({ data, onChange }: Props) {
         <Inp lbl="First Name" k="firstName" val={data.firstName} ph="e.g. Anup" onChange={onChange} />
         <div>
           <Inp lbl="Last Name" k="lastName" val={data.lastName} ph="e.g. Sharma" onChange={onChange} />
-          <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', color: c.sepia, margin: '0.2rem 0 0', letterSpacing: '0.05em' }}>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', margin: '0.2rem 0 0', letterSpacing: '0' }}>
             Others see first name + initial only
           </p>
         </div>
@@ -85,7 +85,7 @@ export default function AboutStep({ data, onChange }: Props) {
       {/* Birth Year */}
       <div style={field}>
         <Inp lbl="Birth Year" k="birthYear" val={data.birthYear} ph="e.g. 1995" type="number" onChange={onChange} />
-        <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', color: c.sepia, margin: '0.3rem 0 0', letterSpacing: '0.05em' }}>
+        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', margin: '0.3rem 0 0', letterSpacing: '0' }}>
           We only ask for your birth year, not your full date of birth
         </p>
       </div>
@@ -98,7 +98,7 @@ export default function AboutStep({ data, onChange }: Props) {
           <div style={{ display: 'flex', gap: '0.4rem' }}>
             {GENDERS.map(g => (
               <button key={g} type="button" onClick={() => onChange('gender', g)} className="ob-gender-btn"
-                style={{ border: data.gender === g ? '1px solid #1b3a6b' : '1px solid rgba(13,31,60,0.18)', background: data.gender === g ? 'rgba(27,58,107,0.07)' : 'transparent', color: data.gender === g ? '#1b3a6b' : c.sepia }}>
+                style={{ border: data.gender === g ? '1px solid #1b3a6b' : '1px solid #dce1ec', background: data.gender === g ? '#f2f5fa' : 'transparent', color: data.gender === g ? '#17264d' : '#545a6e' }}>
                 {g}
               </button>
             ))}
@@ -131,8 +131,8 @@ export default function AboutStep({ data, onChange }: Props) {
 
       {/* Mobile — required, country code and number kept in separate fields */}
       <div style={{ ...field }}>
-        <label style={{ ...label, color: c.teal }}>
-          Mobile Number <span style={{ color: '#e74c3c' }}>*</span>
+        <label style={{ ...label, color: '#17264d' }}>
+          Mobile Number <span style={{ color: '#b3261e' }}>*</span>
         </label>
         {(() => {
           const { countryCode, localNumber } = splitPhone(data.phone)
@@ -150,9 +150,9 @@ export default function AboutStep({ data, onChange }: Props) {
             </div>
           )
         })()}
-        <div style={{ marginTop: '0.4rem', background: 'rgba(29,82,82,0.06)', border: '1px solid rgba(29,82,82,0.2)', borderRadius: '4px', padding: '0.45rem 0.7rem' }}>
-          <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.78rem', color: c.sepia, margin: 0, lineHeight: 1.5 }}>
-            📲 Meeting requests will be sent to this number.
+        <div style={{ marginTop: '0.4rem', background: '#f2f5fa', border: '1px solid #dce1ec', borderRadius: '4px', padding: '0.45rem 0.7rem' }}>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', margin: 0, lineHeight: 1.5 }}>
+            Meeting requests will be sent to this number.
           </p>
         </div>
       </div>

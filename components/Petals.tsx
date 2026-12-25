@@ -3,8 +3,8 @@
 import { usePathname } from 'next/navigation'
 import styles from './Petals.module.css'
 
-// No petals on legal text, the suspension notice or the staff panel.
-const QUIET = ['/terms', '/privacy', '/suspended', '/unsubscribe', '/admin']
+// No petals on the blog, contact, legal text, the suspension notice or the staff panel.
+const QUIET = ['/blog', '/contact', '/terms', '/privacy', '/suspended', '/unsubscribe', '/admin']
 // Welcoming pages get a fuller shower; pages where members are busy get a few.
 const BUSY = ['/discover', '/profile', '/onboarding']
 

@@ -12,7 +12,7 @@ const ACTIVITY_EVENTS = ['mousemove', 'mousedown', 'keydown', 'touchstart', 'scr
 
 const c = {
   navy: '#0d1f3c', ivory: '#f5f0e6', ivoryDim: '#bdb5a6', gold: '#c9a84c',
-  border: 'rgba(201,168,76,0.3)',
+  border: '#dce1ec',
 }
 
 export default function IdleTimeout() {
@@ -97,22 +97,21 @@ export default function IdleTimeout() {
   if (!warning) return null
 
   return (
-    <div style={{ position: 'fixed', inset: 0, zIndex: 1000, background: 'rgba(7,17,31,0.75)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
-      <div style={{ background: c.navy, border: `1px solid ${c.border}`, borderRadius: '14px', padding: 'clamp(1.25rem, 5vw, 2rem)', maxWidth: '380px', width: '100%', textAlign: 'center', boxShadow: '0 20px 60px rgba(0,0,0,0.6)' }}>
-        <div style={{ fontSize: '2rem', marginBottom: '0.75rem' }}>⏳</div>
-        <h2 style={{ fontFamily: 'var(--font-playfair, "Playfair Display", serif)', fontSize: '1.3rem', fontWeight: 600, color: c.ivory, margin: '0 0 0.5rem' }}>
+    <div style={{ position: 'fixed', inset: 0, zIndex: 1000, background: 'rgba(14,26,58,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
+      <div style={{ background: '#fff', border: `1px solid ${c.border}`, borderRadius: '14px', padding: 'clamp(1.25rem, 5vw, 2rem)', maxWidth: '380px', width: '100%', textAlign: 'center', boxShadow: '0 20px 60px rgba(0,0,0,0.6)' }}>
+        <h2 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.3rem', fontWeight: 600, color: '#1d2236', margin: '0 0 0.5rem' }}>
           Still there?
         </h2>
-        <p style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '1.05rem', color: c.ivoryDim, margin: '0 0 1.5rem', lineHeight: 1.6 }}>
+        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', color: '#545a6e', margin: '0 0 1.5rem', lineHeight: 1.6 }}>
           You&apos;ve been inactive for a while. For your security, you&apos;ll be signed out in{' '}
-          <strong style={{ color: c.gold }}>{secondsLeft}s</strong> unless you stay logged in.
+          <strong style={{ color: '#7d590f' }}>{secondsLeft}s</strong> unless you stay logged in.
         </p>
         <button onClick={resetIdleTimer}
-          style={{ width: '100%', padding: '0.85rem', marginBottom: '0.6rem', background: `linear-gradient(135deg, #e8c876, ${c.gold})`, color: c.navy, border: 'none', borderRadius: '6px', fontFamily: 'Raleway, sans-serif', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', cursor: 'pointer' }}>
+          style={{ width: '100%', padding: '0.85rem', marginBottom: '0.6rem', background: '#17264d', color: '#fff', border: 'none', borderRadius: '6px', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', cursor: 'pointer' }}>
           Stay Logged In
         </button>
         <button onClick={handleSignOut}
-          style={{ width: '100%', padding: '0.7rem', background: 'none', border: 'none', color: c.ivoryDim, fontFamily: 'Raleway, sans-serif', fontSize: '0.7rem', letterSpacing: '0.08em', textTransform: 'uppercase', cursor: 'pointer', textDecoration: 'underline' }}>
+          style={{ width: '100%', padding: '0.7rem', background: 'none', border: 'none', color: '#545a6e', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', textTransform: 'none', cursor: 'pointer', textDecoration: 'underline' }}>
           Log Out Now
         </button>
       </div>

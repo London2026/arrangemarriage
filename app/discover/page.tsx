@@ -286,7 +286,7 @@ export default async function DiscoverPage() {
   }))
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#07111f' }}>
+    <div style={{ minHeight: '100vh', backgroundColor: '#f2f5fa' }}>
       <style>{`
         .disc-main { padding: 5.5rem 1.5rem 5rem; }
         .disc-h1 { font-size: 2rem; }
@@ -307,7 +307,7 @@ export default async function DiscoverPage() {
         {/* Heading */}
         <div style={{ marginBottom: '1.5rem' }}>
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap', marginBottom: '0.5rem' }}>
-            <h1 className="disc-h1" style={{ fontFamily: 'var(--font-playfair, "Playfair Display", serif)', fontWeight: 600, color: '#f5f0e6', margin: 0 }}>
+            <h1 className="disc-h1" style={{ fontFamily: 'var(--font-display), serif', fontWeight: 600, color: '#1d2236', margin: 0 }}>
               Discover
             </h1>
             <Inbox items={inboxItems} />
@@ -340,13 +340,10 @@ export default async function DiscoverPage() {
 function EmptyState() {
   return (
     <div style={{ textAlign: 'center', padding: '5rem 0' }}>
-      <div style={{ width: '72px', height: '72px', borderRadius: '50%', background: 'rgba(201,168,76,0.06)', border: '1px solid rgba(201,168,76,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem', margin: '0 auto 1.25rem' }}>
-        💘
-      </div>
-      <h2 style={{ fontFamily: 'var(--font-playfair, "Playfair Display", serif)', fontSize: '1.5rem', color: '#f5f0e6', margin: '0 0 0.5rem' }}>
+      <h2 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.5rem', color: '#1d2236', margin: '0 0 0.5rem' }}>
         No profiles yet
       </h2>
-      <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', color: '#bdb5a6' }}>
+      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', color: '#545a6e' }}>
         Be the first to invite someone to Arrange Marriage.
       </p>
     </div>

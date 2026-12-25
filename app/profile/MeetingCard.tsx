@@ -21,7 +21,7 @@ interface Props {
   }
 }
 
-const c = { navy: '#0d1f3c', gold: '#8b6914', goldLight: '#c9a84c', sepia: '#5a6e82', ivory: '#f5f0e6', ivoryDim: '#bdb5a6', border: 'rgba(201,168,76,0.18)' }
+const c = { navy: '#0d1f3c', gold: '#8b6914', goldLight: '#c9a84c', sepia: '#5a6e82', ivory: '#f5f0e6', ivoryDim: '#bdb5a6', border: '#dce1ec' }
 
 export default function MeetingCard({ meeting }: Props) {
   const [status, setStatus] = useState(meeting.status)
@@ -91,37 +91,37 @@ export default function MeetingCard({ meeting }: Props) {
     finally { setLoading(null) }
   }
 
-  const statusColor = status === 'accepted' ? '#4ade80' : status === 'declined' || status === 'cancelled' ? '#f87171' : c.goldLight
+  const statusColor = status === 'accepted' ? '#1b6e3c' : status === 'declined' || status === 'cancelled' ? '#b3261e' : '#7d590f'
 
   return (
-    <div style={{ background: 'rgba(14,26,53,0.5)', border: `1px solid ${c.border}`, borderRadius: '10px', padding: '1.1rem 1.25rem', marginBottom: '0.75rem' }}>
+    <div style={{ background: '#fff', border: `1px solid ${c.border}`, borderRadius: '10px', padding: '1.1rem 1.25rem', marginBottom: '0.75rem' }}>
       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '0.75rem', marginBottom: '0.5rem' }}>
         <div>
-          <p style={{ fontFamily: '"Playfair Display", serif', fontSize: '1rem', fontWeight: 600, color: c.ivory, margin: '0 0 0.15rem' }}>
+          <p style={{ fontFamily: 'var(--font-display), serif', fontSize: '1rem', fontWeight: 600, color: '#1d2236', margin: '0 0 0.15rem' }}>
             {meeting.i_requested ? `You invited ` : `Invited by `}
-            <span style={{ fontStyle: 'italic' }}>{maskName(meeting.other_name)}</span>
+            <span style={{ fontStyle: 'normal' }}>{maskName(meeting.other_name)}</span>
           </p>
           {dateStr && (
-            <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.7rem', color: c.goldLight, margin: '0 0 0.15rem', letterSpacing: '0.06em' }}>
-              📅 {dateStr}{preferredTime ? ` at ${preferredTime}` : ''}
+            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#7d590f', margin: '0 0 0.15rem', letterSpacing: '0' }}>
+              {dateStr}{preferredTime ? ` at ${preferredTime}` : ''}
             </p>
           )}
           {meeting.family_member && (
-            <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.7rem', color: c.ivoryDim, margin: '0 0 0.15rem', letterSpacing: '0.04em' }}>
-              👥 Joining: {meeting.family_member}
+            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', margin: '0 0 0.15rem', letterSpacing: '0' }}>
+              Joining: {meeting.family_member}
             </p>
           )}
           {meeting.message && (
-            <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '0.9rem', color: c.ivoryDim, margin: '0.15rem 0 0' }}>
+            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '0.9rem', color: '#545a6e', margin: '0.15rem 0 0' }}>
               &ldquo;{meeting.message}&rdquo;
             </p>
           )}
         </div>
         <div style={{ textAlign: 'right', flexShrink: 0 }}>
-          <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: statusColor }}>
+          <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: statusColor }}>
             {status}
           </span>
-          <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.6rem', color: c.sepia, margin: '0.15rem 0 0' }}>{timeAgo}</p>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', margin: '0.15rem 0 0' }}>{timeAgo}</p>
         </div>
       </div>
 
@@ -129,22 +129,22 @@ export default function MeetingCard({ meeting }: Props) {
       {status === 'pending' && !meeting.i_requested && (
         <div style={{ marginTop: '0.75rem' }}>
           <div style={{ marginBottom: '0.5rem' }}>
-            <label style={{ display: 'block', fontFamily: 'Raleway, sans-serif', fontSize: '0.55rem', fontWeight: 600, letterSpacing: '0.15em', textTransform: 'uppercase', color: c.ivoryDim, marginBottom: '0.3rem' }}>My Family Member Joining (optional)</label>
+            <label style={{ display: 'block', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', color: '#545a6e', marginBottom: '0.3rem' }}>My Family Member Joining (optional)</label>
             <input type="text" value={myFamilyMember} onChange={e => setMyFamilyMember(e.target.value)} placeholder="e.g. My Mom, My Dad, My Sister"
-              style={{ width: '100%', padding: '0.5rem', background: 'rgba(14,26,53,0.8)', border: `1px solid rgba(201,168,76,0.2)`, color: c.ivory, fontFamily: '"Cormorant Garamond", serif', fontSize: '0.9rem', borderRadius: '4px', outline: 'none', boxSizing: 'border-box' }} />
+              style={{ width: '100%', padding: '0.5rem', background: '#fff', border: `1px solid #dce1ec`, color: '#1d2236', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.9rem', borderRadius: '4px', outline: 'none', boxSizing: 'border-box' }} />
           </div>
           <div style={{ marginBottom: '0.5rem' }}>
-            <label style={{ display: 'block', fontFamily: 'Raleway, sans-serif', fontSize: '0.55rem', fontWeight: 600, letterSpacing: '0.15em', textTransform: 'uppercase', color: c.ivoryDim, marginBottom: '0.3rem' }}>Message (optional)</label>
+            <label style={{ display: 'block', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', color: '#545a6e', marginBottom: '0.3rem' }}>Message (optional)</label>
             <textarea value={myMessage} onChange={e => setMyMessage(e.target.value)} placeholder="A note for them…" rows={2}
-              style={{ width: '100%', padding: '0.5rem', background: 'rgba(14,26,53,0.8)', border: `1px solid rgba(201,168,76,0.2)`, color: c.ivory, fontFamily: '"Cormorant Garamond", serif', fontSize: '0.95rem', fontStyle: 'italic', borderRadius: '4px', outline: 'none', resize: 'none', boxSizing: 'border-box' }} />
+              style={{ width: '100%', padding: '0.5rem', background: '#fff', border: `1px solid #dce1ec`, color: '#1d2236', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.95rem', fontStyle: 'normal', borderRadius: '4px', outline: 'none', resize: 'none', boxSizing: 'border-box' }} />
           </div>
           <div style={{ display: 'flex', gap: '0.5rem' }}>
             <button onClick={handleAccept} disabled={!!loading}
-              style={{ flex: 1, padding: '0.6rem', background: `linear-gradient(135deg, #e8c876, ${c.goldLight})`, color: c.navy, border: 'none', fontFamily: 'Raleway, sans-serif', fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', cursor: loading ? 'default' : 'pointer', borderRadius: '4px', opacity: loading ? 0.7 : 1 }}>
+              style={{ flex: 1, padding: '0.6rem', background: `#17264d`, color: '#fff', border: 'none', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', cursor: loading ? 'default' : 'pointer', borderRadius: '4px', opacity: loading ? 0.7 : 1 }}>
               {loading === 'accept' ? 'Accepting…' : '✓ Accept'}
             </button>
             <button onClick={handleDecline} disabled={!!loading}
-              style={{ flex: 1, padding: '0.6rem', background: 'transparent', border: '1px solid rgba(248,113,113,0.3)', color: '#f87171', fontFamily: 'Raleway, sans-serif', fontSize: '0.62rem', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', cursor: loading ? 'default' : 'pointer', borderRadius: '4px', opacity: loading ? 0.7 : 1 }}>
+              style={{ flex: 1, padding: '0.6rem', background: 'transparent', border: '1px solid #dce1ec', color: '#b3261e', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', cursor: loading ? 'default' : 'pointer', borderRadius: '4px', opacity: loading ? 0.7 : 1 }}>
               {loading === 'decline' ? 'Declining…' : '✕ Decline'}
             </button>
           </div>
@@ -152,7 +152,7 @@ export default function MeetingCard({ meeting }: Props) {
       )}
 
       {status === 'pending' && meeting.i_requested && (
-        <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '0.9rem', color: c.ivoryDim, margin: '0.5rem 0 0', textAlign: 'center' }}>
+        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '0.9rem', color: '#545a6e', margin: '0.5rem 0 0', textAlign: 'center' }}>
           Awaiting response from {firstNameOnly(meeting.other_name)}…
         </p>
       )}
@@ -160,12 +160,12 @@ export default function MeetingCard({ meeting }: Props) {
       {status === 'accepted' && (acceptorFamilyMember || acceptorMessage) && (
         <div style={{ marginTop: '0.75rem', padding: '0.6rem 0.75rem', background: 'rgba(201,168,76,0.05)', border: `1px solid ${c.border}`, borderRadius: '6px' }}>
           {acceptorFamilyMember && (
-            <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.7rem', color: c.ivoryDim, margin: '0 0 0.15rem', letterSpacing: '0.04em' }}>
-              👥 {meeting.i_requested ? `${firstNameOnly(meeting.other_name)} is bringing` : 'You added'}: {acceptorFamilyMember}
+            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', margin: '0 0 0.15rem', letterSpacing: '0' }}>
+              {meeting.i_requested ? `${firstNameOnly(meeting.other_name)} is bringing` : 'You added'}: {acceptorFamilyMember}
             </p>
           )}
           {acceptorMessage && (
-            <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '0.9rem', color: c.ivoryDim, margin: 0 }}>
+            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '0.9rem', color: '#545a6e', margin: 0 }}>
               &ldquo;{acceptorMessage}&rdquo;
             </p>
           )}
@@ -174,19 +174,19 @@ export default function MeetingCard({ meeting }: Props) {
 
       {status === 'accepted' && (
         <a href={meetingUrl} target="_blank" rel="noopener noreferrer"
-          style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', marginTop: '0.75rem', padding: '0.65rem', background: `linear-gradient(135deg, #e8c876, ${c.goldLight})`, color: c.navy, fontFamily: 'Raleway, sans-serif', fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', textDecoration: 'none', borderRadius: '4px', boxShadow: '0 4px 16px rgba(201,168,76,0.25)' }}>
-          🎥 Join Video Meeting
+          style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', marginTop: '0.75rem', padding: '0.65rem', background: `#fff`, color: '#1d2236', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', textDecoration: 'none', borderRadius: '4px', boxShadow: '0 4px 16px rgba(201,168,76,0.25)' }}>
+          Join Video Meeting
         </a>
       )}
 
       {status === 'accepted' && !showReschedule && (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginTop: '0.5rem' }}>
           <button onClick={() => { setShowReschedule(true); setNewDate(preferredDate); setNewTime(preferredTime) }} disabled={!!loading}
-            style={{ flex: '1 1 110px', minWidth: '110px', padding: '0.55rem', background: 'transparent', border: `1px solid ${c.border}`, color: c.goldLight, fontFamily: 'Raleway, sans-serif', fontSize: '0.6rem', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', cursor: loading ? 'default' : 'pointer', borderRadius: '4px' }}>
-            🕐 Change Time
+            style={{ flex: '1 1 110px', minWidth: '110px', padding: '0.55rem', background: 'transparent', border: `1px solid ${c.border}`, color: '#7d590f', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', cursor: loading ? 'default' : 'pointer', borderRadius: '4px' }}>
+            Change Time
           </button>
           <button onClick={handleCancel} disabled={!!loading}
-            style={{ flex: '1 1 110px', minWidth: '110px', padding: '0.55rem', background: 'transparent', border: '1px solid rgba(248,113,113,0.3)', color: '#f87171', fontFamily: 'Raleway, sans-serif', fontSize: '0.6rem', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', cursor: loading ? 'default' : 'pointer', borderRadius: '4px', opacity: loading ? 0.7 : 1 }}>
+            style={{ flex: '1 1 110px', minWidth: '110px', padding: '0.55rem', background: 'transparent', border: '1px solid #dce1ec', color: '#b3261e', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', cursor: loading ? 'default' : 'pointer', borderRadius: '4px', opacity: loading ? 0.7 : 1 }}>
             {loading === 'cancel' ? 'Cancelling…' : '✕ Cancel Meeting'}
           </button>
         </div>
@@ -196,17 +196,17 @@ export default function MeetingCard({ meeting }: Props) {
         <div style={{ marginTop: '0.75rem', padding: '0.75rem', background: 'rgba(201,168,76,0.05)', border: `1px solid ${c.border}`, borderRadius: '6px' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.5rem' }}>
             <input type="date" value={newDate} onChange={e => setNewDate(e.target.value)}
-              style={{ flex: '1 1 130px', minWidth: '130px', padding: '0.5rem', background: 'rgba(14,26,53,0.8)', border: `1px solid rgba(201,168,76,0.2)`, color: c.ivory, fontFamily: '"Cormorant Garamond", serif', fontSize: '0.9rem', borderRadius: '4px', outline: 'none', colorScheme: 'dark' }} />
+              style={{ flex: '1 1 130px', minWidth: '130px', padding: '0.5rem', background: '#fff', border: `1px solid #dce1ec`, color: '#1d2236', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.9rem', borderRadius: '4px', outline: 'none', colorScheme: 'dark' }} />
             <input type="time" value={newTime} onChange={e => setNewTime(e.target.value)}
-              style={{ flex: '1 1 130px', minWidth: '130px', padding: '0.5rem', background: 'rgba(14,26,53,0.8)', border: `1px solid rgba(201,168,76,0.2)`, color: c.ivory, fontFamily: '"Cormorant Garamond", serif', fontSize: '0.9rem', borderRadius: '4px', outline: 'none', colorScheme: 'dark' }} />
+              style={{ flex: '1 1 130px', minWidth: '130px', padding: '0.5rem', background: '#fff', border: `1px solid #dce1ec`, color: '#1d2236', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.9rem', borderRadius: '4px', outline: 'none', colorScheme: 'dark' }} />
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
             <button onClick={handleReschedule} disabled={!!loading}
-              style={{ flex: '1 1 110px', minWidth: '110px', padding: '0.55rem', background: `linear-gradient(135deg, #e8c876, ${c.goldLight})`, color: c.navy, border: 'none', fontFamily: 'Raleway, sans-serif', fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', cursor: loading ? 'default' : 'pointer', borderRadius: '4px', opacity: loading ? 0.7 : 1 }}>
+              style={{ flex: '1 1 110px', minWidth: '110px', padding: '0.55rem', background: `#17264d`, color: '#fff', border: 'none', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', cursor: loading ? 'default' : 'pointer', borderRadius: '4px', opacity: loading ? 0.7 : 1 }}>
               {loading === 'reschedule' ? 'Saving…' : 'Save New Time'}
             </button>
             <button onClick={() => { setShowReschedule(false); setError('') }} disabled={!!loading}
-              style={{ flex: '1 1 110px', minWidth: '110px', padding: '0.55rem', background: 'transparent', border: `1px solid ${c.border}`, color: c.ivoryDim, fontFamily: 'Raleway, sans-serif', fontSize: '0.6rem', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', cursor: loading ? 'default' : 'pointer', borderRadius: '4px' }}>
+              style={{ flex: '1 1 110px', minWidth: '110px', padding: '0.55rem', background: 'transparent', border: `1px solid ${c.border}`, color: '#545a6e', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', cursor: loading ? 'default' : 'pointer', borderRadius: '4px' }}>
               Nevermind
             </button>
           </div>
@@ -214,19 +214,19 @@ export default function MeetingCard({ meeting }: Props) {
       )}
 
       {error && (
-        <p style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '0.85rem', color: '#f87171', margin: '0.5rem 0 0', textAlign: 'center' }}>
+        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.85rem', color: '#b3261e', margin: '0.5rem 0 0', textAlign: 'center' }}>
           {error}
         </p>
       )}
 
       {status === 'declined' && (
-        <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '0.9rem', color: '#f87171', margin: '0.5rem 0 0', textAlign: 'center' }}>
+        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '0.9rem', color: '#b3261e', margin: '0.5rem 0 0', textAlign: 'center' }}>
           This meeting was declined.
         </p>
       )}
 
       {status === 'cancelled' && (
-        <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '0.9rem', color: '#f87171', margin: '0.5rem 0 0', textAlign: 'center' }}>
+        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '0.9rem', color: '#b3261e', margin: '0.5rem 0 0', textAlign: 'center' }}>
           This meeting was cancelled. Your meeting slot has been returned.
         </p>
       )}

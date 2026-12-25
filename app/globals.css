@@ -31,10 +31,14 @@ html {
 
 body {
   overflow-x: hidden;
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(to bottom, transparent, rgb(var(--background-end-rgb))) rgb(var(--background-start-rgb));
+  color: #1d2236;
+  background: #f2f5fa;
+  font-size: 1.0625rem;
   min-height: 100vh;
 }
+
+h1, h2, h3 { text-wrap: balance; }
+a:focus-visible, button:focus-visible { outline: 2px solid #c9962f; outline-offset: 2px; }
 
 @keyframes wave {
   0%, 100% { height: 20%; }

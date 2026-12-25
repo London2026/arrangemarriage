@@ -74,30 +74,30 @@ function Recorder({
   const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 
   return (
-    <div style={{ background: '#fff', border: `1.5px solid ${audioUrl ? c.teal : 'rgba(29,82,82,0.2)'}`, borderRadius: '10px', padding: 'clamp(0.9rem, 3vw, 1.25rem) clamp(0.9rem, 4vw, 1.5rem)', marginBottom: '1rem' }}>
+    <div style={{ background: '#fff', border: `1.5px solid ${audioUrl ? c.teal : '#dce1ec'}`, borderRadius: '10px', padding: 'clamp(0.9rem, 3vw, 1.25rem) clamp(0.9rem, 4vw, 1.5rem)', marginBottom: '1rem' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
-        <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: c.teal, margin: 0 }}>
+        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#17264d', margin: 0 }}>
           {label}
         </p>
         {required && (
-          <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#fff', background: c.rose, padding: '0.15rem 0.5rem', borderRadius: '20px' }}>
+          <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#1d2236', background: c.rose, padding: '0.15rem 0.5rem', borderRadius: '20px' }}>
             Required
           </span>
         )}
       </div>
-      <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '0.9rem', color: c.sepia, margin: '0 0 1rem' }}>{sublabel}</p>
+      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '0.9rem', color: '#545a6e', margin: '0 0 1rem' }}>{sublabel}</p>
 
       {denied ? (
-        <p style={{ fontFamily: '"Cormorant Garamond", serif', color: '#e74c3c', fontSize: '0.9rem' }}>
-          🎙️ Microphone access denied. Please allow it in your browser settings.
+        <p style={{ fontFamily: 'var(--font-text), sans-serif', color: '#b3261e', fontSize: '0.9rem' }}>
+          Microphone access denied. Please allow it in your browser settings.
         </p>
       ) : audioUrl ? (
         <div style={{ textAlign: 'center' }}>
-          <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.12em', color: c.green, marginBottom: '0.75rem', textTransform: 'uppercase' }}>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', color: c.green, marginBottom: '0.75rem', textTransform: 'none' }}>
             {isExisting ? '✓ Previously saved — play to hear it' : `✓ Saved (${fmt(seconds)})`}
           </p>
           <audio controls src={audioUrl} preload="none" style={{ width: '100%', marginBottom: '0.75rem', accentColor: c.teal }} />
-          <button onClick={reRecord} style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.62rem', color: c.sepia, background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline', letterSpacing: '0.05em' }}>
+          <button onClick={reRecord} style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline', letterSpacing: '0' }}>
             Re-record
           </button>
         </div>
@@ -105,8 +105,8 @@ function Recorder({
         <div style={{ textAlign: 'center' }}>
           <button onClick={recording ? stopRecording : startRecording}
             style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.6rem', margin: '0 auto' }}>
-            <div style={{ width: '72px', height: '72px', borderRadius: '50%', background: recording ? 'rgba(196,120,32,0.08)' : 'rgba(29,82,82,0.08)', border: `2px solid ${recording ? c.rose : c.teal}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.75rem', transition: 'all 0.3s', animation: recording ? 'recPulse 1.6s ease-in-out infinite' : 'none' }}>
-              {recording ? '⏹' : '🎙️'}
+            <div style={{ width: '72px', height: '72px', borderRadius: '50%', background: recording ? 'rgba(196,120,32,0.08)' : '#f2f5fa', border: `2px solid ${recording ? c.rose : c.teal}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.75rem', transition: 'all 0.3s', animation: recording ? 'recPulse 1.6s ease-in-out infinite' : 'none' }}>
+              {recording ? '■' : '●'}
             </div>
             <style>{`
               @keyframes recPulse {
@@ -115,14 +115,14 @@ function Recorder({
               }
               @media (prefers-reduced-motion: reduce) { @keyframes recPulse { 0%, 100% { box-shadow: none; } } }
             `}</style>
-            <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.13em', textTransform: 'uppercase', color: recording ? c.rose : c.teal }}>
+            <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: recording ? '#b3261e' : '#17264d' }}>
               {recording ? 'Stop Recording' : 'Tap to Record'}
             </span>
           </button>
 
           {recording && (
             <div style={{ marginTop: '1.25rem' }}>
-              <p style={{ fontFamily: '"Playfair Display", serif', fontSize: '1.75rem', fontWeight: 700, color: c.navy, margin: '0 0 0.4rem' }}>
+              <p style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.75rem', fontWeight: 700, color: '#17264d', margin: '0 0 0.4rem' }}>
                 {fmt(seconds)}
               </p>
               <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'flex-end', gap: '3px', height: '28px', marginBottom: '0.4rem' }}>
@@ -131,7 +131,7 @@ function Recorder({
                 ))}
               </div>
               <style>{`@keyframes waveBar { from { height: 20%; } to { height: 100%; } }`}</style>
-              <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.58rem', color: c.sepia, letterSpacing: '0.1em' }}>
+              <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', letterSpacing: '0' }}>
                 {60 - seconds}s remaining
               </p>
             </div>
@@ -145,29 +145,29 @@ function Recorder({
 export default function VoiceStep({ onVoiceChange, onVoiceEnChange, hasRecording, existingUrl, existingEnUrl }: Props) {
   return (
     <div>
-      <h2 className="ob-step-h2" style={{ color: c.navy, margin: '0 0 0.25rem' }}>
+      <h2 className="ob-step-h2" style={{ color: '#17264d', margin: '0 0 0.25rem' }}>
         Voice Introduction
       </h2>
-      <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '1rem', color: c.sepia, margin: '0 0 1.25rem' }}>
+      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#545a6e', margin: '0 0 1.25rem' }}>
         आपकी आवाज़ आपकी पहली पहचान है — Your voice is your first impression.
       </p>
 
       {/* Guidance note */}
-      <div style={{ background: 'rgba(29,82,82,0.05)', border: `1.5px solid rgba(29,82,82,0.2)`, borderRadius: '10px', padding: '1rem 1.25rem', marginBottom: '1.5rem' }}>
-        <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: c.teal, margin: '0 0 0.6rem' }}>
-          🎙️ What to say — क्या बोलें
+      <div style={{ background: '#f2f5fa', border: `1.5px solid #dce1ec`, borderRadius: '10px', padding: '1rem 1.25rem', marginBottom: '1.5rem' }}>
+        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 800, letterSpacing: '0', textTransform: 'none', color: '#17264d', margin: '0 0 0.6rem' }}>
+          What to say — क्या बोलें
         </p>
-        <ul style={{ margin: 0, padding: '0 0 0 1.1rem', fontFamily: '"Cormorant Garamond", serif', fontSize: '1rem', color: c.navy, lineHeight: 1.9 }}>
+        <ul style={{ margin: 0, padding: '0 0 0 1.1rem', fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', color: '#17264d', lineHeight: 1.9 }}>
           <li><strong>अपना पहला नाम बोलें</strong> — Say your <strong>first name only</strong> (not your surname)</li>
           <li><strong>आप क्या करते हैं</strong> — What do you <strong>do for work</strong></li>
           <li><strong>आपको क्या पसंद है</strong> — What do you <strong>enjoy or love</strong></li>
           <li><strong>आप क्या ढूंढ रहे हैं</strong> — What you are <strong>looking for in a partner</strong></li>
         </ul>
-        <div style={{ marginTop: '0.9rem', padding: '0.65rem 0.9rem', background: 'rgba(212,168,53,0.1)', border: `1px solid rgba(212,168,53,0.3)`, borderRadius: '6px' }}>
-          <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.68rem', fontWeight: 700, color: c.gold, margin: '0 0 0.2rem', letterSpacing: '0.06em' }}>
-            ✨ Practice before recording — रिकॉर्ड करने से पहले अभ्यास करें
+        <div style={{ marginTop: '0.9rem', padding: '0.65rem 0.9rem', background: 'rgba(212,168,53,0.1)', border: `1px solid #dce1ec`, borderRadius: '6px' }}>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, color: '#7d590f', margin: '0 0 0.2rem', letterSpacing: '0' }}>
+            Practice before recording — रिकॉर्ड करने से पहले अभ्यास करें
           </p>
-          <p style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '0.92rem', color: c.sepia, margin: 0, lineHeight: 1.6 }}>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.92rem', color: '#545a6e', margin: 0, lineHeight: 1.6 }}>
             A warm, clear voice creates a <strong>strong first impression</strong>. Speak naturally and confidently — आपकी आवाज़ में आपकी असली पहचान है।
           </p>
         </div>
@@ -190,7 +190,7 @@ export default function VoiceStep({ onVoiceChange, onVoiceEnChange, hasRecording
         existingUrl={existingEnUrl}
       />
 
-      <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.62rem', letterSpacing: '0.08em', color: 'rgba(29,82,82,0.5)', textAlign: 'center', marginTop: '0.5rem' }}>
+      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', color: '#1b6e3c', textAlign: 'center', marginTop: '0.5rem' }}>
         30–60 seconds each · Keep it natural and warm
       </p>
     </div>

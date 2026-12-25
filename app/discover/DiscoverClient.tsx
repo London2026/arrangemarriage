@@ -7,7 +7,7 @@ import ProfileCard, { type ProfileData } from './ProfileCard'
 import { maskName } from '@/lib/maskName'
 
 const c = {
-  page: '#07111f', card: '#1e3358', border: 'rgba(201,168,76,0.25)',
+  page: '#07111f', card: '#1e3358', border: '#dce1ec',
   ivory: '#f5f0e6', ivoryDim: '#bdb5a6', gold: '#c9a84c', navy: '#0d1f3c',
   sepia: '#5a6e82',
 }
@@ -244,7 +244,7 @@ export default function DiscoverClient({
 
         .disc-modal-overlay {
           position: fixed; inset: 0;
-          background: rgba(0,0,0,0.88);
+          background: rgba(14,26,58,0.6);
           z-index: 500;
           display: flex; align-items: center; justify-content: center;
           padding: 1.5rem;
@@ -274,11 +274,11 @@ export default function DiscoverClient({
         @media (max-width: 500px) {
           .compact-card-info { padding: 0.5rem; }
           .compact-card-name { font-size: 0.82rem !important; }
-          .compact-card-sub { font-size: 0.75rem !important; }
+          .compact-card-sub { font-size:0.8125rem !important; }
         }
 
         /* Filter input placeholder text */
-        .disc-filter-inp::placeholder { color: #8a9db5 !important; }
+        .disc-filter-inp::placeholder { color: #545a6e !important; }
         .disc-filter-inp:focus { border-color: #c9a84c !important; }
 
         .disc-toolbar { display: flex; gap: 0.6rem; flex-wrap: wrap; }
@@ -295,12 +295,12 @@ export default function DiscoverClient({
       `}</style>
 
       {likeToast && (
-        <div style={{ position: 'fixed', left: '50%', bottom: 'calc(1.25rem + env(safe-area-inset-bottom, 0px))', transform: 'translateX(-50%)', zIndex: 200, maxWidth: 'min(92vw, 420px)', animation: 'likeToastIn 0.25s ease-out', background: '#0d1f3c', border: '1px solid rgba(201,168,76,0.35)', borderRadius: '10px', boxShadow: '0 12px 40px rgba(0,0,0,0.45)', padding: '0.85rem 1.1rem', textAlign: 'center' }}>
-          <p style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '1rem', color: '#f5f0e6', margin: '0 0 0.3rem', lineHeight: 1.5 }}>
-            ❤️ You liked <strong style={{ color: '#c9a84c' }}>{likeToast}</strong>&rsquo;s profile! If they like you back, your video call booking will be activated.
+        <div style={{ position: 'fixed', left: '50%', bottom: 'calc(1.25rem + env(safe-area-inset-bottom, 0px))', transform: 'translateX(-50%)', zIndex: 200, maxWidth: 'min(92vw, 420px)', animation: 'likeToastIn 0.25s ease-out', background: '#fff', border: '1px solid #dce1ec', borderRadius: '10px', boxShadow: '0 12px 40px rgba(0,0,0,0.45)', padding: '0.85rem 1.1rem', textAlign: 'center' }}>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', color: '#1d2236', margin: '0 0 0.3rem', lineHeight: 1.5 }}>
+            You liked <strong style={{ color: '#7d590f' }}>{likeToast}</strong>&rsquo;s profile! If they like you back, your video call booking will be activated.
           </p>
-          <p style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '0.92rem', color: 'rgba(245,240,230,0.75)', margin: 0, lineHeight: 1.6 }}>
-            आपने <strong style={{ color: '#c9a84c' }}>{likeToast}</strong> की प्रोफ़ाइल को लाइक किया! अगर वे भी आपको लाइक करते हैं, तो आपकी वीडियो कॉल बुकिंग शुरू हो जाएगी।
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.92rem', color: '#545a6e', margin: 0, lineHeight: 1.6 }}>
+            आपने <strong style={{ color: '#7d590f' }}>{likeToast}</strong> की प्रोफ़ाइल को लाइक किया! अगर वे भी आपको लाइक करते हैं, तो आपकी वीडियो कॉल बुकिंग शुरू हो जाएगी।
           </p>
         </div>
       )}
@@ -309,19 +309,19 @@ export default function DiscoverClient({
       <div style={{ marginBottom: '0.75rem' }}>
         <div className="disc-toolbar">
           <div className="disc-toolbar-search">
-            <span style={{ position: 'absolute', left: '0.9rem', top: '50%', transform: 'translateY(-50%)', color: c.sepia, fontSize: '0.9rem' }}>🔍</span>
+            <span style={{ position: 'absolute', left: '0.9rem', top: '50%', transform: 'translateY(-50%)', color: '#545a6e', fontSize: '0.9rem' }}></span>
             <input
               type="text" value={search} onChange={e => setSearch(e.target.value)}
               placeholder="Search by name or Profile ID…"
-              style={{ width: '100%', padding: '0.75rem 0.9rem 0.75rem 2.4rem', background: c.card, border: `1px solid ${c.border}`, color: c.ivory, fontFamily: '"Cormorant Garamond", serif', fontSize: '1rem', borderRadius: '8px', outline: 'none', boxSizing: 'border-box' }}
+              style={{ width: '100%', padding: '0.75rem 0.9rem 0.75rem 2.4rem', background: '#fff', border: `1px solid ${c.border}`, color: '#1d2236', fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', borderRadius: '8px', outline: 'none', boxSizing: 'border-box' }}
               onFocus={e => (e.target.style.borderColor = c.gold)}
               onBlur={e => (e.target.style.borderColor = c.border)}
             />
           </div>
           {/* Filter toggle button */}
-          <button onClick={() => setShowFilters(f => !f)} className="disc-icon-btn"
-            style={{ background: showFilters ? 'rgba(201,168,76,0.18)' : c.card, border: `1px solid ${activeFilterCount > 0 ? c.gold : c.border}`, color: activeFilterCount > 0 ? c.gold : c.sepia, borderRadius: '8px', cursor: 'pointer', fontFamily: 'Raleway, sans-serif', fontSize: '0.68rem', fontWeight: 600, letterSpacing: '0.08em', display: 'flex', alignItems: 'center', gap: '0.4rem', transition: 'all 0.2s' }}>
-            ⚙<span className="btn-label"> Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}</span>
+          <button onClick={() => setShowFilters(f => !f)} className="disc-icon-btn" aria-label="Filters"
+            style={{ background: showFilters ? 'rgba(201,168,76,0.18)' : '#fff', border: `1px solid ${activeFilterCount > 0 ? c.gold : c.border}`, color: activeFilterCount > 0 ? '#7d590f' : '#545a6e', borderRadius: '8px', cursor: 'pointer', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', display: 'flex', alignItems: 'center', gap: '0.4rem', transition: 'all 0.2s' }}>
+            <span aria-hidden="true">⚙︎</span><span className="btn-label"> Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}</span>
           </button>
         </div>
 
@@ -336,32 +336,32 @@ export default function DiscoverClient({
             transition={{ duration: 0.35, ease: 'easeInOut' }}
             style={{ overflow: 'hidden' }}
           >
-          <div style={{ marginTop: '0.6rem', background: c.card, border: `1px solid ${c.border}`, borderRadius: '10px', padding: '1.1rem 1.25rem' }}>
+          <div style={{ marginTop: '0.6rem', background: '#fff', border: `1px solid ${c.border}`, borderRadius: '10px', padding: '1.1rem 1.25rem' }}>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '0.75rem' }}>
 
               {/* Location */}
               <div>
-                <label style={{ display: 'block', fontFamily: 'Raleway, sans-serif', fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: c.gold, marginBottom: '0.35rem' }}>📍 Location</label>
+                <label style={{ display: 'block', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', marginBottom: '0.35rem' }}>Location</label>
                 <input type="text" value={fLocation} onChange={e => setFLocation(e.target.value)}
                   placeholder="City or country…" className="disc-filter-inp"
-                  style={{ width: '100%', padding: '0.55rem 0.75rem', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(201,168,76,0.4)', color: c.ivory, fontFamily: '"Cormorant Garamond", serif', fontSize: '0.95rem', borderRadius: '6px', outline: 'none', boxSizing: 'border-box' }}
+                  style={{ width: '100%', padding: '0.55rem 0.75rem', background: '#f2f5fa', border: '1px solid #dce1ec', color: '#1d2236', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.95rem', borderRadius: '6px', outline: 'none', boxSizing: 'border-box' }}
                   onFocus={e => (e.target.style.borderColor = c.gold)}
                   onBlur={e => (e.target.style.borderColor = c.border)} />
               </div>
 
               {/* Age range */}
               <div>
-                <label style={{ display: 'block', fontFamily: 'Raleway, sans-serif', fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: c.gold, marginBottom: '0.35rem' }}>🎂 Age Range</label>
+                <label style={{ display: 'block', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', marginBottom: '0.35rem' }}>Age Range</label>
                 <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
                   <input type="number" min={18} max={99} value={fAgeMin} onChange={e => setFAgeMin(e.target.value)}
                     placeholder="Min" className="disc-filter-inp"
-                    style={{ flex: 1, padding: '0.55rem 0.5rem', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(201,168,76,0.4)', color: c.ivory, fontFamily: '"Cormorant Garamond", serif', fontSize: '0.95rem', borderRadius: '6px', outline: 'none', textAlign: 'center', boxSizing: 'border-box' }}
+                    style={{ flex: 1, padding: '0.55rem 0.5rem', background: '#f2f5fa', border: '1px solid #dce1ec', color: '#1d2236', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.95rem', borderRadius: '6px', outline: 'none', textAlign: 'center', boxSizing: 'border-box' }}
                     onFocus={e => (e.target.style.borderColor = c.gold)}
                     onBlur={e => (e.target.style.borderColor = c.border)} />
-                  <span style={{ color: c.sepia, fontSize: '0.8rem', flexShrink: 0 }}>–</span>
+                  <span style={{ color: '#545a6e', fontSize: '0.8rem', flexShrink: 0 }}>–</span>
                   <input type="number" min={18} max={99} value={fAgeMax} onChange={e => setFAgeMax(e.target.value)}
                     placeholder="Max" className="disc-filter-inp"
-                    style={{ flex: 1, padding: '0.55rem 0.5rem', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(201,168,76,0.4)', color: c.ivory, fontFamily: '"Cormorant Garamond", serif', fontSize: '0.95rem', borderRadius: '6px', outline: 'none', textAlign: 'center', boxSizing: 'border-box' }}
+                    style={{ flex: 1, padding: '0.55rem 0.5rem', background: '#f2f5fa', border: '1px solid #dce1ec', color: '#1d2236', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.95rem', borderRadius: '6px', outline: 'none', textAlign: 'center', boxSizing: 'border-box' }}
                     onFocus={e => (e.target.style.borderColor = c.gold)}
                     onBlur={e => (e.target.style.borderColor = c.border)} />
                 </div>
@@ -369,9 +369,9 @@ export default function DiscoverClient({
 
               {/* Religion */}
               <div>
-                <label style={{ display: 'block', fontFamily: 'Raleway, sans-serif', fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: c.gold, marginBottom: '0.35rem' }}>🕊 Religion</label>
+                <label style={{ display: 'block', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', marginBottom: '0.35rem' }}>Religion</label>
                 <select value={fReligion} onChange={e => setFReligion(e.target.value)}
-                  style={{ width: '100%', padding: '0.55rem 0.75rem', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(201,168,76,0.4)', color: fReligion ? c.ivory : '#a0b0c8', fontFamily: '"Cormorant Garamond", serif', fontSize: '0.95rem', borderRadius: '6px', outline: 'none', boxSizing: 'border-box', cursor: 'pointer' }}
+                  style={{ width: '100%', padding: '0.55rem 0.75rem', background: '#f2f5fa', border: '1px solid #dce1ec', color: fReligion ? '#1d2236' : '#545a6e', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.95rem', borderRadius: '6px', outline: 'none', boxSizing: 'border-box', cursor: 'pointer' }}
                   onFocus={e => (e.target.style.borderColor = c.gold)}
                   onBlur={e => (e.target.style.borderColor = c.border)}>
                   <option value="">Any religion</option>
@@ -381,9 +381,9 @@ export default function DiscoverClient({
 
               {/* Education */}
               <div>
-                <label style={{ display: 'block', fontFamily: 'Raleway, sans-serif', fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: c.gold, marginBottom: '0.35rem' }}>🎓 Education</label>
+                <label style={{ display: 'block', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', marginBottom: '0.35rem' }}>Education</label>
                 <select value={fEducation} onChange={e => setFEducation(e.target.value)}
-                  style={{ width: '100%', padding: '0.55rem 0.75rem', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(201,168,76,0.4)', color: fEducation ? c.ivory : '#a0b0c8', fontFamily: '"Cormorant Garamond", serif', fontSize: '0.95rem', borderRadius: '6px', outline: 'none', boxSizing: 'border-box', cursor: 'pointer' }}
+                  style={{ width: '100%', padding: '0.55rem 0.75rem', background: '#f2f5fa', border: '1px solid #dce1ec', color: fEducation ? '#1d2236' : '#545a6e', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.95rem', borderRadius: '6px', outline: 'none', boxSizing: 'border-box', cursor: 'pointer' }}
                   onFocus={e => (e.target.style.borderColor = c.gold)}
                   onBlur={e => (e.target.style.borderColor = c.border)}>
                   <option value="">Any level</option>
@@ -393,10 +393,10 @@ export default function DiscoverClient({
 
               {/* Caste */}
               <div>
-                <label style={{ display: 'block', fontFamily: 'Raleway, sans-serif', fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: c.gold, marginBottom: '0.35rem' }}>🏷 Caste</label>
+                <label style={{ display: 'block', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', marginBottom: '0.35rem' }}>Caste</label>
                 <input type="text" value={fCaste} onChange={e => setFCaste(e.target.value)}
                   placeholder="e.g. Brahmin, Kshatriya…" className="disc-filter-inp"
-                  style={{ width: '100%', padding: '0.55rem 0.75rem', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(201,168,76,0.4)', color: c.ivory, fontFamily: '"Cormorant Garamond", serif', fontSize: '0.95rem', borderRadius: '6px', outline: 'none', boxSizing: 'border-box' }}
+                  style={{ width: '100%', padding: '0.55rem 0.75rem', background: '#f2f5fa', border: '1px solid #dce1ec', color: '#1d2236', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.95rem', borderRadius: '6px', outline: 'none', boxSizing: 'border-box' }}
                   onFocus={e => (e.target.style.borderColor = c.gold)}
                   onBlur={e => (e.target.style.borderColor = c.border)}
                   onKeyDown={e => e.key === 'Enter' && applyFilters()} />
@@ -404,10 +404,10 @@ export default function DiscoverClient({
 
               {/* Occupation */}
               <div>
-                <label style={{ display: 'block', fontFamily: 'Raleway, sans-serif', fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: c.gold, marginBottom: '0.35rem' }}>💼 Occupation</label>
+                <label style={{ display: 'block', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', marginBottom: '0.35rem' }}>Occupation</label>
                 <input type="text" value={fOccupation} onChange={e => setFOccupation(e.target.value)}
                   placeholder="e.g. Engineer, Doctor…" className="disc-filter-inp"
-                  style={{ width: '100%', padding: '0.55rem 0.75rem', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(201,168,76,0.4)', color: c.ivory, fontFamily: '"Cormorant Garamond", serif', fontSize: '0.95rem', borderRadius: '6px', outline: 'none', boxSizing: 'border-box' }}
+                  style={{ width: '100%', padding: '0.55rem 0.75rem', background: '#f2f5fa', border: '1px solid #dce1ec', color: '#1d2236', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.95rem', borderRadius: '6px', outline: 'none', boxSizing: 'border-box' }}
                   onFocus={e => (e.target.style.borderColor = c.gold)}
                   onBlur={e => (e.target.style.borderColor = c.border)}
                   onKeyDown={e => e.key === 'Enter' && applyFilters()} />
@@ -419,15 +419,15 @@ export default function DiscoverClient({
             <div style={{ marginTop: '0.85rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap' }}>
               {activeFilterCount > 0 ? (
                 <button onClick={clearFilters}
-                  style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.62rem', fontWeight: 600, letterSpacing: '0.08em', color: '#f87171', background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline' }}>
+                  style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', color: '#b3261e', background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline' }}>
                   Clear all filters
                 </button>
               ) : <span />}
               <button onClick={applyFilters}
-                style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#0d1f3c', background: c.gold, border: 'none', borderRadius: '6px', padding: '0.65rem 1.75rem', cursor: 'pointer', transition: 'opacity 0.2s' }}
+                style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#fff', background: '#17264d', border: 'none', borderRadius: '6px', padding: '0.65rem 1.75rem', cursor: 'pointer', transition: 'opacity 0.2s' }}
                 onMouseEnter={e => (e.currentTarget.style.opacity = '0.85')}
                 onMouseLeave={e => (e.currentTarget.style.opacity = '1')}>
-                🔍 Search
+                Search
               </button>
             </div>
           </div>
@@ -441,22 +441,22 @@ export default function DiscoverClient({
       <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.75rem' }}>
         <button onClick={handleAiMatch} disabled={aiLoading} className="ai-btn"
           style={{
-            background: aiLoading ? 'rgba(201,168,76,0.15)' : 'linear-gradient(135deg, rgba(201,168,76,0.2) 0%, rgba(201,168,76,0.35) 100%)',
-            border: `1.5px solid ${c.gold}`, color: c.gold,
-            fontFamily: 'Raleway, sans-serif', fontSize: '0.8rem', fontWeight: 700,
-            letterSpacing: '0.18em', textTransform: 'uppercase', borderRadius: '10px',
+            background: aiLoading ? '#6b7391' : '#17264d',
+            border: 'none', color: '#fff',
+            fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8rem', fontWeight: 700,
+            letterSpacing: '0', textTransform: 'none', borderRadius: '10px',
             cursor: aiLoading ? 'default' : 'pointer',
             boxShadow: aiLoading ? 'none' : '0 0 28px rgba(201,168,76,0.18)',
           }}>
           {aiLoading
-            ? <><span style={{ animation: 'spin 1s linear infinite', display: 'inline-block', fontSize: '1rem' }}>✦</span> Analysing your profile…</>
-            : <><span style={{ fontSize: '1.1rem' }}>✨</span> Find My Match</>}
+            ? <><span style={{ animation: 'spin 1s linear infinite', display: 'inline-block', width: 12, height: 12, border: '2px solid currentColor', borderTopColor: 'transparent', borderRadius: '50%' }}></span> Analysing your profile…</>
+            : <>Find My Match</>}
         </button>
       </div>
 
       {/* AI error */}
       {aiError && (
-        <div style={{ marginBottom: '1.5rem', padding: '0.75rem 1rem', background: 'rgba(248,113,113,0.08)', border: '1px solid rgba(248,113,113,0.2)', borderRadius: '8px', color: '#f87171', fontFamily: '"Cormorant Garamond", serif', fontSize: '0.95rem' }}>
+        <div style={{ marginBottom: '1.5rem', padding: '0.75rem 1rem', background: 'rgba(248,113,113,0.08)', border: '1px solid #dce1ec', borderRadius: '8px', color: '#b3261e', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.95rem' }}>
           {aiError}
         </div>
       )}
@@ -465,10 +465,10 @@ export default function DiscoverClient({
       {aiMatches && (() => {
         const strong = aiMatches.filter(m => m.score >= 50)
         return (
-          <div style={{ marginBottom: '2rem', background: c.card, border: `1px solid ${c.border}`, borderRadius: '14px', overflow: 'hidden', boxShadow: '0 8px 40px rgba(0,0,0,0.4)' }}>
-            <div style={{ padding: '1.25rem 1.5rem', borderBottom: `1px solid rgba(201,168,76,0.12)`, background: 'linear-gradient(to right, rgba(201,168,76,0.08), transparent)' }}>
-              <p style={{ fontFamily: 'var(--font-playfair, "Playfair Display", serif)', fontSize: '1.1rem', fontWeight: 600, color: c.ivory, margin: '0 0 0.2rem' }}>✨ Your Matches</p>
-              <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '0.88rem', color: c.sepia, margin: 0 }}>
+          <div style={{ marginBottom: '2rem', background: '#fff', border: `1px solid ${c.border}`, borderRadius: '14px', overflow: 'hidden', boxShadow: '0 8px 40px rgba(0,0,0,0.4)' }}>
+            <div style={{ padding: '1.25rem 1.5rem', borderBottom: `1px solid #dce1ec`, background: 'linear-gradient(to right, rgba(201,168,76,0.08), transparent)' }}>
+              <p style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.1rem', fontWeight: 600, color: '#1d2236', margin: '0 0 0.2rem' }}>Your Matches</p>
+              <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '0.88rem', color: '#545a6e', margin: 0 }}>
                 {strong.length > 0
                   ? `${strong.length} match${strong.length > 1 ? 'es' : ''} with 50+ compatibility score — tap any result to view their full profile`
                   : 'No strong matches found right now — check back as more members join'}
@@ -476,41 +476,41 @@ export default function DiscoverClient({
             </div>
 
             {strong.length === 0 && (
-              <div style={{ padding: '2rem', textAlign: 'center', color: c.sepia, fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '1.1rem' }}>
+              <div style={{ padding: '2rem', textAlign: 'center', color: '#545a6e', fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1.1rem' }}>
                 None of the current profiles scored 50 or above for you. Try updating your preferences or check back later.
               </div>
             )}
 
             {strong.map((m, i) => (
               <div key={m.id} onClick={() => setSelected(m.profile)}
-                style={{ padding: '1.25rem 1.5rem', borderBottom: i < strong.length - 1 ? `1px solid rgba(201,168,76,0.08)` : 'none', cursor: 'pointer', transition: 'background 0.2s' }}
+                style={{ padding: '1.25rem 1.5rem', borderBottom: i < strong.length - 1 ? `1px solid #dce1ec` : 'none', cursor: 'pointer', transition: 'background 0.2s' }}
                 onMouseEnter={e => (e.currentTarget.style.background = 'rgba(201,168,76,0.04)')}
                 onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}>
 
                 {/* Match headline */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.6rem', flexWrap: 'wrap' }}>
-                  <span style={{ fontFamily: '"Courier New", monospace', fontSize: '0.95rem', fontWeight: 900, color: c.gold, letterSpacing: '0.08em', background: 'rgba(201,168,76,0.1)', border: '1px solid rgba(201,168,76,0.25)', padding: '0.25rem 0.6rem', borderRadius: '6px' }}>
+                  <span style={{ fontFamily: '"Courier New", monospace', fontSize: '0.95rem', fontWeight: 900, color: '#7d590f', letterSpacing: '0', background: 'rgba(201,168,76,0.1)', border: '1px solid #dce1ec', padding: '0.25rem 0.6rem', borderRadius: '6px' }}>
                     {profileId(m.id)}
                   </span>
-                  <span style={{ fontFamily: 'var(--font-playfair, "Playfair Display", serif)', fontWeight: 600, color: c.ivory, fontSize: '1.2rem' }}>
+                  <span style={{ fontFamily: 'var(--font-display), serif', fontWeight: 600, color: '#1d2236', fontSize: '1.2rem' }}>
                     {maskName(m.profile?.full_name ?? '')}
                   </span>
-                  <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.75rem', color: c.sepia }}>
+                  <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e' }}>
                     {m.profile?.age} yrs · {m.profile?.city}
                   </span>
                   {m.profile?.is_demo && (
-                    <span title="Sample profile for illustration — not a real member" style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#0d1f3c', background: 'rgba(251,191,36,0.9)', borderRadius: '4px', padding: '0.15rem 0.5rem' }}>
-                      🎭 Demo
+                    <span title="Sample profile for illustration — not a real member" style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#17264d', background: 'rgba(251,191,36,0.9)', borderRadius: '4px', padding: '0.15rem 0.5rem' }}>
+                      Demo
                     </span>
                   )}
-                  <span style={{ marginLeft: 'auto', fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.06em', color: scoreColor(m.score), background: `${scoreColor(m.score)}18`, border: `1px solid ${scoreColor(m.score)}40`, padding: '0.3rem 0.75rem', borderRadius: '20px', whiteSpace: 'nowrap' }}>
+                  <span style={{ marginLeft: 'auto', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', color: scoreColor(m.score), background: `${scoreColor(m.score)}18`, border: `1px solid ${scoreColor(m.score)}40`, padding: '0.3rem 0.75rem', borderRadius: '20px', whiteSpace: 'nowrap' }}>
                     {scoreLabel(m.score)}
                   </span>
                 </div>
 
                 {/* Score bar — grows from zero while the number counts up */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-                  <div style={{ flex: 1, height: '7px', background: 'rgba(255,255,255,0.06)', borderRadius: '4px', overflow: 'hidden' }}>
+                  <div style={{ flex: 1, height: '7px', background: '#f2f5fa', borderRadius: '4px', overflow: 'hidden' }}>
                     <motion.div
                       initial={{ width: 0 }}
                       animate={{ width: `${m.score}%` }}
@@ -518,7 +518,7 @@ export default function DiscoverClient({
                       style={{ height: '100%', background: scoreGradient(m.score), borderRadius: '4px' }}
                     />
                   </div>
-                  <span style={{ fontFamily: '"Playfair Display", serif', fontSize: '1.3rem', fontWeight: 700, color: scoreColor(m.score), minWidth: '60px', textAlign: 'right' }}>
+                  <span style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.3rem', fontWeight: 700, color: scoreColor(m.score), minWidth: '60px', textAlign: 'right' }}>
                     <ScoreCounter value={m.score} />/100
                   </span>
                 </div>
@@ -528,15 +528,15 @@ export default function DiscoverClient({
                   {m.reasons.map((r, j) => {
                     const positive = isPositiveReason(r)
                     return (
-                      <li key={j} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.6rem', padding: '0.5rem 0.75rem', borderRadius: '6px', background: positive ? 'rgba(74,222,128,0.07)' : 'rgba(255,255,255,0.03)', border: `1px solid ${positive ? 'rgba(74,222,128,0.2)' : 'rgba(255,255,255,0.06)'}` }}>
-                        <span style={{ fontSize: '0.95rem', marginTop: '0.05rem', flexShrink: 0 }}>{positive ? '✅' : '⚠️'}</span>
-                        <span style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '1.1rem', color: positive ? '#a7f3c0' : c.ivoryDim, lineHeight: 1.6, fontWeight: positive ? 600 : 400 }}>{r}</span>
+                      <li key={j} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.6rem', padding: '0.5rem 0.75rem', borderRadius: '6px', background: positive ? 'rgba(74,222,128,0.07)' : '#f2f5fa', border: `1px solid ${positive ? 'rgba(74,222,128,0.2)' : '#dce1ec'}` }}>
+                        <span style={{ fontSize: '0.95rem', marginTop: '0.05rem', flexShrink: 0 }}>{positive ? '✓' : '!'}</span>
+                        <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.1rem', color: positive ? '#1b6e3c' : '#545a6e', lineHeight: 1.6, fontWeight: positive ? 600 : 400 }}>{r}</span>
                       </li>
                     )
                   })}
                 </ul>
 
-                <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.68rem', fontWeight: 600, letterSpacing: '0.1em', color: c.gold, textTransform: 'uppercase', margin: '0.85rem 0 0', textAlign: 'right' }}>
+                <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', color: '#7d590f', textTransform: 'none', margin: '0.85rem 0 0', textAlign: 'right' }}>
                   Tap to view full profile →
                 </p>
               </div>
@@ -549,8 +549,8 @@ export default function DiscoverClient({
       {ownProfile && (
         <div style={{ marginBottom: '1.5rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.6rem' }}>
-            <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4ade80', background: 'rgba(74,222,128,0.1)', border: '1px solid rgba(74,222,128,0.3)', borderRadius: '20px', padding: '0.25rem 0.75rem' }}>
-              👤 Your Profile — this is how others see you
+            <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#1b6e3c', background: 'rgba(74,222,128,0.1)', border: '1px solid rgba(74,222,128,0.3)', borderRadius: '20px', padding: '0.25rem 0.75rem' }}>
+              Your Profile — this is how others see you
             </span>
           </div>
           <div style={{ opacity: 1 }}>
@@ -563,29 +563,29 @@ export default function DiscoverClient({
       {/* Saved / Viewed Me banner (opened from the nav dropdown) */}
       {(showSaved || showViewedMe) && (
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.75rem', padding: '0.6rem 0.9rem', background: 'rgba(201,168,76,0.08)', border: `1px solid ${c.border}`, borderRadius: '8px' }}>
-          <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.75rem', color: c.gold, fontWeight: 600, letterSpacing: '0.04em' }}>
+          <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#7d590f', fontWeight: 600, letterSpacing: '0' }}>
             {showSaved
               ? `★ Showing your ${savedIds.size} saved profile${savedIds.size === 1 ? '' : 's'}`
-              : `👁 Showing ${revealedByProfiles.length} ${revealedByProfiles.length === 1 ? 'person' : 'people'} who viewed your photo`}
+              : `Showing ${revealedByProfiles.length} ${revealedByProfiles.length === 1 ? 'person' : 'people'} who viewed your photo`}
           </span>
           <button onClick={clearView}
-            style={{ background: 'none', border: 'none', color: c.sepia, fontFamily: 'Raleway, sans-serif', fontSize: '0.7rem', fontWeight: 600, cursor: 'pointer', textDecoration: 'underline', padding: '0.3rem 0', flexShrink: 0 }}>
+            style={{ background: 'none', border: 'none', color: '#545a6e', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, cursor: 'pointer', textDecoration: 'underline', padding: '0.3rem 0', flexShrink: 0 }}>
             ✕ Clear
           </button>
         </div>
       )}
 
       {/* Profile count */}
-      <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.65rem', color: c.sepia, letterSpacing: '0.08em', marginBottom: '1rem' }}>
+      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', letterSpacing: '0', marginBottom: '1rem' }}>
         {showViewedMe
           ? `${displayProfiles.length} ${displayProfiles.length === 1 ? 'person' : 'people'} viewed your photo`
-          : <>{displayProfiles.length} {displayProfiles.length === 1 ? 'profile' : 'profiles'}{(search || activeFilterCount > 0) ? ' found' : ''}{activeFilterCount > 0 && <span style={{ color: c.gold }}> · {activeFilterCount} filter{activeFilterCount > 1 ? 's' : ''} active</span>}</>
+          : <>{displayProfiles.length} {displayProfiles.length === 1 ? 'profile' : 'profiles'}{(search || activeFilterCount > 0) ? ' found' : ''}{activeFilterCount > 0 && <span style={{ color: '#7d590f' }}> · {activeFilterCount} filter{activeFilterCount > 1 ? 's' : ''} active</span>}</>
         }
       </p>
 
       {/* Grid */}
       {displayProfiles.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: '4rem 0', color: c.sepia, fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '1.1rem' }}>
+        <div style={{ textAlign: 'center', padding: '4rem 0', color: '#545a6e', fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1.1rem' }}>
           {showViewedMe ? 'No one has viewed your photo yet.' : showSaved ? 'No saved profiles yet. Tap ★ on any profile to save it.' : 'No profiles match your search.'}
         </div>
       ) : (
@@ -626,13 +626,13 @@ export default function DiscoverClient({
             style={{ position: 'relative', width: '100%', maxWidth: '820px', maxHeight: '93vh', overflowY: 'auto', borderRadius: '16px' }}>
             <div style={{ position: 'sticky', top: 0, zIndex: 10, display: 'flex', justifyContent: 'flex-end', padding: '0.75rem 0.75rem 0', pointerEvents: 'none' }}>
               <button onClick={() => setSelected(null)}
-                style={{ pointerEvents: 'auto', width: '36px', height: '36px', borderRadius: '50%', background: 'rgba(14,26,53,0.9)', border: `1px solid ${c.border}`, color: c.ivoryDim, fontSize: '1.1rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                style={{ pointerEvents: 'auto', width: '36px', height: '36px', borderRadius: '50%', background: '#fff', border: `1px solid ${c.border}`, color: '#545a6e', fontSize: '1.1rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                 ✕
               </button>
             </div>
             {ownProfile && selected.id === ownProfile.id && (
-              <div style={{ padding: '0.75rem 1.25rem', background: 'rgba(74,222,128,0.08)', borderBottom: '1px solid rgba(74,222,128,0.2)', fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', fontWeight: 600, color: '#4ade80', letterSpacing: '0.06em' }}>
-                👤 This is your profile — exactly as other members see it
+              <div style={{ padding: '0.75rem 1.25rem', background: 'rgba(74,222,128,0.08)', borderBottom: '1px solid rgba(74,222,128,0.2)', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, color: '#1b6e3c', letterSpacing: '0' }}>
+                This is your profile — exactly as other members see it
               </div>
             )}
             <ProfileCard profile={selected} canReveal={ownProfile?.id !== selected.id && canReveal} canMeet={ownProfile?.id !== selected.id && canMeet} meetingsLeft={meetingsLeft} isOwnProfile={ownProfile?.id === selected.id} isSaved={savedIds.has(selected.id)} onToggleSave={nowSaved => handleToggleSave(selected.id, nowSaved)} onBlock={() => handleBlock(selected.id)} isLiked={likedIds.has(selected.id)} hasMutualLike={mutualLikeIds.has(selected.id)} onToggleLike={nowLiked => handleToggleLike(selected.id, nowLiked, selected.full_name)} likesLeft={clientLikesLeft} />
@@ -650,33 +650,33 @@ function CompactCard({ profile, onClick, isOwn, isSaved, isLiked, isMutual }: { 
   const pid = 'AM-' + profile.id.slice(0, 8).toUpperCase()
   return (
     <div onClick={onClick}
-      style={{ background: c.card, border: `1px solid ${isOwn ? 'rgba(74,222,128,0.35)' : c.border}`, borderRadius: '12px', overflow: 'hidden', cursor: 'pointer', transition: 'transform 0.2s, box-shadow 0.2s', position: 'relative', maxWidth: isOwn ? '220px' : undefined }}
+      style={{ background: '#fff', border: `1px solid ${isOwn ? 'rgba(74,222,128,0.35)' : c.border}`, borderRadius: '12px', overflow: 'hidden', cursor: 'pointer', transition: 'transform 0.2s, box-shadow 0.2s', position: 'relative', maxWidth: isOwn ? '220px' : undefined }}
       onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 12px 32px rgba(0,0,0,0.5)' }}
       onMouseLeave={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = 'none' }}>
 
       {isOwn && (
-        <div style={{ position: 'absolute', top: '0.4rem', left: '0.4rem', zIndex: 2, fontFamily: 'Raleway, sans-serif', fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#fff', background: 'rgba(74,222,128,0.85)', borderRadius: '4px', padding: '0.15rem 0.45rem' }}>
+        <div style={{ position: 'absolute', top: '0.4rem', left: '0.4rem', zIndex: 2, fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#1d2236', background: 'rgba(74,222,128,0.85)', borderRadius: '4px', padding: '0.15rem 0.45rem' }}>
           You
         </div>
       )}
       {!isOwn && profile.is_demo && (
-        <div title="Sample profile for illustration — not a real member" style={{ position: 'absolute', top: '0.4rem', left: '0.4rem', zIndex: 2, fontFamily: 'Raleway, sans-serif', fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#0d1f3c', background: 'rgba(251,191,36,0.9)', borderRadius: '4px', padding: '0.15rem 0.45rem' }}>
-          🎭 Demo
+        <div title="Sample profile for illustration — not a real member" style={{ position: 'absolute', top: '0.4rem', left: '0.4rem', zIndex: 2, fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#17264d', background: 'rgba(251,191,36,0.9)', borderRadius: '4px', padding: '0.15rem 0.45rem' }}>
+          Demo
         </div>
       )}
       {isMutual && (
-        <div style={{ position: 'absolute', top: '0.4rem', right: '0.4rem', zIndex: 3, fontSize: '0.75rem', fontFamily: 'Raleway, sans-serif', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#fff', background: 'rgba(248,113,113,0.85)', borderRadius: '4px', padding: '0.12rem 0.4rem' }}>
-          💞 Mutual
+        <div style={{ position: 'absolute', top: '0.4rem', right: '0.4rem', zIndex: 3, fontSize: '0.8125rem', fontFamily: 'var(--font-text), sans-serif', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#1d2236', background: 'rgba(248,113,113,0.85)', borderRadius: '4px', padding: '0.12rem 0.4rem' }}>
+          Mutual
         </div>
       )}
       {!isMutual && isSaved && (
-        <div style={{ position: 'absolute', top: '0.4rem', right: '0.4rem', zIndex: 2, color: '#c9a84c', fontSize: '0.9rem', lineHeight: 1, background: 'rgba(0,0,0,0.55)', borderRadius: '4px', padding: '0.15rem 0.3rem' }}>
+        <div style={{ position: 'absolute', top: '0.4rem', right: '0.4rem', zIndex: 2, color: '#7d590f', fontSize: '0.9rem', lineHeight: 1, background: '#fff', borderRadius: '4px', padding: '0.15rem 0.3rem' }}>
           ★
         </div>
       )}
       {!isMutual && !isSaved && isLiked && (
-        <div style={{ position: 'absolute', top: '0.4rem', right: '0.4rem', zIndex: 2, fontSize: '0.85rem', lineHeight: 1, background: 'rgba(0,0,0,0.55)', borderRadius: '4px', padding: '0.15rem 0.3rem' }}>
-          ❤️
+        <div style={{ position: 'absolute', top: '0.4rem', right: '0.4rem', zIndex: 2, fontSize: '0.85rem', lineHeight: 1, background: '#fff', borderRadius: '4px', padding: '0.15rem 0.3rem' }}>
+          ♥
         </div>
       )}
       {profile.back_photo_1_url ? (
@@ -684,36 +684,36 @@ function CompactCard({ profile, onClick, isOwn, isSaved, isLiked, isMutual }: { 
           <img src={profile.back_photo_1_url} alt={maskName(profile.full_name)} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
         </div>
       ) : (
-        <div style={{ aspectRatio: '1', background: 'linear-gradient(135deg, #152d4e, #1e3d66)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <span style={{ fontFamily: '"Playfair Display", serif', fontStyle: 'italic', fontSize: '2rem', color: 'rgba(201,168,76,0.45)' }}>{initials}</span>
+        <div style={{ aspectRatio: '1', background: '#f2f5fa', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <span style={{ fontFamily: 'var(--font-display), serif', fontStyle: 'normal', fontSize: '2rem', color: '#7d590f' }}>{initials}</span>
         </div>
       )}
 
       <div className="compact-card-info">
-        <p className="compact-card-name" style={{ fontFamily: '"Playfair Display", serif', fontWeight: 600, fontSize: '0.9rem', color: c.ivory, margin: '0 0 0.15rem', lineHeight: 1.2 }}>
+        <p className="compact-card-name" style={{ fontFamily: 'var(--font-display), serif', fontWeight: 600, fontSize: '0.9rem', color: '#1d2236', margin: '0 0 0.15rem', lineHeight: 1.2 }}>
           {maskName(profile.full_name)}
         </p>
-        <p className="compact-card-sub" style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '0.82rem', color: c.sepia, margin: '0 0 0.3rem' }}>
+        <p className="compact-card-sub" style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '0.82rem', color: '#545a6e', margin: '0 0 0.3rem' }}>
           {profile.age} · {profile.city}
         </p>
         {/* Religion + Caste — clearly visible on separate line */}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.25rem', marginBottom: '0.3rem' }}>
           {profile.religion && (
-            <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.52rem', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', padding: '0.12rem 0.45rem', background: 'rgba(201,168,76,0.12)', border: `1px solid rgba(201,168,76,0.28)`, color: c.gold, borderRadius: '20px' }}>
+            <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', padding: '0.12rem 0.45rem', background: 'rgba(201,168,76,0.12)', border: `1px solid #dce1ec`, color: '#7d590f', borderRadius: '20px' }}>
               {profile.religion}
             </span>
           )}
           {profile.caste && (
-            <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.52rem', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', padding: '0.12rem 0.45rem', background: 'rgba(201,168,76,0.07)', border: `1px solid rgba(201,168,76,0.18)`, color: c.gold, borderRadius: '20px' }}>
+            <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', padding: '0.12rem 0.45rem', background: 'rgba(201,168,76,0.07)', border: `1px solid #dce1ec`, color: '#7d590f', borderRadius: '20px' }}>
               {profile.caste}
             </span>
           )}
         </div>
-        <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.58rem', color: c.ivoryDim, margin: '0 0 0.3rem', letterSpacing: '0.04em', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', margin: '0 0 0.3rem', letterSpacing: '0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
           {profile.occupation}
         </p>
-        <div style={{ display: 'inline-flex', alignItems: 'center', padding: '0.12rem 0.45rem', background: 'rgba(201,168,76,0.08)', border: '1px solid rgba(201,168,76,0.2)', borderRadius: '4px' }}>
-          <span style={{ fontFamily: '"Courier New", monospace', fontSize: '0.65rem', fontWeight: 700, color: c.gold, letterSpacing: '0.06em' }}>{pid}</span>
+        <div style={{ display: 'inline-flex', alignItems: 'center', padding: '0.12rem 0.45rem', background: 'rgba(201,168,76,0.08)', border: '1px solid #dce1ec', borderRadius: '4px' }}>
+          <span style={{ fontFamily: '"Courier New", monospace', fontSize: '0.8125rem', fontWeight: 700, color: '#7d590f', letterSpacing: '0' }}>{pid}</span>
         </div>
       </div>
     </div>
