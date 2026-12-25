@@ -8,14 +8,14 @@ import { createClient } from '@/lib/supabase/client'
 interface Props { email?: string; phone?: string; name?: string; type: string }
 
 const c = {
-  cream: '#f2f5fa',
-  navy: '#0d1f3c',
-  navyMid: '#1a3a5c',
-  burgundy: '#1b3a6b',
+  cream: '#f1f7f6',
+  navy: '#0f6b6b',
+  navyMid: '#0a4f4f',
+  burgundy: '#0f6b6b',
   gold: '#8b6914',
   goldLight: '#c9a84c',
   sepia: '#5a6e82',
-  border: '#dce1ec',
+  border: '#d8e6e4',
 }
 
 export default function VerifyForm({ email, phone, name, type }: Props) {
@@ -87,12 +87,12 @@ export default function VerifyForm({ email, phone, name, type }: Props) {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: '#f2f5fa', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '2rem 1rem' }}>
+    <div style={{ minHeight: '100vh', background: '#f1f7f6', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '2rem 1rem' }}>
 
       {/* Brand */}
       <div style={{ textAlign: 'center', marginBottom: '1.75rem' }}>
         <Link href="/" style={{ textDecoration: 'none' }}>
-          <h1 style={{ fontFamily: 'var(--font-display), serif', fontSize: '2.4rem', fontWeight: 700, color: '#17264d', margin: '0 0 0.3rem', letterSpacing: '0' }}>
+          <h1 style={{ fontFamily: 'var(--font-display), serif', fontSize: '2.4rem', fontWeight: 700, color: '#0f6b6b', margin: '0 0 0.3rem', letterSpacing: '0' }}>
             Arrange Marriage
           </h1>
         </Link>
@@ -102,17 +102,17 @@ export default function VerifyForm({ email, phone, name, type }: Props) {
       </div>
 
       {/* Card */}
-      <div style={{ width: '100%', maxWidth: '440px', background: '#fff', borderRadius: '10px', boxShadow: '0 16px 60px rgba(13,31,60,0.12)', border: `1px solid ${c.border}`, overflow: 'hidden' }}>
+      <div style={{ width: '100%', maxWidth: '440px', background: '#fff', borderRadius: '10px', boxShadow: '0 16px 60px rgba(15,107,107,0.12)', border: `1px solid ${c.border}`, overflow: 'hidden' }}>
 
         {/* Card header */}
-        <div style={{ padding: '1.8rem 2rem 1.4rem', borderBottom: `1px solid ${c.border}`, textAlign: 'center', background: '#f2f5fa' }}>
-          <h2 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.6rem', fontWeight: 600, color: '#17264d', margin: '0 0 0.2rem' }}>
+        <div style={{ padding: '1.8rem 2rem 1.4rem', borderBottom: `1px solid ${c.border}`, textAlign: 'center', background: '#f1f7f6' }}>
+          <h2 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.6rem', fontWeight: 600, color: '#0f6b6b', margin: '0 0 0.2rem' }}>
             Check Your {email ? 'Inbox' : 'Messages'}
           </h2>
-          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', color: '#545a6e', margin: '0 0 0.25rem', fontStyle: 'normal' }}>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', color: '#536262', margin: '0 0 0.25rem', fontStyle: 'normal' }}>
             We sent a 8-digit code to
           </p>
-          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8rem', fontWeight: 600, color: '#17264d', margin: 0 }}>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8rem', fontWeight: 600, color: '#0f6b6b', margin: 0 }}>
             {masked || destination}
           </p>
         </div>
@@ -129,16 +129,16 @@ export default function VerifyForm({ email, phone, name, type }: Props) {
                 onKeyDown={(e) => handleKeyDown(i, e)}
                 onPaste={handlePaste}
                 disabled={loading}
-                style={{ width: '46px', height: '54px', textAlign: 'center', fontSize: '1.4rem', fontWeight: 600, fontFamily: 'var(--font-display), serif', border: `1px solid ${digit ? c.burgundy : '#dce1ec'}`, background: '#f2f5fa', color: '#17264d', borderRadius: '6px', outline: 'none', transition: 'border-color 0.2s' }}
+                style={{ width: '46px', height: '54px', textAlign: 'center', fontSize: '1.4rem', fontWeight: 600, fontFamily: 'var(--font-display), serif', border: `1px solid ${digit ? c.burgundy : '#d8e6e4'}`, background: '#f1f7f6', color: '#0f6b6b', borderRadius: '6px', outline: 'none', transition: 'border-color 0.2s' }}
                 onFocus={(e) => (e.target.style.borderColor = c.burgundy)}
-                onBlur={(e) => (e.target.style.borderColor = digit ? c.burgundy : 'rgba(13,31,60,0.18)')} />
+                onBlur={(e) => (e.target.style.borderColor = digit ? c.burgundy : 'rgba(15,107,107,0.18)')} />
             ))}
           </div>
 
-          {loading && <p style={{ textAlign: 'center', color: '#545a6e', fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', marginBottom: '0.75rem' }}>Verifying…</p>}
+          {loading && <p style={{ textAlign: 'center', color: '#536262', fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', marginBottom: '0.75rem' }}>Verifying…</p>}
 
           {error && (
-            <div style={{ background: 'rgba(158,42,43,0.07)', border: '1px solid #dce1ec', borderRadius: '4px', padding: '0.65rem 0.9rem', marginBottom: '1rem', color: '#b3261e', fontSize: '0.85rem', textAlign: 'center', fontFamily: 'var(--font-text), sans-serif' }}>
+            <div style={{ background: 'rgba(158,42,43,0.07)', border: '1px solid #d8e6e4', borderRadius: '4px', padding: '0.65rem 0.9rem', marginBottom: '1rem', color: '#b3261e', fontSize: '0.85rem', textAlign: 'center', fontFamily: 'var(--font-text), sans-serif' }}>
               {error}
             </div>
           )}
@@ -150,20 +150,20 @@ export default function VerifyForm({ email, phone, name, type }: Props) {
           )}
 
           <div style={{ borderTop: `1px solid ${c.border}`, paddingTop: '1.25rem', textAlign: 'center' }}>
-            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', color: '#545a6e', margin: '0 0 0.5rem' }}>
+            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', color: '#536262', margin: '0 0 0.5rem' }}>
               Didn&apos;t receive it?{' '}
-              <button onClick={handleResend} style={{ background: 'none', border: 'none', color: '#17264d', fontWeight: 600, cursor: 'pointer', fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem' }}>
+              <button onClick={handleResend} style={{ background: 'none', border: 'none', color: '#0f6b6b', fontWeight: 600, cursor: 'pointer', fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem' }}>
                 Resend code
               </button>
             </p>
-            <Link href={type === 'signup' ? '/signup' : '/login'} style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', color: '#545a6e', textDecoration: 'none' }}>
+            <Link href={type === 'signup' ? '/signup' : '/login'} style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', color: '#536262', textDecoration: 'none' }}>
               ← Go back
             </Link>
           </div>
         </div>
       </div>
 
-      <p style={{ marginTop: '1.25rem', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', color: '#545a6e', textAlign: 'center' }}>
+      <p style={{ marginTop: '1.25rem', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', color: '#536262', textAlign: 'center' }}>
         By continuing you agree to our Terms &amp; Privacy Policy
       </p>
     </div>

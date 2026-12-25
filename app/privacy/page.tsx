@@ -10,18 +10,18 @@ export const metadata: Metadata = {
 }
 
 const c = {
-  bg: '#07111f', navy: '#0d1f3c', gold: '#c9a84c',
+  bg: '#07111f', navy: '#0f6b6b', gold: '#c9a84c',
   ivory: '#f5f0e6', ivoryDim: '#bdb5a6', sepia: '#5a6e82',
-  border: '#dce1ec',
+  border: '#d8e6e4',
 }
 
-const h2 = { fontFamily: 'var(--font-display), serif', fontSize: '1.35rem', fontWeight: 600, color: '#1d2236', margin: '2rem 0 0.75rem' } as const
-const p  = { fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', color: '#545a6e', lineHeight: 1.8, margin: '0 0 0.9rem' } as const
-const li = { fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', color: '#545a6e', lineHeight: 1.8, marginBottom: '0.4rem' } as const
+const h2 = { fontFamily: 'var(--font-display), serif', fontSize: '1.35rem', fontWeight: 600, color: '#1f2929', margin: '2rem 0 0.75rem' } as const
+const p  = { fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', color: '#536262', lineHeight: 1.8, margin: '0 0 0.9rem' } as const
+const li = { fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', color: '#536262', lineHeight: 1.8, marginBottom: '0.4rem' } as const
 
 export default function PrivacyPage() {
   return (
-    <div style={{ minHeight: '100vh', background: '#f2f5fa' }}>
+    <div style={{ minHeight: '100vh', background: '#f1f7f6' }}>
       <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none', background: 'radial-gradient(ellipse 60% 40% at 50% 0%, rgba(201,168,76,0.04) 0%, transparent 70%)' }} />
       <Navigation />
 
@@ -37,8 +37,8 @@ export default function PrivacyPage() {
 
         <div style={{ marginBottom: '2rem' }}>
           <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', color: '#7d590f', margin: '0 0 0.5rem' }}>Legal</p>
-          <h1 className="legal-h1" style={{ fontFamily: 'var(--font-display), serif', fontWeight: 600, color: '#1d2236', margin: '0 0 0.5rem' }}>Privacy Policy</h1>
-          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', margin: 0 }}>Last updated: July 2026</p>
+          <h1 className="legal-h1" style={{ fontFamily: 'var(--font-display), serif', fontWeight: 600, color: '#1f2929', margin: '0 0 0.5rem' }}>Privacy Policy</h1>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#536262', margin: 0 }}>Last updated: July 2026</p>
           <div style={{ height: '1px', background: `linear-gradient(to right, ${c.gold}, transparent)`, marginTop: '1.25rem' }} />
         </div>
 
@@ -96,7 +96,7 @@ export default function PrivacyPage() {
 
         <h2 style={h2}>4. Your Face Photo</h2>
         <p style={p}>
-          Your face (reveal) photo is stored securely and is <strong style={{ color: '#1d2236' }}>never visible</strong> to other members by default. It is only revealed when you actively choose to reveal it on another member's profile. This is central to how Arrange Marriage works — personality and voice come before appearance.
+          Your face (reveal) photo is stored securely and is <strong style={{ color: '#1f2929' }}>never visible</strong> to other members by default. It is only revealed when you actively choose to reveal it on another member's profile. This is central to how Arrange Marriage works — personality and voice come before appearance.
         </p>
 
         <h2 style={h2}>5. Profile Views & "Viewed Me"</h2>
@@ -177,7 +177,7 @@ export default function PrivacyPage() {
 
         <div style={{ marginTop: '3rem', paddingTop: '1.5rem', borderTop: `1px solid ${c.border}`, display: 'flex', gap: '1.5rem' }}>
           <Link href="/terms" style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#7d590f', textDecoration: 'none', letterSpacing: '0' }}>Terms of Service →</Link>
-          <Link href="/" style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', textDecoration: 'none', letterSpacing: '0' }}>← Back to Home</Link>
+          <Link href="/" style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#536262', textDecoration: 'none', letterSpacing: '0' }}>← Back to Home</Link>
         </div>
 
         <Footer />

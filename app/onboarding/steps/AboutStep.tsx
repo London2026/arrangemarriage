@@ -1,12 +1,12 @@
 import React from 'react'
 import { COUNTRY_CODES, splitPhone, joinPhone } from '@/lib/validatePhone'
 
-const c = { navy: '#0d1f3c', gold: '#8b6914', sepia: '#5a6e82', textMid: '#2c4a6e', rose: '#9e2a2b', teal: '#1D5252' }
-const label = { display: 'block', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600 as const, letterSpacing: '0', textTransform: 'none', color: '#545a6e', marginBottom: '0.45rem' }
-const inp = { width: '100%', padding: '0.75rem 0.9rem', minHeight: '44px', border: '1px solid #dce1ec', background: '#f2f5fa', color: '#17264d', fontSize: '1rem', fontFamily: 'var(--font-text), sans-serif', outline: 'none', borderRadius: '4px', boxSizing: 'border-box' as const, transition: 'border-color 0.2s', appearance: 'auto' as const }
+const c = { navy: '#0f6b6b', gold: '#8b6914', sepia: '#5a6e82', textMid: '#2c4a6e', rose: '#9e2a2b', teal: '#1D5252' }
+const label = { display: 'block', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600 as const, letterSpacing: '0', textTransform: 'none', color: '#536262', marginBottom: '0.45rem' }
+const inp = { width: '100%', padding: '0.75rem 0.9rem', minHeight: '44px', border: '1px solid #d8e6e4', background: '#f1f7f6', color: '#0f6b6b', fontSize: '1rem', fontFamily: 'var(--font-text), sans-serif', outline: 'none', borderRadius: '4px', boxSizing: 'border-box' as const, transition: 'border-color 0.2s', appearance: 'auto' as const }
 const field = { marginBottom: '1.1rem' }
-const focus = (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement>) => (e.target.style.borderColor = '#1b3a6b')
-const blur  = (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement>) => (e.target.style.borderColor = 'rgba(13,31,60,0.18)')
+const focus = (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement>) => (e.target.style.borderColor = '#0f6b6b')
+const blur  = (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement>) => (e.target.style.borderColor = 'rgba(15,107,107,0.18)')
 
 const GENDERS   = ['Man', 'Woman', 'Other']
 const HOUSING   = ['Own House', 'Rented House', 'Family Home', 'Other']
@@ -59,8 +59,8 @@ function Inp({ lbl, k, val, ph, type = 'text', onChange }: { lbl: string; k: str
 export default function AboutStep({ data, onChange }: Props) {
   return (
     <div>
-      <h2 className="ob-step-h2" style={{ color: '#17264d', margin: '0 0 0.25rem' }}>Tell us about yourself</h2>
-      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#545a6e', margin: '0 0 1rem' }}>
+      <h2 className="ob-step-h2" style={{ color: '#0f6b6b', margin: '0 0 0.25rem' }}>Tell us about yourself</h2>
+      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#536262', margin: '0 0 1rem' }}>
         Help us find your perfect match
       </p>
       <div style={{ height: '1px', background: `linear-gradient(to right, ${c.gold}, transparent)`, marginBottom: '1.25rem' }} />
@@ -76,7 +76,7 @@ export default function AboutStep({ data, onChange }: Props) {
         <Inp lbl="First Name" k="firstName" val={data.firstName} ph="e.g. Anup" onChange={onChange} />
         <div>
           <Inp lbl="Last Name" k="lastName" val={data.lastName} ph="e.g. Sharma" onChange={onChange} />
-          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', margin: '0.2rem 0 0', letterSpacing: '0' }}>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#536262', margin: '0.2rem 0 0', letterSpacing: '0' }}>
             Others see first name + initial only
           </p>
         </div>
@@ -85,7 +85,7 @@ export default function AboutStep({ data, onChange }: Props) {
       {/* Birth Year */}
       <div style={field}>
         <Inp lbl="Birth Year" k="birthYear" val={data.birthYear} ph="e.g. 1995" type="number" onChange={onChange} />
-        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', margin: '0.3rem 0 0', letterSpacing: '0' }}>
+        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#536262', margin: '0.3rem 0 0', letterSpacing: '0' }}>
           We only ask for your birth year, not your full date of birth
         </p>
       </div>
@@ -98,7 +98,7 @@ export default function AboutStep({ data, onChange }: Props) {
           <div style={{ display: 'flex', gap: '0.4rem' }}>
             {GENDERS.map(g => (
               <button key={g} type="button" onClick={() => onChange('gender', g)} className="ob-gender-btn"
-                style={{ border: data.gender === g ? '1px solid #1b3a6b' : '1px solid #dce1ec', background: data.gender === g ? '#f2f5fa' : 'transparent', color: data.gender === g ? '#17264d' : '#545a6e' }}>
+                style={{ border: data.gender === g ? '1px solid #0f6b6b' : '1px solid #d8e6e4', background: data.gender === g ? '#f1f7f6' : 'transparent', color: data.gender === g ? '#0f6b6b' : '#536262' }}>
                 {g}
               </button>
             ))}
@@ -131,7 +131,7 @@ export default function AboutStep({ data, onChange }: Props) {
 
       {/* Mobile — required, country code and number kept in separate fields */}
       <div style={{ ...field }}>
-        <label style={{ ...label, color: '#17264d' }}>
+        <label style={{ ...label, color: '#0f6b6b' }}>
           Mobile Number <span style={{ color: '#b3261e' }}>*</span>
         </label>
         {(() => {
@@ -150,8 +150,8 @@ export default function AboutStep({ data, onChange }: Props) {
             </div>
           )
         })()}
-        <div style={{ marginTop: '0.4rem', background: '#f2f5fa', border: '1px solid #dce1ec', borderRadius: '4px', padding: '0.45rem 0.7rem' }}>
-          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', margin: 0, lineHeight: 1.5 }}>
+        <div style={{ marginTop: '0.4rem', background: '#f1f7f6', border: '1px solid #d8e6e4', borderRadius: '4px', padding: '0.45rem 0.7rem' }}>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#536262', margin: 0, lineHeight: 1.5 }}>
             Meeting requests will be sent to this number.
           </p>
         </div>

@@ -1,11 +1,11 @@
 import React from 'react'
 
-const c = { navy: '#0d1f3c', gold: '#8b6914', sepia: '#5a6e82', textMid: '#2c4a6e' }
-const label = { display: 'block', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600 as const, letterSpacing: '0', textTransform: 'none', color: '#545a6e', marginBottom: '0.45rem' }
-const inp = { width: '100%', padding: '0.85rem 0.9rem', minHeight: '48px', border: '1px solid #dce1ec', background: '#f2f5fa', color: '#17264d', fontSize: '1rem', fontFamily: 'var(--font-text), sans-serif', outline: 'none', borderRadius: '4px', boxSizing: 'border-box' as const, transition: 'border-color 0.2s', appearance: 'auto' as const }
+const c = { navy: '#0f6b6b', gold: '#8b6914', sepia: '#5a6e82', textMid: '#2c4a6e' }
+const label = { display: 'block', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600 as const, letterSpacing: '0', textTransform: 'none', color: '#536262', marginBottom: '0.45rem' }
+const inp = { width: '100%', padding: '0.85rem 0.9rem', minHeight: '48px', border: '1px solid #d8e6e4', background: '#f1f7f6', color: '#0f6b6b', fontSize: '1rem', fontFamily: 'var(--font-text), sans-serif', outline: 'none', borderRadius: '4px', boxSizing: 'border-box' as const, transition: 'border-color 0.2s', appearance: 'auto' as const }
 const field = { marginBottom: '1.1rem' }
-const focus = (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => (e.target.style.borderColor = '#1b3a6b')
-const blur  = (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => (e.target.style.borderColor = 'rgba(13,31,60,0.18)')
+const focus = (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => (e.target.style.borderColor = '#0f6b6b')
+const blur  = (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => (e.target.style.borderColor = 'rgba(15,107,107,0.18)')
 
 const RELIGIONS      = ['Hindu', 'Muslim', 'Christian', 'Sikh', 'Jain', 'Buddhist', 'Jewish', 'Zoroastrian', 'Other', 'Prefer not to say']
 const EDUCATIONS     = ["High School", "Diploma", "Bachelor's Degree", "Master's Degree", "Doctorate (PhD)", "Other"]
@@ -34,8 +34,8 @@ function Row({ children }: { children: React.ReactNode }) {
 export default function BackgroundStep({ data, onChange }: Props) {
   return (
     <div>
-      <h2 className="ob-step-h2" style={{ color: '#17264d', margin: '0 0 0.25rem' }}>Your heritage</h2>
-      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#545a6e', margin: '0 0 1rem' }}>
+      <h2 className="ob-step-h2" style={{ color: '#0f6b6b', margin: '0 0 0.25rem' }}>Your heritage</h2>
+      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#536262', margin: '0 0 1rem' }}>
         Background helps us find meaningful connections
       </p>
       <div style={{ height: '1px', background: `linear-gradient(to right, ${c.gold}, transparent)`, marginBottom: '1.25rem' }} />
@@ -92,7 +92,7 @@ export default function BackgroundStep({ data, onChange }: Props) {
         <textarea value={data.otherQualifications} onChange={e => onChange('otherQualifications', e.target.value)}
           placeholder="e.g. Foreign university degree (MS from USA, UK, Australia…), PhD, professional certifications (CFA, PMP, AWS), IELTS/TOEFL score…"
           rows={4} style={{ ...inp, minHeight: '120px', resize: 'vertical' as const }} onFocus={focus} onBlur={blur} />
-        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', margin: '0.2rem 0 0' }}>
+        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#536262', margin: '0.2rem 0 0' }}>
           Foreign degrees, PhD, professional certifications, courses — anything relevant
         </p>
       </div>

@@ -11,8 +11,8 @@ const THROTTLE_MS = 5 * 1000     // activity events only reset the timer once pe
 const ACTIVITY_EVENTS = ['mousemove', 'mousedown', 'keydown', 'touchstart', 'scroll', 'wheel'] as const
 
 const c = {
-  navy: '#0d1f3c', ivory: '#f5f0e6', ivoryDim: '#bdb5a6', gold: '#c9a84c',
-  border: '#dce1ec',
+  navy: '#0f6b6b', ivory: '#f5f0e6', ivoryDim: '#bdb5a6', gold: '#c9a84c',
+  border: '#d8e6e4',
 }
 
 export default function IdleTimeout() {
@@ -97,21 +97,21 @@ export default function IdleTimeout() {
   if (!warning) return null
 
   return (
-    <div style={{ position: 'fixed', inset: 0, zIndex: 1000, background: 'rgba(14,26,58,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
+    <div style={{ position: 'fixed', inset: 0, zIndex: 1000, background: 'rgba(15,107,107,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
       <div style={{ background: '#fff', border: `1px solid ${c.border}`, borderRadius: '14px', padding: 'clamp(1.25rem, 5vw, 2rem)', maxWidth: '380px', width: '100%', textAlign: 'center', boxShadow: '0 20px 60px rgba(0,0,0,0.6)' }}>
-        <h2 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.3rem', fontWeight: 600, color: '#1d2236', margin: '0 0 0.5rem' }}>
+        <h2 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.3rem', fontWeight: 600, color: '#1f2929', margin: '0 0 0.5rem' }}>
           Still there?
         </h2>
-        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', color: '#545a6e', margin: '0 0 1.5rem', lineHeight: 1.6 }}>
+        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', color: '#536262', margin: '0 0 1.5rem', lineHeight: 1.6 }}>
           You&apos;ve been inactive for a while. For your security, you&apos;ll be signed out in{' '}
           <strong style={{ color: '#7d590f' }}>{secondsLeft}s</strong> unless you stay logged in.
         </p>
         <button onClick={resetIdleTimer}
-          style={{ width: '100%', padding: '0.85rem', marginBottom: '0.6rem', background: '#17264d', color: '#fff', border: 'none', borderRadius: '6px', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', cursor: 'pointer' }}>
+          style={{ width: '100%', padding: '0.85rem', marginBottom: '0.6rem', background: '#0f6b6b', color: '#fff', border: 'none', borderRadius: '6px', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', cursor: 'pointer' }}>
           Stay Logged In
         </button>
         <button onClick={handleSignOut}
-          style={{ width: '100%', padding: '0.7rem', background: 'none', border: 'none', color: '#545a6e', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', textTransform: 'none', cursor: 'pointer', textDecoration: 'underline' }}>
+          style={{ width: '100%', padding: '0.7rem', background: 'none', border: 'none', color: '#536262', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', textTransform: 'none', cursor: 'pointer', textDecoration: 'underline' }}>
           Log Out Now
         </button>
       </div>

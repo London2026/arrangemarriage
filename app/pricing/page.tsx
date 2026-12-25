@@ -23,9 +23,9 @@ function loadRazorpay(): Promise<boolean> {
 }
 
 const c = {
-  navy: '#0d1f3c', navyMid: '#152240', cream: '#f4f1eb',
+  navy: '#0f6b6b', navyMid: '#0a4f4f', cream: '#f4f1eb',
   gold: '#8b6914', goldLight: '#c9a84c', ivory: '#f5f0e6',
-  ivoryDim: '#bdb5a6', sepia: '#5a6e82', border: '#dce1ec',
+  ivoryDim: '#bdb5a6', sepia: '#5a6e82', border: '#d8e6e4',
 }
 
 const plans = [
@@ -101,42 +101,42 @@ function PlanCard({ plan, onSelect, pending, stripeLoading }: {
 }) {
   const isFree = plan.key === 'free'
   return (
-    <div className={`plan-card-${plan.key}`} style={{ position: 'relative', background: isFree ? '#f2f5fa' : '#fff', border: plan.highlighted ? `1px solid ${c.goldLight}` : isFree ? '1px solid rgba(80,200,100,0.22)' : `1px solid ${c.border}`, borderRadius: '12px', display: 'flex', flexDirection: 'column', boxShadow: plan.highlighted ? '0 0 40px rgba(201,168,76,0.12), 0 8px 32px rgba(0,0,0,0.5)' : '0 8px 32px rgba(0,0,0,0.4)' }}>
+    <div className={`plan-card-${plan.key}`} style={{ position: 'relative', background: isFree ? '#f1f7f6' : '#fff', border: plan.highlighted ? `1px solid ${c.goldLight}` : isFree ? '1px solid rgba(80,200,100,0.22)' : `1px solid ${c.border}`, borderRadius: '12px', display: 'flex', flexDirection: 'column', boxShadow: plan.highlighted ? '0 0 40px rgba(201,168,76,0.12), 0 8px 32px rgba(0,0,0,0.5)' : '0 8px 32px rgba(0,0,0,0.4)' }}>
 
       {plan.highlighted && (
-        <div style={{ position: 'absolute', top: '-14px', left: '50%', transform: 'translateX(-50%)', background: `#fff`, color: '#1d2236', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', padding: '0.25rem 1rem', borderRadius: '20px', whiteSpace: 'nowrap' }}>
+        <div style={{ position: 'absolute', top: '-14px', left: '50%', transform: 'translateX(-50%)', background: `#fff`, color: '#1f2929', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', padding: '0.25rem 1rem', borderRadius: '20px', whiteSpace: 'nowrap' }}>
           Most Popular
         </div>
       )}
       {isFree && (
-        <div style={{ position: 'absolute', top: '-14px', left: '50%', transform: 'translateX(-50%)', background: '#fff', border: '1px solid rgba(80,200,100,0.35)', color: '#545a6e', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', padding: '0.25rem 1rem', borderRadius: '20px', whiteSpace: 'nowrap' }}>
+        <div style={{ position: 'absolute', top: '-14px', left: '50%', transform: 'translateX(-50%)', background: '#fff', border: '1px solid rgba(80,200,100,0.35)', color: '#536262', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', padding: '0.25rem 1rem', borderRadius: '20px', whiteSpace: 'nowrap' }}>
           1 Month Free
         </div>
       )}
 
       {/* Header */}
-      <div style={{ padding: '1.75rem 1.5rem 1.25rem', borderBottom: `1px solid #dce1ec` }}>
-        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', color: plan.highlighted ? '#7d590f' : isFree ? '#545a6e' : '#545a6e', margin: '0 0 0.4rem' }}>{plan.tagline}</p>
-        <h2 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.6rem', fontWeight: 600, color: '#1d2236', margin: '0 0 1rem' }}>{plan.name}</h2>
+      <div style={{ padding: '1.75rem 1.5rem 1.25rem', borderBottom: `1px solid #d8e6e4` }}>
+        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', color: plan.highlighted ? '#7d590f' : isFree ? '#536262' : '#536262', margin: '0 0 0.4rem' }}>{plan.tagline}</p>
+        <h2 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.6rem', fontWeight: 600, color: '#1f2929', margin: '0 0 1rem' }}>{plan.name}</h2>
 
         <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.25rem', marginBottom: '0.2rem' }}>
-          <span style={{ fontFamily: 'var(--font-display), serif', fontSize: '2.5rem', fontWeight: 700, color: plan.highlighted ? '#7d590f' : '#1d2236' }}>{plan.price}</span>
-          {plan.period && <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e' }}>{plan.period}</span>}
+          <span style={{ fontFamily: 'var(--font-display), serif', fontSize: '2.5rem', fontWeight: 700, color: plan.highlighted ? '#7d590f' : '#1f2929' }}>{plan.price}</span>
+          {plan.period && <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#536262' }}>{plan.period}</span>}
         </div>
-        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', margin: '0 0 1rem', letterSpacing: '0' }}>{plan.billing}</p>
+        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#536262', margin: '0 0 1rem', letterSpacing: '0' }}>{plan.billing}</p>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', padding: '0.55rem 0.9rem', background: 'rgba(248,113,113,0.07)', border: '1px solid #dce1ec', borderRadius: '8px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', padding: '0.55rem 0.9rem', background: 'rgba(248,113,113,0.07)', border: '1px solid #d8e6e4', borderRadius: '8px' }}>
             <span style={{ fontSize: '1.1rem' }}>♥</span>
             <div>
-              <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, color: '#1d2236', margin: 0 }}>{(plan as typeof plan & { likes: number }).likes} profile likes/month</p>
-              <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', margin: 0 }}>like to unlock meetings</p>
+              <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, color: '#1f2929', margin: 0 }}>{(plan as typeof plan & { likes: number }).likes} profile likes/month</p>
+              <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#536262', margin: 0 }}>like to unlock meetings</p>
             </div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', padding: '0.55rem 0.9rem', background: 'rgba(201,168,76,0.06)', border: `1px solid ${c.border}`, borderRadius: '8px' }}>
             <div>
-              <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, color: '#1d2236', margin: 0 }}>{plan.meetings} video meeting{plan.meetings !== 1 ? 's' : ''}/month</p>
-              <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', margin: 0 }}>mutual like required</p>
+              <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, color: '#1f2929', margin: 0 }}>{plan.meetings} video meeting{plan.meetings !== 1 ? 's' : ''}/month</p>
+              <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#536262', margin: 0 }}>mutual like required</p>
             </div>
           </div>
         </div>
@@ -146,10 +146,10 @@ function PlanCard({ plan, onSelect, pending, stripeLoading }: {
       <ul style={{ padding: '1.25rem 1.5rem', flex: 1, margin: 0, listStyle: 'none' }}>
         {plan.features.map(f => (
           <li key={f.text} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.6rem', marginBottom: '0.65rem' }}>
-            <span style={{ color: f.included ? '#7d590f' : '#545a6e', fontSize: '0.8rem', flexShrink: 0, marginTop: '0.1rem' }}>
+            <span style={{ color: f.included ? '#7d590f' : '#536262', fontSize: '0.8rem', flexShrink: 0, marginTop: '0.1rem' }}>
               {f.included ? '✓' : '✕'}
             </span>
-            <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.95rem', color: f.included ? '#1d2236' : '#545a6e', lineHeight: 1.4, opacity: f.included ? 1 : 0.6 }}>
+            <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.95rem', color: f.included ? '#1f2929' : '#536262', lineHeight: 1.4, opacity: f.included ? 1 : 0.6 }}>
               {f.text}
             </span>
           </li>
@@ -161,7 +161,7 @@ function PlanCard({ plan, onSelect, pending, stripeLoading }: {
         <button
           onClick={() => onSelect(plan.key)}
           disabled={pending}
-          style={{ display: 'block', width: '100%', padding: '0.85rem', minHeight: '44px', textAlign: 'center', borderRadius: '6px', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', cursor: pending ? 'default' : 'pointer', transition: 'all 0.2s', border: 'none', opacity: pending ? 0.7 : 1, ...(plan.highlighted ? { background: `#17264d`, color: '#fff', boxShadow: '0 4px 16px rgba(201,168,76,0.25)' } : plan.key === 'free' ? { background: 'transparent', border: `1px solid #dce1ec`, color: '#545a6e' } : { border: `1px solid #dce1ec`, color: '#7d590f', background: 'transparent' }) }}>
+          style={{ display: 'block', width: '100%', padding: '0.85rem', minHeight: '44px', textAlign: 'center', borderRadius: '6px', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', cursor: pending ? 'default' : 'pointer', transition: 'all 0.2s', border: 'none', opacity: pending ? 0.7 : 1, ...(plan.highlighted ? { background: `#0f6b6b`, color: '#fff', boxShadow: '0 4px 16px rgba(201,168,76,0.25)' } : plan.key === 'free' ? { background: 'transparent', border: `1px solid #d8e6e4`, color: '#536262' } : { border: `1px solid #d8e6e4`, color: '#7d590f', background: 'transparent' }) }}>
           {pending ? 'Please wait…' : stripeLoading && plan.key !== 'free' ? 'Redirecting…' : plan.cta}
         </button>
       </div>
@@ -221,7 +221,7 @@ export default function PricingPage() {
         name: 'Arrange Marriage',
         description: planName,
         image: '/arrangemarriage-logo.png',
-        theme: { color: '#17264d' },
+        theme: { color: '#0f6b6b' },
         handler: async (response: Record<string, string>) => {
           try {
             const verify = await fetch('/api/verify-razorpay-payment', {
@@ -277,16 +277,16 @@ export default function PricingPage() {
 
         {/* Hero */}
         <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-          <span style={{ display: 'inline-block', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', padding: '0.3rem 1rem', background: 'rgba(80,200,100,0.07)', border: '1px solid rgba(80,200,100,0.2)', color: '#545a6e', borderRadius: '20px', marginBottom: '1rem' }}>
+          <span style={{ display: 'inline-block', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', padding: '0.3rem 1rem', background: 'rgba(80,200,100,0.07)', border: '1px solid rgba(80,200,100,0.2)', color: '#536262', borderRadius: '20px', marginBottom: '1rem' }}>
             No credit card required · क्रेडिट कार्ड की ज़रूरत नहीं
           </span>
-          <h1 className="pricing-h1" style={{ fontFamily: 'var(--font-display), serif', fontWeight: 700, color: '#1d2236', margin: '0 0 0.5rem', lineHeight: 1.2 }}>
+          <h1 className="pricing-h1" style={{ fontFamily: 'var(--font-display), serif', fontWeight: 700, color: '#1f2929', margin: '0 0 0.5rem', lineHeight: 1.2 }}>
             Try One Month for Free
           </h1>
-          <p className="pricing-hindi" style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', color: '#545a6e', margin: '0 0 0.5rem' }}>
+          <p className="pricing-hindi" style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', color: '#536262', margin: '0 0 0.5rem' }}>
             एक महीना मुफ़्त आज़माएं — देखें कि यह आपके लिए सही है या नहीं
           </p>
-          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', fontStyle: 'normal', color: '#545a6e', maxWidth: '460px', margin: '0 auto 1.5rem' }}>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', fontStyle: 'normal', color: '#536262', maxWidth: '460px', margin: '0 auto 1.5rem' }}>
             Explore Arrange Marriage with no commitment. If you enjoy the experience, upgrade to a paid plan after your free month.
           </p>
           <div style={{ height: '1px', width: '80px', background: `linear-gradient(to right, transparent, ${c.goldLight}, transparent)`, margin: '0 auto' }} />
@@ -294,7 +294,7 @@ export default function PricingPage() {
 
         {/* Stripe error */}
         {stripeError && (
-          <div style={{ marginBottom: '1.25rem', padding: '0.75rem 1rem', background: 'rgba(248,113,113,0.08)', border: '1px solid #dce1ec', borderRadius: '8px', color: '#b3261e', fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', textAlign: 'center' }}>
+          <div style={{ marginBottom: '1.25rem', padding: '0.75rem 1rem', background: 'rgba(248,113,113,0.08)', border: '1px solid #d8e6e4', borderRadius: '8px', color: '#b3261e', fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', textAlign: 'center' }}>
             {stripeError}
           </div>
         )}
@@ -311,18 +311,18 @@ export default function PricingPage() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem' }}>
             <div style={{ width: '44px', height: '44px', borderRadius: '50%', background: 'rgba(201,168,76,0.08)', border: `1px solid ${c.border}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.25rem', flexShrink: 0 }}>+</div>
             <div>
-              <p style={{ fontFamily: 'var(--font-display), serif', fontSize: '1rem', fontWeight: 600, color: '#1d2236', margin: '0 0 0.2rem' }}>Need more meetings?</p>
-              <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.9rem', fontStyle: 'normal', color: '#545a6e', margin: 0 }}>Buy additional video meeting requests anytime on Starter or Standard.</p>
+              <p style={{ fontFamily: 'var(--font-display), serif', fontSize: '1rem', fontWeight: 600, color: '#1f2929', margin: '0 0 0.2rem' }}>Need more meetings?</p>
+              <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.9rem', fontStyle: 'normal', color: '#536262', margin: 0 }}>Buy additional video meeting requests anytime on Starter or Standard.</p>
             </div>
           </div>
           <div style={{ textAlign: 'right', flexShrink: 0 }}>
             <p style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.75rem', fontWeight: 700, color: '#7d590f', margin: '0 0 0.1rem' }}>₹150</p>
-            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', letterSpacing: '0', textTransform: 'none' }}>per extra meeting</p>
+            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#536262', letterSpacing: '0', textTransform: 'none' }}>per extra meeting</p>
           </div>
         </div>
 
         {/* Trust */}
-        <div className="pricing-trust-grid" style={{ background: '#fff', border: `1px solid #dce1ec`, borderRadius: '12px', padding: '1.25rem 1.5rem' }}>
+        <div className="pricing-trust-grid" style={{ background: '#fff', border: `1px solid #d8e6e4`, borderRadius: '12px', padding: '1.25rem 1.5rem' }}>
           {[
             { icon: '', label: 'Privacy First', desc: 'Face photos hidden until mutual reveal' },
             { icon: '', label: 'Voice-Led', desc: 'Personality before appearance' },
@@ -331,14 +331,14 @@ export default function PricingPage() {
             <div key={t.label} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.65rem' }}>
               <span style={{ fontSize: '1.25rem', flexShrink: 0 }}>{t.icon}</span>
               <div>
-                <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#1d2236', margin: '0 0 0.2rem' }}>{t.label}</p>
-                <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.85rem', fontStyle: 'normal', color: '#545a6e', margin: 0 }}>{t.desc}</p>
+                <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#1f2929', margin: '0 0 0.2rem' }}>{t.label}</p>
+                <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.85rem', fontStyle: 'normal', color: '#536262', margin: 0 }}>{t.desc}</p>
               </div>
             </div>
           ))}
         </div>
 
-        <p style={{ textAlign: 'center', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', color: '#545a6e', marginTop: '1.5rem' }}>
+        <p style={{ textAlign: 'center', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', color: '#536262', marginTop: '1.5rem' }}>
           Prices in INR · Monthly subscription · Cancel before next billing date
         </p>
         <Footer />
@@ -350,41 +350,41 @@ export default function PricingPage() {
         const plan = plans.find(p => p.key === confirmPlan)
         if (!plan) return null
         return (
-          <div role="dialog" aria-modal="true" style={{ position: 'fixed', inset: 0, zIndex: 300, background: 'rgba(14,26,58,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem', overflowY: 'auto' }}
+          <div role="dialog" aria-modal="true" style={{ position: 'fixed', inset: 0, zIndex: 300, background: 'rgba(15,107,107,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem', overflowY: 'auto' }}
             onClick={() => setConfirmPlan(null)}>
             <div onClick={e => e.stopPropagation()} style={{ width: '100%', maxWidth: '440px', maxHeight: '90vh', overflowY: 'auto', background: '#fff', border: `1px solid ${c.border}`, borderRadius: '12px', padding: '1.75rem', boxShadow: '0 20px 60px rgba(0,0,0,0.5)', boxSizing: 'border-box' }}>
               <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', margin: '0 0 0.4rem' }}>Before You Pay</p>
-              <h2 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.5rem', fontWeight: 600, color: '#1d2236', margin: '0 0 1rem' }}>
+              <h2 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.5rem', fontWeight: 600, color: '#1f2929', margin: '0 0 1rem' }}>
                 {plan.name} — {plan.price}{plan.period}
               </h2>
               <ul style={{ margin: '0 0 1.25rem', padding: '0 0 0 1.1rem', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-                <li style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', color: '#545a6e', lineHeight: 1.6 }}>
-                  <strong style={{ color: '#1d2236' }}>Amount:</strong> {plan.price} charged today, then {plan.price} every billing cycle.
+                <li style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', color: '#536262', lineHeight: 1.6 }}>
+                  <strong style={{ color: '#1f2929' }}>Amount:</strong> {plan.price} charged today, then {plan.price} every billing cycle.
                 </li>
-                <li style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', color: '#545a6e', lineHeight: 1.6 }}>
-                  <strong style={{ color: '#1d2236' }}>Billing frequency:</strong> Monthly, charged automatically on the same date each month.
+                <li style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', color: '#536262', lineHeight: 1.6 }}>
+                  <strong style={{ color: '#1f2929' }}>Billing frequency:</strong> Monthly, charged automatically on the same date each month.
                 </li>
-                <li style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', color: '#545a6e', lineHeight: 1.6 }}>
-                  <strong style={{ color: '#1d2236' }}>Auto-renewal:</strong> Your subscription renews automatically each month until you cancel — there is no fixed term.
+                <li style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', color: '#536262', lineHeight: 1.6 }}>
+                  <strong style={{ color: '#1f2929' }}>Auto-renewal:</strong> Your subscription renews automatically each month until you cancel — there is no fixed term.
                 </li>
-                <li style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', color: '#545a6e', lineHeight: 1.6 }}>
-                  <strong style={{ color: '#1d2236' }}>Cancellation:</strong> Cancel anytime from your Profile page before your next billing date. No cancellation fee; you keep access until the period you already paid for ends.
+                <li style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', color: '#536262', lineHeight: 1.6 }}>
+                  <strong style={{ color: '#1f2929' }}>Cancellation:</strong> Cancel anytime from your Profile page before your next billing date. No cancellation fee; you keep access until the period you already paid for ends.
                 </li>
               </ul>
               <label style={{ display: 'flex', alignItems: 'flex-start', gap: '0.6rem', cursor: 'pointer', marginBottom: '1.25rem' }}>
                 <input type="checkbox" checked={agreedToTerms} onChange={e => setAgreedToTerms(e.target.checked)}
                   style={{ marginTop: '0.2rem', width: '18px', height: '18px', flexShrink: 0, accentColor: c.goldLight }} />
-                <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.95rem', color: '#545a6e', lineHeight: 1.5 }}>
+                <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.95rem', color: '#536262', lineHeight: 1.5 }}>
                   I have read and agree to be charged {plan.price}{plan.period}, automatically renewing until I cancel.
                 </span>
               </label>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
                 <button onClick={() => setConfirmPlan(null)}
-                  style={{ flex: '1 1 100px', minWidth: '100px', padding: '0.75rem', background: 'transparent', border: `1px solid ${c.border}`, color: '#545a6e', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', cursor: 'pointer', borderRadius: '6px' }}>
+                  style={{ flex: '1 1 100px', minWidth: '100px', padding: '0.75rem', background: 'transparent', border: `1px solid ${c.border}`, color: '#536262', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', cursor: 'pointer', borderRadius: '6px' }}>
                   Cancel
                 </button>
                 <button onClick={() => proceedToPayment(confirmPlan)} disabled={!agreedToTerms}
-                  style={{ flex: '1 1 160px', minWidth: '160px', padding: '0.75rem', background: agreedToTerms ? '#17264d' : '#dce1ec', color: agreedToTerms ? '#fff' : '#545a6e', border: 'none', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', cursor: agreedToTerms ? 'pointer' : 'default', borderRadius: '6px' }}>
+                  style={{ flex: '1 1 160px', minWidth: '160px', padding: '0.75rem', background: agreedToTerms ? '#0f6b6b' : '#d8e6e4', color: agreedToTerms ? '#fff' : '#536262', border: 'none', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', cursor: agreedToTerms ? 'pointer' : 'default', borderRadius: '6px' }}>
                   Proceed to Payment →
                 </button>
               </div>

@@ -10,7 +10,7 @@ interface Props {
   existingFrontUrl?: string | null
 }
 
-const c = { navy: '#0d1f3c', gold: '#8b6914', sepia: '#5a6e82', textMid: '#2c4a6e' }
+const c = { navy: '#0f6b6b', gold: '#8b6914', sepia: '#5a6e82', textMid: '#2c4a6e' }
 
 export default function PhotosStep({ back1, back2, front, onPhotosChange, existingBack1Url, existingBack2Url, existingFrontUrl }: Props) {
   const [p1, setP1] = useState<string | null>(null)
@@ -50,10 +50,10 @@ export default function PhotosStep({ back1, back2, front, onPhotosChange, existi
           .photo-back-grid{grid-template-columns:1fr}
         }
       `}</style>
-      <h2 className="ob-step-h2" style={{ color: '#17264d', margin: '0 0 0.25rem' }}>
+      <h2 className="ob-step-h2" style={{ color: '#0f6b6b', margin: '0 0 0.25rem' }}>
         Your photos
       </h2>
-      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1.15rem', color: '#545a6e', margin: '0 0 1rem' }}>
+      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1.15rem', color: '#536262', margin: '0 0 1rem' }}>
         All photos are required — back-side photos are visible to members, your face photo stays private until revealed.
       </p>
       <div style={{ height: '1px', background: `linear-gradient(to right, ${c.gold}, transparent)`, marginBottom: '1.5rem' }} />
@@ -70,7 +70,7 @@ export default function PhotosStep({ back1, back2, front, onPhotosChange, existi
           <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, color: '#b3261e' }}>* Required</span>
         </div>
 
-        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.1rem', color: '#545a6e', margin: '0 0 1rem', lineHeight: 1.6 }}>
+        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.1rem', color: '#536262', margin: '0 0 1rem', lineHeight: 1.6 }}>
           Your back-side photos will be visible on your profile to all members. Please do not show your face here — share a back view, silhouette, or side profile instead.
         </p>
 
@@ -85,10 +85,10 @@ export default function PhotosStep({ back1, back2, front, onPhotosChange, existi
               { icon: '', label: 'Silhouette', sub: 'Against sky or window' },
               { icon: '↩️', label: 'Side profile', sub: 'Looking away, outdoors' },
             ].map(ex => (
-              <div key={ex.label} style={{ textAlign: 'center', padding: '0.6rem 0.4rem', background: '#f2f5fa', border: '1px dashed rgba(139,105,20,0.2)', borderRadius: '6px' }}>
+              <div key={ex.label} style={{ textAlign: 'center', padding: '0.6rem 0.4rem', background: '#f1f7f6', border: '1px dashed rgba(139,105,20,0.2)', borderRadius: '6px' }}>
                 <div className="ex-icon" style={{ fontSize: '1.75rem', marginBottom: '0.3rem' }}>{ex.icon}</div>
-                <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, color: '#545a6e', margin: '0 0 0.15rem' }}>{ex.label}</p>
-                <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.85rem', color: '#545a6e', margin: 0 }}>{ex.sub}</p>
+                <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, color: '#536262', margin: '0 0 0.15rem' }}>{ex.label}</p>
+                <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.85rem', color: '#536262', margin: 0 }}>{ex.sub}</p>
               </div>
             ))}
           </div>
@@ -100,7 +100,7 @@ export default function PhotosStep({ back1, back2, front, onPhotosChange, existi
         </div>
       </div>
 
-      <div style={{ height: '1px', background: '#f2f5fa', margin: '0 0 1.5rem' }} />
+      <div style={{ height: '1px', background: '#f1f7f6', margin: '0 0 1.5rem' }} />
 
       {/* Reveal photo */}
       <div>
@@ -108,12 +108,12 @@ export default function PhotosStep({ back1, back2, front, onPhotosChange, existi
           <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f' }}>
             Your Reveal Photo
           </span>
-          <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', padding: '0.2rem 0.6rem', background: '#f2f5fa', border: '1px solid #dce1ec', color: '#545a6e', borderRadius: '20px' }}>
+          <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', padding: '0.2rem 0.6rem', background: '#f1f7f6', border: '1px solid #d8e6e4', color: '#536262', borderRadius: '20px' }}>
             Hidden until revealed
           </span>
           <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, color: '#b3261e' }}>* Required</span>
         </div>
-        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.1rem', color: '#545a6e', margin: '0 0 1rem', lineHeight: 1.6 }}>
+        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.1rem', color: '#536262', margin: '0 0 1rem', lineHeight: 1.6 }}>
           Your front face photo will only be revealed when another member clicks &ldquo;Reveal Photo&rdquo; on your profile. The moment this happens, you will receive a notification letting you know which profile has viewed your photo — so you are always in control.
         </p>
         <PhotoBox label="Face photo" preview={pf} existingUrl={existingFrontUrl} inputRef={rf} onChange={pickF} blurred={true} required />
@@ -131,14 +131,14 @@ function PhotoBox({ label, preview, existingUrl, inputRef, onChange, blurred, re
   const isSaved = !preview && !!existingUrl
   return (
     <button type="button" onClick={() => inputRef.current?.click()}
-      style={{ position: 'relative', width: '100%', aspectRatio: '3/4', borderRadius: '6px', overflow: 'hidden', border: displayUrl ? '1px solid #dce1ec' : '1px dashed #dce1ec', background: '#f2f5fa', cursor: 'pointer', display: 'block' }}>
+      style={{ position: 'relative', width: '100%', aspectRatio: '3/4', borderRadius: '6px', overflow: 'hidden', border: displayUrl ? '1px solid #d8e6e4' : '1px dashed #d8e6e4', background: '#f1f7f6', cursor: 'pointer', display: 'block' }}>
       {displayUrl ? (
         <>
           <img src={displayUrl} alt={label} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: blurred ? 'blur(10px)' : 'none', transform: blurred ? 'scale(1.1)' : 'none' }} />
           {blurred && (
-            <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: '#f2f5fa' }}>
+            <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: '#f1f7f6' }}>
               <span style={{ fontSize: '1.5rem' }}>•</span>
-              <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#1d2236', letterSpacing: '0', marginTop: '0.25rem' }}>Hidden</span>
+              <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#1f2929', letterSpacing: '0', marginTop: '0.25rem' }}>Hidden</span>
             </div>
           )}
           <div style={{ position: 'absolute', bottom: '6px', right: '6px', padding: '0.2rem 0.5rem', background: '#fff', borderRadius: '3px', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#7d590f', letterSpacing: '0' }}>
@@ -148,7 +148,7 @@ function PhotoBox({ label, preview, existingUrl, inputRef, onChange, blurred, re
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%', gap: '0.5rem' }}>
           <span style={{ fontSize: '1.75rem' }}>{blurred ? '•' : '+'}</span>
-          <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, color: '#545a6e', letterSpacing: '0' }}>{label}{required ? ' *' : ''}</span>
+          <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, color: '#536262', letterSpacing: '0' }}>{label}{required ? ' *' : ''}</span>
           <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: 'rgba(90,110,130,0.7)' }}>Tap to upload</span>
         </div>
       )}

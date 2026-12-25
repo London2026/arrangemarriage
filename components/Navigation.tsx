@@ -31,11 +31,11 @@ interface AuthUser {
 
 const c = {
   nav: 'rgba(7,17,31,0.96)',
-  border: '#dce1ec',
+  border: '#d8e6e4',
   ivory: '#f5f0e6',
   ivoryDim: '#bdb5a6',
   gold: '#c9a84c',
-  navy: '#0d1f3c',
+  navy: '#0f6b6b',
   sepia: '#5a6e82',
 }
 
@@ -162,9 +162,9 @@ export default function Navigation() {
           /* ── Logged-in nav ── */
           <div className="nav-user-group" style={{ display: 'flex', alignItems: 'center' }}>
             <div className="nav-text-links">
-              <Link href="/discover" style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.0625rem', fontWeight: 600, color: '#1d2236', textDecoration: 'none', letterSpacing: '0' }}>Discover</Link>
-              <Link href="/blog"     style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.0625rem', fontWeight: 600, color: '#1d2236', textDecoration: 'none', letterSpacing: '0' }}>Blog</Link>
-              <Link href="/profile"  style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.0625rem', fontWeight: 600, color: '#1d2236', textDecoration: 'none', letterSpacing: '0' }}>My Profile</Link>
+              <Link href="/discover" style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.0625rem', fontWeight: 600, color: '#1f2929', textDecoration: 'none', letterSpacing: '0' }}>Discover</Link>
+              <Link href="/blog"     style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.0625rem', fontWeight: 600, color: '#1f2929', textDecoration: 'none', letterSpacing: '0' }}>Blog</Link>
+              <Link href="/profile"  style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.0625rem', fontWeight: 600, color: '#1f2929', textDecoration: 'none', letterSpacing: '0' }}>My Profile</Link>
             </div>
 
             {/* User dropdown */}
@@ -172,13 +172,13 @@ export default function Navigation() {
               <button onClick={() => setOpen(o => !o)}
                 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(201,168,76,0.08)', border: `1px solid ${c.border}`, borderRadius: '24px', padding: '0.3rem 0.75rem 0.3rem 0.3rem', cursor: 'pointer', transition: 'background 0.2s', minHeight: '44px' }}>
                 {/* Avatar */}
-                <div style={{ width: '30px', height: '30px', borderRadius: '50%', background: '#f2f5fa', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-display), serif', fontSize: '0.8125rem', fontWeight: 700, color: '#7d590f', flexShrink: 0 }}>
+                <div style={{ width: '30px', height: '30px', borderRadius: '50%', background: '#f1f7f6', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-display), serif', fontSize: '0.8125rem', fontWeight: 700, color: '#7d590f', flexShrink: 0 }}>
                   {initials}
                 </div>
-                <span style={{ fontFamily: 'var(--font-display), serif', fontStyle: 'normal', fontSize: '0.9rem', color: '#1d2236' }}>
+                <span style={{ fontFamily: 'var(--font-display), serif', fontStyle: 'normal', fontSize: '0.9rem', color: '#1f2929' }}>
                   {user.name.split(' ')[0]}
                 </span>
-                <span style={{ color: '#545a6e', fontSize: '0.8125rem' }}>▾</span>
+                <span style={{ color: '#536262', fontSize: '0.8125rem' }}>▾</span>
               </button>
 
               {/* Dropdown panel */}
@@ -187,8 +187,8 @@ export default function Navigation() {
 
                   {/* Profile header */}
                   <div style={{ padding: '1.25rem 1.4rem', borderBottom: `1px solid ${c.border}`, background: '#fff' }}>
-                    <p style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.2rem', fontWeight: 600, color: '#1d2236', margin: '0 0 0.35rem' }}>{user.name}</p>
-                    <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', padding: '0.22rem 0.7rem', background: 'rgba(201,168,76,0.12)', border: `1px solid #dce1ec`, color: '#7d590f', borderRadius: '20px' }}>
+                    <p style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.2rem', fontWeight: 600, color: '#1f2929', margin: '0 0 0.35rem' }}>{user.name}</p>
+                    <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', padding: '0.22rem 0.7rem', background: 'rgba(201,168,76,0.12)', border: `1px solid #d8e6e4`, color: '#7d590f', borderRadius: '20px' }}>
                       {planLabel} Plan
                     </span>
                   </div>
@@ -199,7 +199,7 @@ export default function Navigation() {
                       <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', margin: '0 0 0.75rem' }}>Plan Usage</p>
 
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                        <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', color: '#545a6e' }}>
+                        <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', color: '#536262' }}>
                           {user.usage.trialActive ? 'Trial Likes' : 'Likes this month'}
                         </span>
                         <span style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.1rem', fontWeight: 600, color: user.usage.likesLeft === 0 ? '#b3261e' : '#9d2f5b' }}>
@@ -209,10 +209,10 @@ export default function Navigation() {
 
                       {(user.usage.trialActive ? user.usage.revealsTotal > 0 : user.usage.likesTotal > 0) && (
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                          <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', color: '#545a6e' }}>
+                          <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', color: '#536262' }}>
                             {user.usage.trialActive ? 'Trial Photo Reveals' : 'Photo Reveals'}
                           </span>
-                          <span style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.1rem', fontWeight: 600, color: user.usage.trialActive && user.usage.revealsLeft === 0 ? '#b3261e' : '#1d4ed8' }}>
+                          <span style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.1rem', fontWeight: 600, color: user.usage.trialActive && user.usage.revealsLeft === 0 ? '#b3261e' : '#0f6b6b' }}>
                             {user.usage.trialActive ? `${user.usage.revealsLeft} / ${user.usage.revealsTotal}` : 'Unlimited'}
                           </span>
                         </div>
@@ -220,7 +220,7 @@ export default function Navigation() {
 
                       {user.usage.meetingsTotal > 0 && (
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                          <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', color: '#545a6e' }}>
+                          <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', color: '#536262' }}>
                             {user.usage.trialActive ? 'Trial Meetings' : 'Meetings'}
                           </span>
                           <span style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.1rem', fontWeight: 600, color: user.usage.meetingsLeft === 0 ? '#b3261e' : '#1b6e3c' }}>
@@ -231,21 +231,21 @@ export default function Navigation() {
 
                       {user.usage.trialActive && user.usage.trialDaysLeft > 0 && (
                         <div style={{ marginTop: '0.6rem', padding: '0.6rem 0.75rem', background: '#fff', border: '1px solid rgba(80,200,100,0.22)', borderRadius: '8px' }}>
-                          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', color: '#545a6e', margin: 0 }}>
+                          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', color: '#536262', margin: 0 }}>
                             {user.usage.trialDaysLeft} day{user.usage.trialDaysLeft !== 1 ? 's' : ''} left in free trial
                           </p>
                         </div>
                       )}
 
                       {!user.usage.trialActive && user.usage.likesTotal === 0 && (
-                        <div style={{ marginTop: '0.6rem', padding: '0.6rem 0.75rem', background: 'rgba(248,113,113,0.06)', border: '1px solid #dce1ec', borderRadius: '8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                        <div style={{ marginTop: '0.6rem', padding: '0.6rem 0.75rem', background: 'rgba(248,113,113,0.06)', border: '1px solid #d8e6e4', borderRadius: '8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
                           <div>
                             <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', color: '#b3261e', margin: 0 }}>
                               Free trial ended
                             </p>
                           </div>
                           <Link href="/pricing" onClick={() => setOpen(false)}
-                            style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#1d2236', background: '#fff', padding: '0.4rem 0.9rem', borderRadius: '6px', textDecoration: 'none', flexShrink: 0 }}>
+                            style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#1f2929', background: '#fff', padding: '0.4rem 0.9rem', borderRadius: '6px', textDecoration: 'none', flexShrink: 0 }}>
                             Upgrade →
                           </Link>
                         </div>
@@ -257,13 +257,13 @@ export default function Navigation() {
                   <div style={{ padding: '1rem 1.4rem', borderBottom: `1px solid ${c.border}` }}>
                     <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', margin: '0 0 0.75rem' }}>Meeting Activity</p>
                     {[
-                      { label: 'Requests Sent',         value: user.stats.requested, color: '#1d4ed8' },
+                      { label: 'Requests Sent',         value: user.stats.requested, color: '#0f6b6b' },
                       { label: 'Accepted',              value: user.stats.accepted,  color: '#1b6e3c' },
                       { label: 'Declined',              value: user.stats.declined,  color: '#b3261e' },
                       { label: 'Awaiting Confirmation', value: user.stats.waiting,   color: '#7d590f' },
                     ].map(stat => (
                       <div key={stat.label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                        <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', color: '#545a6e' }}>{stat.label}</span>
+                        <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', color: '#536262' }}>{stat.label}</span>
                         <span style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.1rem', fontWeight: 600, color: stat.color, minWidth: '24px', textAlign: 'right' }}>{stat.value}</span>
                       </div>
                     ))}
@@ -276,7 +276,7 @@ export default function Navigation() {
                       { label: 'Profiles Liked',   value: user.connections.liked,    color: '#9d2f5b' },
                       { label: 'Mutual Likes',      value: user.connections.mutual,   color: '#1b6e3c' },
                       { label: '★ Profiles Saved',     value: user.connections.saved,    color: '#7d590f', href: '/discover?view=saved' },
-                      { label: 'Viewed My Photo',   value: user.connections.viewedMe, color: '#1d4ed8', href: '/discover?view=viewedme' },
+                      { label: 'Viewed My Photo',   value: user.connections.viewedMe, color: '#0f6b6b', href: '/discover?view=viewedme' },
                     ].map(stat => {
                       // Clickable rows get extra vertical padding for a comfortable touch target on mobile
                       const rowStyle: CSSProperties = stat.href
@@ -284,7 +284,7 @@ export default function Navigation() {
                         : { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem', textDecoration: 'none' }
                       const content = (
                         <>
-                          <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', color: '#545a6e' }}>{stat.label}</span>
+                          <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', color: '#536262' }}>{stat.label}</span>
                           <span style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.1rem', fontWeight: 600, color: stat.color, minWidth: '24px', textAlign: 'right', flexShrink: 0 }}>{stat.value}</span>
                         </>
                       )
@@ -299,18 +299,18 @@ export default function Navigation() {
                   {/* Actions */}
                   <div style={{ padding: '0.85rem 1.4rem', display: 'flex', flexDirection: 'column', gap: '0.15rem' }}>
                     <Link href="/profile" onClick={() => setOpen(false)}
-                      style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', color: '#545a6e', textDecoration: 'none', padding: '0.55rem 0', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                      style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', color: '#536262', textDecoration: 'none', padding: '0.55rem 0', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                       My Profile
                     </Link>
                     <Link href="/pricing" onClick={() => setOpen(false)}
-                      style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', color: '#545a6e', textDecoration: 'none', padding: '0.55rem 0', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                      style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', color: '#536262', textDecoration: 'none', padding: '0.55rem 0', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                       Upgrade Plan
                     </Link>
                     {user.plan !== 'free' && (
                       <BillingButton onClose={() => setOpen(false)} />
                     )}
                     <a href="/contact" onClick={() => setOpen(false)}
-                      style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', color: '#545a6e', textDecoration: 'none', padding: '0.55rem 0', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                      style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', color: '#536262', textDecoration: 'none', padding: '0.55rem 0', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                       Help &amp; Support
                     </a>
                     <div style={{ height: '1px', background: `1px solid ${c.border}`, margin: '0.25rem 0', opacity: 0.3 }} />
@@ -327,13 +327,13 @@ export default function Navigation() {
           /* ── Guest nav ── */
           <div className="nav-user-group" style={{ display: 'flex', alignItems: 'center' }}>
             <div className="nav-text-links">
-              <Link href="/discover" style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.0625rem', fontWeight: 600, color: '#1d2236', textDecoration: 'none', letterSpacing: '0' }}>Discover</Link>
-              <Link href="/blog"     style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.0625rem', fontWeight: 600, color: '#1d2236', textDecoration: 'none', letterSpacing: '0' }}>Blog</Link>
-              <Link href="/pricing"  style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.0625rem', fontWeight: 600, color: '#1d2236', textDecoration: 'none', letterSpacing: '0' }}>Pricing</Link>
+              <Link href="/discover" style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.0625rem', fontWeight: 600, color: '#1f2929', textDecoration: 'none', letterSpacing: '0' }}>Discover</Link>
+              <Link href="/blog"     style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.0625rem', fontWeight: 600, color: '#1f2929', textDecoration: 'none', letterSpacing: '0' }}>Blog</Link>
+              <Link href="/pricing"  style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.0625rem', fontWeight: 600, color: '#1f2929', textDecoration: 'none', letterSpacing: '0' }}>Pricing</Link>
             </div>
-            <Link href="/login"    style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.0625rem', fontWeight: 600, color: '#1d2236', textDecoration: 'none', letterSpacing: '0' }}>Sign In</Link>
+            <Link href="/login"    style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.0625rem', fontWeight: 600, color: '#1f2929', textDecoration: 'none', letterSpacing: '0' }}>Sign In</Link>
             <Link href="/signup"
-              style={{ padding: '0.5rem 1.25rem', background: '#17264d', color: '#fff', fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', borderRadius: '4px', textDecoration: 'none' }}>
+              style={{ padding: '0.5rem 1.25rem', background: '#0f6b6b', color: '#fff', fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', borderRadius: '4px', textDecoration: 'none' }}>
               Get Started
             </Link>
           </div>

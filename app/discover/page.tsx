@@ -286,7 +286,7 @@ export default async function DiscoverPage() {
   }))
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#f2f5fa' }}>
+    <div style={{ minHeight: '100vh', backgroundColor: '#f1f7f6' }}>
       <style>{`
         .disc-main { padding: 5.5rem 1.5rem 5rem; }
         .disc-h1 { font-size: 2rem; }
@@ -307,7 +307,7 @@ export default async function DiscoverPage() {
         {/* Heading */}
         <div style={{ marginBottom: '1.5rem' }}>
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap', marginBottom: '0.5rem' }}>
-            <h1 className="disc-h1" style={{ fontFamily: 'var(--font-display), serif', fontWeight: 600, color: '#1d2236', margin: 0 }}>
+            <h1 className="disc-h1" style={{ fontFamily: 'var(--font-display), serif', fontWeight: 600, color: '#1f2929', margin: 0 }}>
               Discover
             </h1>
             <Inbox items={inboxItems} />
@@ -340,10 +340,10 @@ export default async function DiscoverPage() {
 function EmptyState() {
   return (
     <div style={{ textAlign: 'center', padding: '5rem 0' }}>
-      <h2 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.5rem', color: '#1d2236', margin: '0 0 0.5rem' }}>
+      <h2 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.5rem', color: '#1f2929', margin: '0 0 0.5rem' }}>
         No profiles yet
       </h2>
-      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', color: '#545a6e' }}>
+      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', color: '#536262' }}>
         Be the first to invite someone to Arrange Marriage.
       </p>
     </div>

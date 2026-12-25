@@ -1,8 +1,8 @@
 /** Shared footer for public/legal pages (Terms, Privacy, Contact, Pricing, Blog). */
 // `dark` is still accepted from older callers; every page now uses the same light footer.
 export default function Footer(_: { dark?: boolean }) {
-  const textColor = '#545a6e'
-  const borderColor = '#dce1ec'
+  const textColor = '#536262'
+  const borderColor = '#d8e6e4'
 
   return (
     <footer style={{ marginTop: '3rem', paddingTop: '1.75rem', paddingBottom: '2rem', borderTop: `1px solid ${borderColor}`, textAlign: 'center' }}>

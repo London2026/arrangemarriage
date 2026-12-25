@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 }
 
 const c = {
-  page: '#07111f', card: '#1e3358', border: '#dce1ec',
-  ivory: '#f5f0e6', ivoryDim: '#bdb5a6', gold: '#c9a84c', navy: '#0d1f3c',
+  page: '#07111f', card: '#0f6b6b', border: '#d8e6e4',
+  ivory: '#f5f0e6', ivoryDim: '#bdb5a6', gold: '#c9a84c', navy: '#0f6b6b',
   sepia: '#5a6e82',
 }
 
@@ -24,7 +24,7 @@ export default function BlogIndexPage() {
   const posts = getSortedBlogPosts()
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#f2f5fa' }}>
+    <div style={{ minHeight: '100vh', backgroundColor: '#f1f7f6' }}>
       <style>{`
         .blog-main { padding: 6.5rem 1.5rem 6rem; }
         .blog-h1 { font-size: 2.4rem; }
@@ -42,10 +42,10 @@ export default function BlogIndexPage() {
           <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', margin: '0 0 0.6rem' }}>
             From Arrange Marriage
           </p>
-          <h1 className="blog-h1" style={{ fontFamily: 'var(--font-display), serif', fontWeight: 600, color: '#1d2236', margin: '0 0 0.75rem' }}>
+          <h1 className="blog-h1" style={{ fontFamily: 'var(--font-display), serif', fontWeight: 600, color: '#1f2929', margin: '0 0 0.75rem' }}>
             The Blog
           </h1>
-          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1.2rem', color: '#545a6e', maxWidth: '54ch', lineHeight: 1.6 }}>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1.2rem', color: '#536262', maxWidth: '54ch', lineHeight: 1.6 }}>
             Notes on finding the right partner, staying safe, and getting the most out of Arrange Marriage.
           </p>
           <div style={{ height: '1px', background: 'linear-gradient(to right, #c9a84c, transparent)', marginTop: '1.5rem' }} />
@@ -59,14 +59,14 @@ export default function BlogIndexPage() {
                   <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', background: 'rgba(201,168,76,0.12)', border: `1px solid ${c.border}`, color: '#7d590f', borderRadius: '20px', padding: '0.2rem 0.7rem' }}>
                     {post.tag}
                   </span>
-                  <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', letterSpacing: '0' }}>
+                  <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#536262', letterSpacing: '0' }}>
                     {formatDate(post.date)}
                   </span>
                 </div>
-                <h2 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.35rem', fontWeight: 600, color: '#1d2236', margin: '0 0 0.5rem', lineHeight: 1.35, overflowWrap: 'anywhere' }}>
+                <h2 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.35rem', fontWeight: 600, color: '#1f2929', margin: '0 0 0.5rem', lineHeight: 1.35, overflowWrap: 'anywhere' }}>
                   {post.title}
                 </h2>
-                <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', color: '#545a6e', lineHeight: 1.6, margin: '0 0 0.75rem', overflowWrap: 'anywhere' }}>
+                <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', color: '#536262', lineHeight: 1.6, margin: '0 0 0.75rem', overflowWrap: 'anywhere' }}>
                   {post.description}
                 </p>
                 <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f' }}>

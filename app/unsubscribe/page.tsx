@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 }
 
 const c = {
-  navy: '#0d1f3c', gold: '#c9a84c', ivory: '#f5f0e6', ivoryDim: '#bdb5a6',
+  navy: '#0f6b6b', gold: '#c9a84c', ivory: '#f5f0e6', ivoryDim: '#bdb5a6',
 }
 
 export default async function UnsubscribePage({
@@ -25,8 +25,8 @@ export default async function UnsubscribePage({
   const resubUrl = uid && t ? `/api/unsubscribe?uid=${uid}&t=${t}&undo=1` : null
 
   return (
-    <div style={{ minHeight: '100vh', background: '#f2f5fa', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem 1rem' }}>
-      <div style={{ maxWidth: '480px', width: '100%', background: '#f2f5fa', border: '1px solid #dce1ec', borderRadius: '16px', padding: '2.5rem 2rem', textAlign: 'center' }}>
+    <div style={{ minHeight: '100vh', background: '#f1f7f6', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem 1rem' }}>
+      <div style={{ maxWidth: '480px', width: '100%', background: '#f1f7f6', border: '1px solid #d8e6e4', borderRadius: '16px', padding: '2.5rem 2rem', textAlign: 'center' }}>
 
         <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', margin: '0 0 1.25rem' }}>
           Arrange Marriage · Email Preferences
@@ -34,32 +34,32 @@ export default async function UnsubscribePage({
 
         {isError ? (
           <>
-            <h1 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.6rem', color: '#1d2236', margin: '0 0 0.75rem', fontWeight: 600 }}>
+            <h1 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.6rem', color: '#1f2929', margin: '0 0 0.75rem', fontWeight: 600 }}>
               Invalid Link
             </h1>
-            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.1rem', color: '#545a6e', lineHeight: 1.7, margin: '0 0 2rem' }}>
+            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.1rem', color: '#536262', lineHeight: 1.7, margin: '0 0 2rem' }}>
               This unsubscribe link is invalid or has expired. Please use the link from your most recent email.
             </p>
           </>
         ) : isResubscribed ? (
           <>
-            <h1 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.6rem', color: '#1d2236', margin: '0 0 0.75rem', fontWeight: 600 }}>
+            <h1 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.6rem', color: '#1f2929', margin: '0 0 0.75rem', fontWeight: 600 }}>
               You&apos;re back!
             </h1>
-            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.1rem', color: '#545a6e', lineHeight: 1.7, margin: '0 0 2rem' }}>
+            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.1rem', color: '#536262', lineHeight: 1.7, margin: '0 0 2rem' }}>
               You have re-subscribed to Arrange Marriage email notifications. We&apos;re glad to have you back.
             </p>
           </>
         ) : isDone ? (
           <>
-            <h1 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.6rem', color: '#1d2236', margin: '0 0 0.75rem', fontWeight: 600 }}>
+            <h1 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.6rem', color: '#1f2929', margin: '0 0 0.75rem', fontWeight: 600 }}>
               You&apos;re unsubscribed
             </h1>
-            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.1rem', color: '#545a6e', lineHeight: 1.7, margin: '0 0 1.5rem' }}>
+            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.1rem', color: '#536262', lineHeight: 1.7, margin: '0 0 1.5rem' }}>
               You will no longer receive marketing and notification emails from Arrange Marriage. Meeting confirmations and essential account emails may still be sent.
             </p>
             {resubUrl && (
-              <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', margin: '0 0 2rem' }}>
+              <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#536262', margin: '0 0 2rem' }}>
                 Changed your mind?{' '}
                 <a href={resubUrl} style={{ color: '#7d590f', textDecoration: 'underline' }}>Re-subscribe</a>
               </p>
@@ -67,16 +67,16 @@ export default async function UnsubscribePage({
           </>
         ) : (
           <>
-            <h1 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.6rem', color: '#1d2236', margin: '0 0 0.75rem', fontWeight: 600 }}>
+            <h1 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.6rem', color: '#1f2929', margin: '0 0 0.75rem', fontWeight: 600 }}>
               Email Preferences
             </h1>
-            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.1rem', color: '#545a6e', lineHeight: 1.7, margin: '0 0 2rem' }}>
+            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.1rem', color: '#536262', lineHeight: 1.7, margin: '0 0 2rem' }}>
               Use the unsubscribe link in any email we send you to manage your email preferences.
             </p>
           </>
         )}
 
-        <Link href="/discover" style={{ display: 'inline-block', padding: '0.75rem 2rem', background: '#fff', color: '#1d2236', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', textDecoration: 'none', borderRadius: '6px' }}>
+        <Link href="/discover" style={{ display: 'inline-block', padding: '0.75rem 2rem', background: '#fff', color: '#1f2929', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', textDecoration: 'none', borderRadius: '6px' }}>
           Back to Arrange Marriage
         </Link>
       </div>

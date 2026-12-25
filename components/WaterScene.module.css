@@ -1,0 +1,28 @@
+/* On phones the water sits under the form, so it never covers a field. */
+.scene { position: relative; height: 210px; overflow: hidden; pointer-events: none; background: #f1f7f6; }
+
+.wave { position: absolute; bottom: 0; left: 0; display: flex; width: 200%; animation: drift linear infinite; }
+.wave svg { display: block; width: 50%; height: 100%; }
+.back  { height: 46%; animation-duration: 17s; }
+.front { height: 27%; opacity: 0.62; animation-duration: 11s; animation-direction: reverse; }
+.deep  { height: 15%; opacity: 0.8; animation-duration: 8s; }
+@keyframes drift { to { transform: translateX(-50%); } }
+
+.bird { position: absolute; left: 0; bottom: 4%; height: 92%; aspect-ratio: 220 / 260; transform-origin: 50% 50%; }
+
+.ripple { transform-box: fill-box; transform-origin: center; animation: ripple 2.4s ease-out infinite; opacity: 0; }
+@keyframes ripple { from { transform: scale(0.3); opacity: 0.9; } to { transform: scale(1.5); opacity: 0; } }
+
+/* room for the form to sit above the water */
+.stage :global(.auth-page), .stage > div:first-child { min-height: calc(100dvh - 210px); }
+
+/* On wide screens the water stays at the bottom of the window, behind the form. */
+@media (min-width: 900px) {
+  .scene { position: fixed; inset: auto 0 0 0; height: clamp(230px, 36vh, 340px); z-index: 0; background: none; }
+  .stage { background: #f1f7f6; min-height: 100dvh; }
+  .stage :global(.auth-page), .stage > div:first-child { position: relative; z-index: 1; min-height: 100dvh; background: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave, .ripple { animation: none; }
+}

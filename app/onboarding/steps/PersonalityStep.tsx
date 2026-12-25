@@ -3,8 +3,8 @@
 import { useState } from 'react'
 
 const c = {
-  navy: '#0d1f3c', gold: '#8b6914', goldLight: '#c9a84c',
-  sepia: '#5a6e82', textMid: '#2c4a6e', border: '#dce1ec',
+  navy: '#0f6b6b', gold: '#8b6914', goldLight: '#c9a84c',
+  sepia: '#5a6e82', textMid: '#2c4a6e', border: '#d8e6e4',
   teal: '#1D5252', rose: '#9e2a2b',
 }
 
@@ -60,33 +60,33 @@ function ChipField({ icon, label, placeholder, value, onChange }: {
   return (
     <div style={{
       background: '#fff',
-      border: `1px solid ${isEmpty ? '#dce1ec' : c.border}`,
+      border: `1px solid ${isEmpty ? '#d8e6e4' : c.border}`,
       borderRadius: '8px', padding: '1rem 1.1rem', marginBottom: '0.75rem',
     }}>
       {/* Header row */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           <span style={{ fontSize: '1.1rem' }}>{icon}</span>
-          <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#545a6e' }}>
+          <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#536262' }}>
             {label}
           </span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexShrink: 0 }}>
           {isEmpty ? (
-            <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#b3261e', background: 'rgba(158,42,43,0.07)', border: '1px solid #dce1ec', borderRadius: '20px', padding: '0.15rem 0.55rem' }}>
+            <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#b3261e', background: 'rgba(158,42,43,0.07)', border: '1px solid #d8e6e4', borderRadius: '20px', padding: '0.15rem 0.55rem' }}>
               Required
             </span>
           ) : chips.length < 3 ? (
-            <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#17264d', background: '#f2f5fa', border: '1px solid #dce1ec', borderRadius: '20px', padding: '0.15rem 0.55rem' }}>
+            <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#0f6b6b', background: '#f1f7f6', border: '1px solid #d8e6e4', borderRadius: '20px', padding: '0.15rem 0.55rem' }}>
               + {3 - chips.length} optional
             </span>
           ) : (
-            <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#17264d', background: '#f2f5fa', border: '1px solid #dce1ec', borderRadius: '20px', padding: '0.15rem 0.55rem' }}>
+            <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#0f6b6b', background: '#f1f7f6', border: '1px solid #d8e6e4', borderRadius: '20px', padding: '0.15rem 0.55rem' }}>
               ✓ Full
             </span>
           )}
-          <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8rem', color: '#545a6e' }}>
-            {chips.length}/<strong style={{ fontSize: '1rem', color: '#17264d' }}>3</strong>
+          <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8rem', color: '#536262' }}>
+            {chips.length}/<strong style={{ fontSize: '1rem', color: '#0f6b6b' }}>3</strong>
           </span>
         </div>
       </div>
@@ -95,18 +95,18 @@ function ChipField({ icon, label, placeholder, value, onChange }: {
       {chips.length > 0 && (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', marginBottom: '0.6rem' }}>
           {chips.map((chip, i) => (
-            <div key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', padding: '0.25rem 0.65rem', background: i === 0 ? '#f2f5fa' : '#f2f5fa', border: `1px solid ${i === 0 ? '#dce1ec' : '#dce1ec'}`, borderRadius: '20px' }}>
+            <div key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', padding: '0.25rem 0.65rem', background: i === 0 ? '#f1f7f6' : '#f1f7f6', border: `1px solid ${i === 0 ? '#d8e6e4' : '#d8e6e4'}`, borderRadius: '20px' }}>
               {isUrl(chip) ? (
                 <a href={chip} target="_blank" rel="noopener noreferrer" title={chip}
-                  style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.9rem', color: '#17264d', textDecoration: 'underline', maxWidth: '200px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.9rem', color: '#0f6b6b', textDecoration: 'underline', maxWidth: '200px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {shortLabel(chip)}
                 </a>
               ) : (
-                <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.9rem', color: '#17264d' }}>{chip}</span>
+                <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.9rem', color: '#0f6b6b' }}>{chip}</span>
               )}
-              {i === 0 && <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, color: '#17264d', letterSpacing: '0', textTransform: 'none' }}>★</span>}
+              {i === 0 && <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, color: '#0f6b6b', letterSpacing: '0', textTransform: 'none' }}>★</span>}
               <button type="button" onClick={() => removeChip(i)}
-                style={{ background: 'none', border: 'none', color: '#545a6e', cursor: 'pointer', padding: '0 0.1rem', fontSize: '0.8rem', lineHeight: 1, flexShrink: 0 }}>
+                style={{ background: 'none', border: 'none', color: '#536262', cursor: 'pointer', padding: '0 0.1rem', fontSize: '0.8rem', lineHeight: 1, flexShrink: 0 }}>
                 ×
               </button>
             </div>
@@ -121,12 +121,12 @@ function ChipField({ icon, label, placeholder, value, onChange }: {
             onChange={e => setInput(e.target.value)}
             onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addChip() } }}
             placeholder={chips.length === 0 ? placeholder : 'Add another (optional)…'}
-            style={{ flex: 1, padding: '0.65rem 0.9rem', minHeight: '44px', border: `1px solid ${isEmpty ? '#dce1ec' : c.border}`, background: '#f2f5fa', color: '#17264d', fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', fontStyle: 'normal', borderRadius: '5px', outline: 'none' }}
+            style={{ flex: 1, padding: '0.65rem 0.9rem', minHeight: '44px', border: `1px solid ${isEmpty ? '#d8e6e4' : c.border}`, background: '#f1f7f6', color: '#0f6b6b', fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', fontStyle: 'normal', borderRadius: '5px', outline: 'none' }}
             onFocus={e => (e.target.style.borderColor = c.teal)}
             onBlur={e => (e.target.style.borderColor = isEmpty ? 'rgba(158,42,43,0.3)' : c.border)}
           />
           <button type="button" onClick={addChip} disabled={!input.trim()}
-            style={{ width: '44px', height: '44px', background: input.trim() ? '#17264d' : '#6b7391', color: '#fff', border: 'none', borderRadius: '5px', cursor: input.trim() ? 'pointer' : 'default', fontSize: '1.1rem', fontWeight: 700, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            style={{ width: '44px', height: '44px', background: input.trim() ? '#0f6b6b' : '#5f8f8f', color: '#fff', border: 'none', borderRadius: '5px', cursor: input.trim() ? 'pointer' : 'default', fontSize: '1.1rem', fontWeight: 700, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             +
           </button>
         </div>
@@ -140,7 +140,7 @@ export default function PersonalityStep({ data, onChange }: Props) {
 
   return (
     <div>
-      <h2 className="ob-step-h2" style={{ color: '#17264d', margin: '0 0 0.15rem', fontSize: '2.1rem' }}>
+      <h2 className="ob-step-h2" style={{ color: '#0f6b6b', margin: '0 0 0.15rem', fontSize: '2.1rem' }}>
         Your Personality
       </h2>
       <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1.35rem', color: '#7d590f', margin: '0 0 0.75rem' }}>
@@ -148,17 +148,17 @@ export default function PersonalityStep({ data, onChange }: Props) {
       </p>
 
       {hasSavedData ? (
-        <div style={{ background: '#f2f5fa', border: '1px solid #dce1ec', borderRadius: '8px', padding: '0.85rem 1.1rem', marginBottom: '1rem' }}>
-          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.9rem', color: '#17264d', margin: 0, lineHeight: 1.7, fontWeight: 600 }}>
+        <div style={{ background: '#f1f7f6', border: '1px solid #d8e6e4', borderRadius: '8px', padding: '0.85rem 1.1rem', marginBottom: '1rem' }}>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.9rem', color: '#0f6b6b', margin: 0, lineHeight: 1.7, fontWeight: 600 }}>
             ✓ Sharing your favourites helps other members understand your personality and choices — and brings you closer to finding the right life partner. Tap any category below to add or remove items.
           </p>
-          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '0.95rem', color: '#17264d', margin: '0.4rem 0 0', lineHeight: 1.7 }}>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '0.95rem', color: '#0f6b6b', margin: '0.4rem 0 0', lineHeight: 1.7 }}>
             अपनी पसंद साझा करने से अन्य सदस्यों को आपका व्यक्तित्व और पसंद समझने में मदद मिलती है — और आपको सही जीवन साथी खोजने में आसानी होती है। नीचे किसी भी श्रेणी पर टैप करके आइटम जोड़ें या हटाएं।
           </p>
         </div>
       ) : (
         <div style={{ background: '#fff', border: `1px solid ${c.border}`, borderRadius: '8px', padding: '1rem 1.1rem', marginBottom: '1rem' }}>
-          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.9rem', color: '#17264d', margin: 0, lineHeight: 1.7, fontWeight: 600 }}>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.9rem', color: '#0f6b6b', margin: 0, lineHeight: 1.7, fontWeight: 600 }}>
             Sharing your favourite movies, music, travel spots, foods and more helps other members understand your personality and choices — and brings you closer to finding the right life partner.
           </p>
           <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '0.95rem', color: '#7d590f', margin: '0.4rem 0 0', lineHeight: 1.7 }}>
@@ -168,14 +168,14 @@ export default function PersonalityStep({ data, onChange }: Props) {
       )}
 
       <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.5rem' }}>
-        <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, color: '#b3261e', letterSpacing: '0', textTransform: 'none', background: 'rgba(158,42,43,0.07)', border: '1px solid #dce1ec', borderRadius: '20px', padding: '0.2rem 0.7rem' }}>
+        <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, color: '#b3261e', letterSpacing: '0', textTransform: 'none', background: 'rgba(158,42,43,0.07)', border: '1px solid #d8e6e4', borderRadius: '20px', padding: '0.2rem 0.7rem' }}>
           1 entry per category required
         </span>
-        <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, color: '#17264d', letterSpacing: '0', textTransform: 'none', background: '#f2f5fa', border: '1px solid #dce1ec', borderRadius: '20px', padding: '0.2rem 0.7rem' }}>
+        <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, color: '#0f6b6b', letterSpacing: '0', textTransform: 'none', background: '#f1f7f6', border: '1px solid #d8e6e4', borderRadius: '20px', padding: '0.2rem 0.7rem' }}>
           up to 2 more optional
         </span>
       </div>
-      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.85rem', color: '#545a6e', margin: '0 0 0.5rem', letterSpacing: '0' }}>
+      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.85rem', color: '#536262', margin: '0 0 0.5rem', letterSpacing: '0' }}>
         Type a name or paste a link, then press Enter or +
       </p>
       <div style={{ height: '1px', background: `linear-gradient(to right, ${c.gold}, transparent)`, marginBottom: '1rem' }} />

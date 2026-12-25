@@ -6,9 +6,9 @@ import Link from 'next/link'
 import Navigation from '@/components/Navigation'
 
 const c = {
-  navy: '#0d1f3c', navyMid: '#152240', ivory: '#f5f0e6',
+  navy: '#0f6b6b', navyMid: '#0a4f4f', ivory: '#f5f0e6',
   ivoryDim: '#bdb5a6', gold: '#8b6914', goldLight: '#c9a84c',
-  border: '#dce1ec',
+  border: '#d8e6e4',
 }
 
 const REDIRECT_SECS = 5
@@ -39,16 +39,16 @@ export default function PaymentSuccessPage() {
       <main style={{ maxWidth: '520px', margin: '0 auto', padding: '8rem 1.5rem 4rem', textAlign: 'center' }}>
 
         {/* Logo */}
-        <div style={{ background: '#fff', border: '2px solid #dce1ec', borderRadius: '12px', width: '120px', height: '120px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 2rem' }}>
+        <div style={{ background: '#fff', border: '2px solid #d8e6e4', borderRadius: '12px', width: '120px', height: '120px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 2rem' }}>
           <img src="/home/logo.webp" alt="Arrange Marriage" style={{ maxWidth: '108px', maxHeight: '108px', width: 'auto', height: 'auto', objectFit: 'contain', display: 'block' }} />
         </div>
 
         {/* Heading */}
-        <h1 style={{ fontFamily: 'var(--font-display), serif', fontSize: '2.6rem', fontWeight: 600, color: '#1d2236', margin: '0 0 0.75rem' }}>
+        <h1 style={{ fontFamily: 'var(--font-display), serif', fontSize: '2.6rem', fontWeight: 600, color: '#1f2929', margin: '0 0 0.75rem' }}>
           Welcome to Arrange Marriage
         </h1>
         <div style={{ height: '1px', width: '60px', background: `linear-gradient(to right, transparent, ${c.goldLight}, transparent)`, margin: '0 auto 1.5rem' }} />
-        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1.25rem', color: '#545a6e', margin: '0 0 2.25rem', lineHeight: 1.75 }}>
+        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1.25rem', color: '#536262', margin: '0 0 2.25rem', lineHeight: 1.75 }}>
           Your subscription is active. You now have full access to photo reveals and video meeting requests. Your journey to finding your forever begins now.
         </p>
 
@@ -63,7 +63,7 @@ export default function PaymentSuccessPage() {
             '✓  Request video meetings with preferred date & time',
             '✓  Unlimited profile discovery',
           ].map(item => (
-            <p key={item} style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.15rem', color: '#1d2236', margin: '0 0 0.65rem', lineHeight: 1.55 }}>
+            <p key={item} style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.15rem', color: '#1f2929', margin: '0 0 0.65rem', lineHeight: 1.55 }}>
               {item}
             </p>
           ))}
@@ -71,14 +71,14 @@ export default function PaymentSuccessPage() {
 
         {/* CTA + countdown */}
         <Link href="/discover"
-          style={{ display: 'inline-block', padding: '1rem 3rem', background: `#fff`, color: '#1d2236', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', borderRadius: '6px', textDecoration: 'none', boxShadow: '0 4px 20px rgba(201,168,76,0.3)' }}>
+          style={{ display: 'inline-block', padding: '1rem 3rem', background: `#fff`, color: '#1f2929', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', borderRadius: '6px', textDecoration: 'none', boxShadow: '0 4px 20px rgba(201,168,76,0.3)' }}>
           Start Discovering →
         </Link>
 
-        <p style={{ marginTop: '1rem', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', letterSpacing: '0' }}>
+        <p style={{ marginTop: '1rem', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#536262', letterSpacing: '0' }}>
           Redirecting in {secs}s…
         </p>
-        <p style={{ marginTop: '0.25rem', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', letterSpacing: '0' }}>
+        <p style={{ marginTop: '0.25rem', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#536262', letterSpacing: '0' }}>
           Monthly subscription · Cancel anytime before next billing date
         </p>
       </main>

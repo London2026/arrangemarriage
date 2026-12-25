@@ -5,7 +5,7 @@ import { deleteProfile } from './actions'
 
 const c = {
   gold: '#c9a84c', ivory: '#f5f0e6', ivoryDim: '#bdb5a6',
-  border: '#dce1ec', navy: '#0d1f3c',
+  border: '#d8e6e4', navy: '#0f6b6b',
 }
 
 interface Props {
@@ -52,7 +52,7 @@ export default function ProfileActions({ plan, hasSubscription }: Props) {
   const divider = <div style={{ height: '1px', background: 'rgba(201,168,76,0.08)', margin: '1.25rem 0' }} />
 
   return (
-    <div style={{ background: '#f2f5fa', border: `1px solid ${c.border}`, borderRadius: '12px', padding: '1.5rem 1.75rem', marginBottom: '2.5rem' }}>
+    <div style={{ background: '#f1f7f6', border: `1px solid ${c.border}`, borderRadius: '12px', padding: '1.5rem 1.75rem', marginBottom: '2.5rem' }}>
 
       <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', margin: '0 0 1.25rem', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
         Account Settings
@@ -64,35 +64,35 @@ export default function ProfileActions({ plan, hasSubscription }: Props) {
           {cancelStep === 'idle' && (
             <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
               <div>
-                <p style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.1rem', color: '#1d2236', margin: '0 0 0.3rem' }}>Cancel Subscription</p>
-                <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#545a6e', margin: 0, lineHeight: 1.6 }}>
+                <p style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.1rem', color: '#1f2929', margin: '0 0 0.3rem' }}>Cancel Subscription</p>
+                <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#536262', margin: 0, lineHeight: 1.6 }}>
                   Your {planLabel} Plan will remain active until the end of the current billing period, after which your account will revert to the free plan.
                 </p>
               </div>
               <button
                 onClick={() => setCancelStep('confirm')}
-                style={{ flexShrink: 0, padding: '0.6rem 1.25rem', background: 'rgba(201,168,76,0.08)', border: `1px solid #dce1ec`, color: '#7d590f', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', borderRadius: '6px', cursor: 'pointer', whiteSpace: 'nowrap' }}>
+                style={{ flexShrink: 0, padding: '0.6rem 1.25rem', background: 'rgba(201,168,76,0.08)', border: `1px solid #d8e6e4`, color: '#7d590f', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', borderRadius: '6px', cursor: 'pointer', whiteSpace: 'nowrap' }}>
                 Cancel Plan
               </button>
             </div>
           )}
 
           {cancelStep === 'confirm' && (
-            <div style={{ background: 'rgba(201,168,76,0.04)', border: '1px solid #dce1ec', borderRadius: '8px', padding: '1.1rem 1.25rem' }}>
-              <p style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.1rem', color: '#1d2236', margin: '0 0 0.4rem' }}>Are you sure you wish to cancel?</p>
-              <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#545a6e', margin: '0 0 1rem', lineHeight: 1.6 }}>
+            <div style={{ background: 'rgba(201,168,76,0.04)', border: '1px solid #d8e6e4', borderRadius: '8px', padding: '1.1rem 1.25rem' }}>
+              <p style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.1rem', color: '#1f2929', margin: '0 0 0.4rem' }}>Are you sure you wish to cancel?</p>
+              <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#536262', margin: '0 0 1rem', lineHeight: 1.6 }}>
                 Your {planLabel} Plan will continue until the end of your current billing period. After that, your account will move to our free membership. You are always welcome to resubscribe at any time.
               </p>
               {cancelError && <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#b3261e', margin: '0 0 0.75rem' }}>{cancelError}</p>}
               <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
                 <button
                   onClick={handleCancelSubscription}
-                  style={{ padding: '0.6rem 1.25rem', background: 'rgba(201,168,76,0.12)', border: `1px solid #dce1ec`, color: '#7d590f', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', borderRadius: '6px', cursor: 'pointer' }}>
+                  style={{ padding: '0.6rem 1.25rem', background: 'rgba(201,168,76,0.12)', border: `1px solid #d8e6e4`, color: '#7d590f', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', borderRadius: '6px', cursor: 'pointer' }}>
                   Yes, Cancel Subscription
                 </button>
                 <button
                   onClick={() => setCancelStep('idle')}
-                  style={{ padding: '0.6rem 1.25rem', background: 'transparent', border: `1px solid ${c.border}`, color: '#545a6e', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', textTransform: 'none', borderRadius: '6px', cursor: 'pointer' }}>
+                  style={{ padding: '0.6rem 1.25rem', background: 'transparent', border: `1px solid ${c.border}`, color: '#536262', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', textTransform: 'none', borderRadius: '6px', cursor: 'pointer' }}>
                   Keep My Plan
                 </button>
               </div>
@@ -100,7 +100,7 @@ export default function ProfileActions({ plan, hasSubscription }: Props) {
           )}
 
           {cancelStep === 'loading' && (
-            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#545a6e' }}>Cancelling your subscription…</p>
+            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#536262' }}>Cancelling your subscription…</p>
           )}
 
           {cancelStep === 'done' && (
@@ -120,25 +120,25 @@ export default function ProfileActions({ plan, hasSubscription }: Props) {
       {deleteStep === 'idle' && (
         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
           <div>
-            <p style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.1rem', color: '#1d2236', margin: '0 0 0.3rem' }}>Delete My Profile</p>
-            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#545a6e', margin: 0, lineHeight: 1.6 }}>
+            <p style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.1rem', color: '#1f2929', margin: '0 0 0.3rem' }}>Delete My Profile</p>
+            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#536262', margin: 0, lineHeight: 1.6 }}>
               Permanently remove your profile, all photos, voice recordings, and personal data from Arrange Marriage. This action cannot be undone.
             </p>
           </div>
           <button
             onClick={() => setDeleteStep('confirm')}
-            style={{ flexShrink: 0, padding: '0.6rem 1.25rem', background: 'rgba(248,113,113,0.06)', border: '1px solid #dce1ec', color: '#b3261e', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', borderRadius: '6px', cursor: 'pointer', whiteSpace: 'nowrap' }}>
+            style={{ flexShrink: 0, padding: '0.6rem 1.25rem', background: 'rgba(248,113,113,0.06)', border: '1px solid #d8e6e4', color: '#b3261e', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', borderRadius: '6px', cursor: 'pointer', whiteSpace: 'nowrap' }}>
             Delete Profile
           </button>
         </div>
       )}
 
       {deleteStep === 'confirm' && (
-        <div style={{ background: 'rgba(248,113,113,0.04)', border: '1px solid #dce1ec', borderRadius: '8px', padding: '1.1rem 1.25rem' }}>
-          <p style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.1rem', color: '#1d2236', margin: '0 0 0.4rem' }}>
+        <div style={{ background: 'rgba(248,113,113,0.04)', border: '1px solid #d8e6e4', borderRadius: '8px', padding: '1.1rem 1.25rem' }}>
+          <p style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.1rem', color: '#1f2929', margin: '0 0 0.4rem' }}>
             We are sorry to see you go
           </p>
-          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#545a6e', margin: '0 0 0.5rem', lineHeight: 1.7 }}>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#536262', margin: '0 0 0.5rem', lineHeight: 1.7 }}>
             If you have found your life partner — congratulations from the entire Arrange Marriage family! We wish you a lifetime of joy and togetherness.
           </p>
           <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', color: '#b3261e', margin: '0 0 1rem', lineHeight: 1.6 }}>
@@ -148,12 +148,12 @@ export default function ProfileActions({ plan, hasSubscription }: Props) {
           <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
             <button
               onClick={handleDeleteProfile}
-              style={{ padding: '0.6rem 1.25rem', background: 'rgba(248,113,113,0.12)', border: '1px solid #dce1ec', color: '#b3261e', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', borderRadius: '6px', cursor: 'pointer' }}>
+              style={{ padding: '0.6rem 1.25rem', background: 'rgba(248,113,113,0.12)', border: '1px solid #d8e6e4', color: '#b3261e', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', borderRadius: '6px', cursor: 'pointer' }}>
               Yes, Delete My Profile
             </button>
             <button
               onClick={() => setDeleteStep('idle')}
-              style={{ padding: '0.6rem 1.25rem', background: 'transparent', border: `1px solid ${c.border}`, color: '#545a6e', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', textTransform: 'none', borderRadius: '6px', cursor: 'pointer' }}>
+              style={{ padding: '0.6rem 1.25rem', background: 'transparent', border: `1px solid ${c.border}`, color: '#536262', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', textTransform: 'none', borderRadius: '6px', cursor: 'pointer' }}>
               Keep My Profile
             </button>
           </div>
@@ -161,7 +161,7 @@ export default function ProfileActions({ plan, hasSubscription }: Props) {
       )}
 
       {deleteStep === 'loading' && (
-        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#545a6e' }}>
+        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#536262' }}>
           Deleting your profile… please wait.
         </p>
       )}

@@ -1,11 +1,11 @@
 import React from 'react'
 
-const c = { navy: '#0d1f3c', gold: '#8b6914', sepia: '#5a6e82', textMid: '#2c4a6e' }
-const label = { display: 'block', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600 as const, letterSpacing: '0', textTransform: 'none', color: '#545a6e', marginBottom: '0.45rem' }
-const inp = { width: '100%', padding: '0.75rem 0.9rem', minHeight: '44px', border: '1px solid #dce1ec', background: '#f2f5fa', color: '#17264d', fontSize: '1rem', fontFamily: 'var(--font-text), sans-serif', outline: 'none', borderRadius: '4px', boxSizing: 'border-box' as const, transition: 'border-color 0.2s', appearance: 'auto' as const }
+const c = { navy: '#0f6b6b', gold: '#8b6914', sepia: '#5a6e82', textMid: '#2c4a6e' }
+const label = { display: 'block', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600 as const, letterSpacing: '0', textTransform: 'none', color: '#536262', marginBottom: '0.45rem' }
+const inp = { width: '100%', padding: '0.75rem 0.9rem', minHeight: '44px', border: '1px solid #d8e6e4', background: '#f1f7f6', color: '#0f6b6b', fontSize: '1rem', fontFamily: 'var(--font-text), sans-serif', outline: 'none', borderRadius: '4px', boxSizing: 'border-box' as const, transition: 'border-color 0.2s', appearance: 'auto' as const }
 const field = { marginBottom: '1.1rem' }
-const focus = (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement>) => (e.target.style.borderColor = '#1b3a6b')
-const blur  = (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement>) => (e.target.style.borderColor = 'rgba(13,31,60,0.18)')
+const focus = (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement>) => (e.target.style.borderColor = '#0f6b6b')
+const blur  = (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement>) => (e.target.style.borderColor = 'rgba(15,107,107,0.18)')
 
 const GENDERS    = ['Man', 'Woman', 'Either']
 const RELIGIONS  = ['Hindu', 'Muslim', 'Christian', 'Sikh', 'Jain', 'Buddhist', 'Jewish', 'Zoroastrian', 'Any']
@@ -50,8 +50,8 @@ export default function PreferencesStep({ data, onChange }: Props) {
         .pref-age-row{display:flex;align-items:center;gap:0.75rem}
         @media(max-width:480px){.pref-age-row{flex-direction:column;align-items:stretch;gap:0.5rem}.pref-age-sep{display:none}}
       `}</style>
-      <h2 className="ob-step-h2" style={{ color: '#17264d', margin: '0 0 0.25rem' }}>Who are you looking for?</h2>
-      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#545a6e', margin: '0 0 1rem' }}>
+      <h2 className="ob-step-h2" style={{ color: '#0f6b6b', margin: '0 0 0.25rem' }}>Who are you looking for?</h2>
+      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#536262', margin: '0 0 1rem' }}>
         Set your partner preferences
       </p>
       <div style={{ height: '1px', background: `linear-gradient(to right, ${c.gold}, transparent)`, marginBottom: '1.25rem' }} />
@@ -62,7 +62,7 @@ export default function PreferencesStep({ data, onChange }: Props) {
         <div style={{ display: 'flex', gap: '0.5rem' }}>
           {GENDERS.map(g => (
             <button key={g} type="button" onClick={() => onChange('prefGender', g)} className="pref-gender-btn"
-              style={{ border: data.prefGender === g ? '1px solid #1b3a6b' : '1px solid #dce1ec', background: data.prefGender === g ? '#f2f5fa' : 'transparent', color: data.prefGender === g ? '#17264d' : '#545a6e' }}>
+              style={{ border: data.prefGender === g ? '1px solid #0f6b6b' : '1px solid #d8e6e4', background: data.prefGender === g ? '#f1f7f6' : 'transparent', color: data.prefGender === g ? '#0f6b6b' : '#536262' }}>
               {g}
             </button>
           ))}
@@ -76,7 +76,7 @@ export default function PreferencesStep({ data, onChange }: Props) {
           <input type="number" min={18} max={99} value={data.prefAgeMin}
             onChange={e => onChange('prefAgeMin', e.target.value)}
             style={{ ...inp, textAlign: 'center' }} onFocus={focus} onBlur={blur} />
-          <span className="pref-age-sep" style={{ fontFamily: 'var(--font-text), sans-serif', color: '#545a6e', flexShrink: 0 }}>to</span>
+          <span className="pref-age-sep" style={{ fontFamily: 'var(--font-text), sans-serif', color: '#536262', flexShrink: 0 }}>to</span>
           <input type="number" min={18} max={100} value={data.prefAgeMax}
             onChange={e => onChange('prefAgeMax', e.target.value)}
             style={{ ...inp, textAlign: 'center' }} onFocus={focus} onBlur={blur} />
@@ -104,8 +104,8 @@ export default function PreferencesStep({ data, onChange }: Props) {
         <label style={label}>Caste Preference</label>
         <input type="text" value={data.prefCaste} onChange={e => onChange('prefCaste', e.target.value)}
           placeholder="e.g. Brahmin, Any caste, Open to all…" style={inp}
-          onFocus={e => (e.target.style.borderColor = '#1b3a6b')}
-          onBlur={e => (e.target.style.borderColor = 'rgba(13,31,60,0.18)')} />
+          onFocus={e => (e.target.style.borderColor = '#0f6b6b')}
+          onBlur={e => (e.target.style.borderColor = 'rgba(15,107,107,0.18)')} />
       </div>
 
       {/* Education + Height */}
@@ -144,10 +144,10 @@ export default function PreferencesStep({ data, onChange }: Props) {
           placeholder="Describe any other preferences — family background, lifestyle, values, location, profession, anything that matters to you…"
           rows={5}
           style={{ ...inp, resize: 'vertical', lineHeight: 1.6 }}
-          onFocus={e => (e.target.style.borderColor = '#1b3a6b')}
-          onBlur={e => (e.target.style.borderColor = 'rgba(13,31,60,0.18)')}
+          onFocus={e => (e.target.style.borderColor = '#0f6b6b')}
+          onBlur={e => (e.target.style.borderColor = 'rgba(15,107,107,0.18)')}
         />
-        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', margin: '0.2rem 0 0' }}>
+        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#536262', margin: '0.2rem 0 0' }}>
           Write freely — this helps members understand exactly what you are looking for
         </p>
       </div>

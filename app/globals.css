@@ -6,7 +6,7 @@
 :root {
   --oxford-navy:       #0E1A35;
   --oxford-navy-light: #1A2B4A;
-  --oxford-navy-mid:   #152240;
+  --oxford-navy-mid:   #0a4f4f;
   --ivory:             #F5F0E6;
   --ivory-dim:         #BDB5A6;
   --antique-gold:      #C9A84C;
@@ -31,8 +31,8 @@ html {
 
 body {
   overflow-x: hidden;
-  color: #1d2236;
-  background: #f2f5fa;
+  color: #1f2929;
+  background: #f1f7f6;
   font-size: 1.0625rem;
   min-height: 100vh;
 }

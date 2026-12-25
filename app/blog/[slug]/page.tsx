@@ -8,8 +8,8 @@ import Footer from '@/components/Footer'
 import { BLOG_POSTS, getBlogPost, getSortedBlogPosts } from '@/content/blog-posts'
 
 const c = {
-  page: '#07111f', card: '#1e3358', border: '#dce1ec',
-  ivory: '#f5f0e6', ivoryDim: '#bdb5a6', gold: '#c9a84c', navy: '#0d1f3c',
+  page: '#07111f', card: '#0f6b6b', border: '#d8e6e4',
+  ivory: '#f5f0e6', ivoryDim: '#bdb5a6', gold: '#c9a84c', navy: '#0f6b6b',
   sepia: '#5a6e82',
 }
 
@@ -44,7 +44,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const otherPosts = getSortedBlogPosts().filter((p) => p.slug !== slug).slice(0, 2)
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#f2f5fa' }}>
+    <div style={{ minHeight: '100vh', backgroundColor: '#f1f7f6' }}>
       <style>{`
         .blog-post-main { padding: 6.5rem 1.5rem 6rem; }
         .blog-post-h1 { font-size: 2.1rem; }
@@ -67,14 +67,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', background: 'rgba(201,168,76,0.12)', border: `1px solid ${c.border}`, color: '#7d590f', borderRadius: '20px', padding: '0.2rem 0.7rem' }}>
               {post.tag}
             </span>
-            <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', letterSpacing: '0' }}>
+            <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#536262', letterSpacing: '0' }}>
               {formatDate(post.date)}
             </span>
           </div>
-          <h1 className="blog-post-h1" style={{ fontFamily: 'var(--font-display), serif', fontWeight: 600, color: '#1d2236', margin: '0 0 0.75rem', lineHeight: 1.3, overflowWrap: 'anywhere' }}>
+          <h1 className="blog-post-h1" style={{ fontFamily: 'var(--font-display), serif', fontWeight: 600, color: '#1f2929', margin: '0 0 0.75rem', lineHeight: 1.3, overflowWrap: 'anywhere' }}>
             {post.title}
           </h1>
-          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1.15rem', color: '#545a6e', lineHeight: 1.6, overflowWrap: 'anywhere' }}>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1.15rem', color: '#536262', lineHeight: 1.6, overflowWrap: 'anywhere' }}>
             {post.description}
           </p>
         </div>
@@ -82,16 +82,16 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <article>
           <ReactMarkdown
             components={{
-              h2: (p) => <h2 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.4rem', fontWeight: 600, color: '#1d2236', margin: '2rem 0 0.9rem', overflowWrap: 'anywhere' }} {...p} />,
-              h3: (p) => <h3 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.15rem', fontWeight: 600, color: '#1d2236', margin: '1.75rem 0 0.75rem', overflowWrap: 'anywhere' }} {...p} />,
-              p: (p) => <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.15rem', color: '#545a6e', lineHeight: 1.8, margin: '0 0 1.1rem', overflowWrap: 'anywhere' }} {...p} />,
+              h2: (p) => <h2 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.4rem', fontWeight: 600, color: '#1f2929', margin: '2rem 0 0.9rem', overflowWrap: 'anywhere' }} {...p} />,
+              h3: (p) => <h3 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.15rem', fontWeight: 600, color: '#1f2929', margin: '1.75rem 0 0.75rem', overflowWrap: 'anywhere' }} {...p} />,
+              p: (p) => <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.15rem', color: '#536262', lineHeight: 1.8, margin: '0 0 1.1rem', overflowWrap: 'anywhere' }} {...p} />,
               ul: (p) => <ul style={{ margin: '0 0 1.1rem', paddingLeft: '1.4rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }} {...p} />,
               ol: (p) => <ol style={{ margin: '0 0 1.1rem', paddingLeft: '1.4rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }} {...p} />,
-              li: (p) => <li style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.1rem', color: '#545a6e', lineHeight: 1.7, overflowWrap: 'anywhere' }} {...p} />,
-              strong: (p) => <strong style={{ color: '#1d2236', fontWeight: 700 }} {...p} />,
+              li: (p) => <li style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.1rem', color: '#536262', lineHeight: 1.7, overflowWrap: 'anywhere' }} {...p} />,
+              strong: (p) => <strong style={{ color: '#1f2929', fontWeight: 700 }} {...p} />,
               em: (p) => <em style={{ color: '#7d590f', fontStyle: 'normal' }} {...p} />,
               a: (p) => <a style={{ color: '#7d590f', textDecoration: 'underline', overflowWrap: 'anywhere' }} target={p.href?.startsWith('http') ? '_blank' : undefined} rel={p.href?.startsWith('http') ? 'noopener noreferrer' : undefined} {...p} />,
-              blockquote: (p) => <blockquote style={{ margin: '0 0 1.1rem', paddingLeft: '1rem', borderLeft: `2px solid ${c.border}`, fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', color: '#545a6e', overflowWrap: 'anywhere' }} {...p} />,
+              blockquote: (p) => <blockquote style={{ margin: '0 0 1.1rem', paddingLeft: '1rem', borderLeft: `2px solid ${c.border}`, fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', color: '#536262', overflowWrap: 'anywhere' }} {...p} />,
             }}
           >
             {post.body}
@@ -107,7 +107,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               {otherPosts.map((p) => (
                 <Link key={p.slug} href={`/blog/${p.slug}`} style={{ textDecoration: 'none' }}>
                   <div style={{ background: '#fff', border: `1px solid ${c.border}`, borderRadius: '10px', padding: '1rem 1.25rem' }}>
-                    <p style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.05rem', fontWeight: 600, color: '#1d2236', margin: 0 }}>{p.title}</p>
+                    <p style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.05rem', fontWeight: 600, color: '#1f2929', margin: 0 }}>{p.title}</p>
                   </div>
                 </Link>
               ))}

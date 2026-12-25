@@ -6,25 +6,25 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 
 const c = {
-  cream: '#f2f5fa', navy: '#0d1f3c', navyMid: '#1a3a5c',
-  burgundy: '#1b3a6b', gold: '#8b6914', goldLight: '#c9a84c',
-  sepia: '#5a6e82', border: '#dce1ec', rose: '#9e2a2b',
+  cream: '#f1f7f6', navy: '#0f6b6b', navyMid: '#0a4f4f',
+  burgundy: '#0f6b6b', gold: '#8b6914', goldLight: '#c9a84c',
+  sepia: '#5a6e82', border: '#d8e6e4', rose: '#9e2a2b',
 }
 
 const STYLE = `
-  .auth-page { min-height:100dvh; background:#f2f5fa; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:2rem 1rem; box-sizing:border-box; }
-  .auth-logo-wrap { background:#fff; border:2px solid #dce1ec; border-radius:14px; width:190px; height:190px; display:inline-flex; align-items:center; justify-content:center; box-shadow:0 2px 18px rgba(13,31,60,0.09); margin-bottom:1.25rem; }
+  .auth-page { min-height:100dvh; background:#f1f7f6; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:2rem 1rem; box-sizing:border-box; }
+  .auth-logo-wrap { background:#fff; border:2px solid #d8e6e4; border-radius:14px; width:190px; height:190px; display:inline-flex; align-items:center; justify-content:center; box-shadow:0 2px 18px rgba(15,107,107,0.09); margin-bottom:1.25rem; }
   .auth-logo { max-width:174px; max-height:174px; width:auto; height:auto; object-fit:contain; display:block; }
-  .auth-card { width:100%; max-width:420px; background:#fff; border-radius:10px; box-shadow:0 16px 60px rgba(13,31,60,0.12); border:1px solid #dce1ec; overflow:hidden; }
-  .auth-card-head { padding:1.8rem 2rem 1.4rem; border-bottom:1px solid #dce1ec; text-align:center; background:#f2f5fa; }
+  .auth-card { width:100%; max-width:420px; background:#fff; border-radius:10px; box-shadow:0 16px 60px rgba(15,107,107,0.12); border:1px solid #d8e6e4; overflow:hidden; }
+  .auth-card-head { padding:1.8rem 2rem 1.4rem; border-bottom:1px solid #d8e6e4; text-align:center; background:#f1f7f6; }
   .auth-card-body { padding:1.75rem 2rem; }
-  .auth-lbl { display:block; font-family:var(--font-text), sans-serif; font-size:0.8125rem; font-weight:600; letter-spacing:0; text-transform:none; color:#545a6e; margin-bottom:0.45rem; }
-  .auth-inp { width:100%; padding:0.8rem 0.9rem; border:1px solid #dce1ec; background:#f2f5fa; color:#17264d; font-size:1rem; font-family:var(--font-text), sans-serif; outline:none; border-radius:4px; box-sizing:border-box; transition:border-color 0.2s; }
+  .auth-lbl { display:block; font-family:var(--font-text), sans-serif; font-size:0.8125rem; font-weight:600; letter-spacing:0; text-transform:none; color:#536262; margin-bottom:0.45rem; }
+  .auth-inp { width:100%; padding:0.8rem 0.9rem; border:1px solid #d8e6e4; background:#f1f7f6; color:#0f6b6b; font-size:1rem; font-family:var(--font-text), sans-serif; outline:none; border-radius:4px; box-sizing:border-box; transition:border-color 0.2s; }
   .auth-code-inp { font-size:2rem; text-align:center; letter-spacing:0; font-family:"Courier New",monospace; font-weight:700; padding:0.9rem; }
   .auth-btn { width:100%; padding:0.9rem; border:none; border-radius:4px; font-family:var(--font-text), sans-serif; font-size:0.8125rem; font-weight:600; letter-spacing:0; text-transform:none; cursor:pointer; transition:background 0.2s; }
-  .auth-footer { margin-top:1rem; font-family:var(--font-text), sans-serif; font-size:0.8125rem; letter-spacing:0; color:#545a6e; text-align:center; }
+  .auth-footer { margin-top:1rem; font-family:var(--font-text), sans-serif; font-size:0.8125rem; letter-spacing:0; color:#536262; text-align:center; }
   .auth-link-row { text-align:center; margin-top:1.25rem; }
-  .auth-link-row p { font-family:var(--font-text), sans-serif; font-size:1rem; color:#545a6e; margin:0; }
+  .auth-link-row p { font-family:var(--font-text), sans-serif; font-size:1rem; color:#536262; margin:0; }
   .auth-sub-btns { text-align:center; margin-top:1.25rem; display:flex; flex-direction:column; gap:0.5rem; }
   .auth-sub-btn { font-family:var(--font-text), sans-serif; font-size:0.8125rem; letter-spacing:0; background:none; border:none; cursor:pointer; text-decoration:underline; padding:0.25rem 0; }
   @media (max-width:600px) {
@@ -93,7 +93,7 @@ function LoginForm() {
   }
 
   const errBox = error ? (
-    <div style={{ background: 'rgba(158,42,43,0.07)', border: '1px solid #dce1ec', borderRadius: '4px', padding: '0.65rem 0.9rem', marginBottom: '1rem', color: '#b3261e', fontSize: '0.9rem', fontFamily: 'var(--font-text), sans-serif', textAlign: 'center' }}>
+    <div style={{ background: 'rgba(158,42,43,0.07)', border: '1px solid #d8e6e4', borderRadius: '4px', padding: '0.65rem 0.9rem', marginBottom: '1rem', color: '#b3261e', fontSize: '0.9rem', fontFamily: 'var(--font-text), sans-serif', textAlign: 'center' }}>
       {error}
     </div>
   ) : null
@@ -102,19 +102,19 @@ function LoginForm() {
     return (
       <div className="auth-page">
         <style>{STYLE}</style>
-        <Link href="/" style={{ fontFamily:'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight:600, letterSpacing: '0', textTransform: 'none', color:'#545a6e', textDecoration:'underline', marginBottom:'0.85rem' }}>
+        <Link href="/" style={{ fontFamily:'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight:600, letterSpacing: '0', textTransform: 'none', color:'#536262', textDecoration:'underline', marginBottom:'0.85rem' }}>
           ← Home
         </Link>
         <Link href="/" style={{ display:'inline-block', marginBottom:'1.25rem' }}>
-          <div style={{ background:'#fff', borderRadius:14, padding:'18px 32px', display:'inline-block', boxShadow:'0 2px 18px rgba(13,31,60,0.09)', cursor:'pointer' }}>
+          <div style={{ background:'#fff', borderRadius:14, padding:'18px 32px', display:'inline-block', boxShadow:'0 2px 18px rgba(15,107,107,0.09)', cursor:'pointer' }}>
             <img src="/home/logo.webp" alt="Go to home page" style={{ width:'min(300px, 76vw)', height:'auto', objectFit:'contain', display:'block' }} />
           </div>
         </Link>
         <div className="auth-card">
           <div className="auth-card-head">
-            <h2 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.5rem', fontWeight: 600, color: '#17264d', margin: '0 0 0.2rem' }}>Enter your code</h2>
-            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.95rem', fontStyle: 'normal', color: '#545a6e', margin: 0 }}>
-              We sent a 8-digit code to <strong style={{ color: '#17264d', fontStyle: 'normal' }}>{email}</strong>
+            <h2 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.5rem', fontWeight: 600, color: '#0f6b6b', margin: '0 0 0.2rem' }}>Enter your code</h2>
+            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.95rem', fontStyle: 'normal', color: '#536262', margin: 0 }}>
+              We sent a 8-digit code to <strong style={{ color: '#0f6b6b', fontStyle: 'normal' }}>{email}</strong>
             </p>
           </div>
           <div className="auth-card-body">
@@ -128,23 +128,23 @@ function LoginForm() {
                   onChange={e => { setCode(e.target.value.replace(/\D/g, '').slice(0, 8)); setError('') }}
                   placeholder="00000000"
                   className="auth-inp auth-code-inp"
-                  onFocus={e => (e.target.style.borderColor = '#1b3a6b')}
-                  onBlur={e => (e.target.style.borderColor = 'rgba(13,31,60,0.18)')} />
+                  onFocus={e => (e.target.style.borderColor = '#0f6b6b')}
+                  onBlur={e => (e.target.style.borderColor = 'rgba(15,107,107,0.18)')} />
               </div>
               {errBox}
               <button type="submit" disabled={loading || code.length !== 8} className="auth-btn"
-                style={{ background: (loading || code.length !== 8) ? '#6b7391' : '#17264d', color: '#fff', cursor: (loading || code.length !== 8) ? 'default' : 'pointer' }}>
+                style={{ background: (loading || code.length !== 8) ? '#5f8f8f' : '#0f6b6b', color: '#fff', cursor: (loading || code.length !== 8) ? 'default' : 'pointer' }}>
                 {loading ? 'Verifying…' : 'Sign In →'}
               </button>
             </form>
             <div className="auth-sub-btns">
-              <button className="auth-sub-btn" style={{ color: '#17264d' }} onClick={async () => {
+              <button className="auth-sub-btn" style={{ color: '#0f6b6b' }} onClick={async () => {
                 setError(''); setCode('')
                 const supabase = createClient()
                 await supabase.auth.signInWithOtp({ email: email.trim(), options: { shouldCreateUser: false } })
                 setError('A new code has been sent to your email.')
               }}>Resend code</button>
-              <button className="auth-sub-btn" style={{ color: '#545a6e' }}
+              <button className="auth-sub-btn" style={{ color: '#536262' }}
                 onClick={() => { setStep('email'); setCode(''); setError('') }}>
                 Use a different email
               </button>
@@ -159,18 +159,18 @@ function LoginForm() {
   return (
     <div className="auth-page">
       <style>{STYLE}</style>
-      <Link href="/" style={{ fontFamily:'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight:600, letterSpacing: '0', textTransform: 'none', color:'#545a6e', textDecoration:'underline', marginBottom:'0.85rem' }}>
+      <Link href="/" style={{ fontFamily:'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight:600, letterSpacing: '0', textTransform: 'none', color:'#536262', textDecoration:'underline', marginBottom:'0.85rem' }}>
         ← Home
       </Link>
       <Link href="/" style={{ display:'inline-block', marginBottom:'1.25rem' }}>
-        <div style={{ background:'#fff', borderRadius:14, padding:'18px 32px', display:'inline-block', boxShadow:'0 2px 18px rgba(13,31,60,0.09)', cursor:'pointer' }}>
+        <div style={{ background:'#fff', borderRadius:14, padding:'18px 32px', display:'inline-block', boxShadow:'0 2px 18px rgba(15,107,107,0.09)', cursor:'pointer' }}>
           <img src="/home/logo.webp" alt="Go to home page" style={{ width:'min(300px, 76vw)', height:'auto', objectFit:'contain', display:'block' }} />
         </div>
       </Link>
       <div className="auth-card">
         <div className="auth-card-head">
-          <h2 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.6rem', fontWeight: 600, color: '#17264d', margin: '0 0 0.2rem' }}>Welcome Back</h2>
-          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', color: '#545a6e', margin: 0, fontStyle: 'normal' }}>Sign in to continue your journey</p>
+          <h2 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.6rem', fontWeight: 600, color: '#0f6b6b', margin: '0 0 0.2rem' }}>Welcome Back</h2>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', color: '#536262', margin: 0, fontStyle: 'normal' }}>Sign in to continue your journey</p>
         </div>
         <div className="auth-card-body">
           {idleLogout && (
@@ -184,18 +184,18 @@ function LoginForm() {
               <input type="email" value={email} required placeholder="you@example.com" autoFocus
                 onChange={e => { setEmail(e.target.value); setError('') }}
                 className="auth-inp"
-                onFocus={e => (e.target.style.borderColor = '#1b3a6b')}
-                onBlur={e => (e.target.style.borderColor = 'rgba(13,31,60,0.18)')} />
+                onFocus={e => (e.target.style.borderColor = '#0f6b6b')}
+                onBlur={e => (e.target.style.borderColor = 'rgba(15,107,107,0.18)')} />
             </div>
             {errBox}
             <button type="submit" disabled={loading} className="auth-btn"
-              style={{ background: loading ? '#6b7391' : '#17264d', color: '#fff', cursor: loading ? 'default' : 'pointer' }}>
+              style={{ background: loading ? '#5f8f8f' : '#0f6b6b', color: '#fff', cursor: loading ? 'default' : 'pointer' }}>
               {loading ? 'Sending…' : 'Send Verification Code →'}
             </button>
           </form>
           <div className="auth-link-row">
             <p>New to Arrange Marriage?{' '}
-              <Link href="/signup" style={{ color: '#17264d', fontWeight: 600, textDecoration: 'none' }}>Create your profile</Link>
+              <Link href="/signup" style={{ color: '#0f6b6b', fontWeight: 600, textDecoration: 'none' }}>Create your profile</Link>
             </p>
           </div>
         </div>

@@ -3,7 +3,7 @@
 const c = {
   gold: '#8b6914', goldLight: '#c9a84c',
   ivory: '#f5f0e6', ivoryDim: '#bdb5a6',
-  border: '#dce1ec', borderSub: 'rgba(201,168,76,0.08)',
+  border: '#d8e6e4', borderSub: 'rgba(201,168,76,0.08)',
 }
 
 export default function ReferralSection({ referralCode, referralCount, planBonusUntil, userId, variant = 'inline' }: {
@@ -27,14 +27,14 @@ export default function ReferralSection({ referralCode, referralCount, planBonus
 
   return (
     <div style={wrapperStyle}>
-      <p style={{ fontFamily: 'var(--font-display), serif', fontSize: variant === 'card' ? '1.3rem' : '0.78rem', fontWeight: variant === 'card' ? 600 : 700, letterSpacing: variant === 'card' ? 0 : '0.16em', textTransform: variant === 'card' ? 'none' : 'uppercase', color: variant === 'card' ? '#1d2236' : '#7d590f', margin: '0 0 0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+      <p style={{ fontFamily: 'var(--font-display), serif', fontSize: variant === 'card' ? '1.3rem' : '0.78rem', fontWeight: variant === 'card' ? 600 : 700, letterSpacing: variant === 'card' ? 0 : '0.16em', textTransform: variant === 'card' ? 'none' : 'uppercase', color: variant === 'card' ? '#1f2929' : '#7d590f', margin: '0 0 0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
         {variant === 'card' ? 'Invite & Earn' : 'Refer a Friend — Earn Free Months'}
       </p>
 
-      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: variant === 'card' ? 'italic' : 'normal', fontSize: '1.05rem', color: '#545a6e', lineHeight: 1.7, margin: '0 0 1rem' }}>
+      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: variant === 'card' ? 'italic' : 'normal', fontSize: '1.05rem', color: '#536262', lineHeight: 1.7, margin: '0 0 1rem' }}>
         {variant === 'card'
-          ? <>Share your link — earn <strong style={{ color: '#1d2236', fontStyle: 'normal' }}>1 free month of Starter</strong> per friend who joins</>
-          : <>Share your link. Every friend who subscribes earns you <strong style={{ color: '#1d2236' }}>one free month</strong> on your plan — no limit on how many you can earn.</>}
+          ? <>Share your link — earn <strong style={{ color: '#1f2929', fontStyle: 'normal' }}>1 free month of Starter</strong> per friend who joins</>
+          : <>Share your link. Every friend who subscribes earns you <strong style={{ color: '#1f2929' }}>one free month</strong> on your plan — no limit on how many you can earn.</>}
       </p>
 
       <div style={{ background: 'rgba(201,168,76,0.06)', border: `1px solid ${c.border}`, borderRadius: 8, padding: '0.9rem 1rem', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
@@ -47,12 +47,12 @@ export default function ReferralSection({ referralCode, referralCount, planBonus
       </div>
 
       <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-        <div style={{ background: '#f2f5fa', border: `1px solid ${c.borderSub}`, borderRadius: 6, padding: '0.75rem 1.25rem', textAlign: 'center' }}>
+        <div style={{ background: '#f1f7f6', border: `1px solid ${c.borderSub}`, borderRadius: 6, padding: '0.75rem 1.25rem', textAlign: 'center' }}>
           <div style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.8rem', fontWeight: 700, color: '#7d590f', lineHeight: 1 }}>{referralCount}</div>
-          <div style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', textTransform: 'none', color: '#545a6e', marginTop: '0.3rem' }}>Successful Referrals</div>
+          <div style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', textTransform: 'none', color: '#536262', marginTop: '0.3rem' }}>Successful Referrals</div>
         </div>
         {bonusActive && bonusDate && (
-          <div style={{ background: 'rgba(46,125,82,0.08)', border: '1px solid #dce1ec', borderRadius: 6, padding: '0.75rem 1.25rem' }}>
+          <div style={{ background: 'rgba(46,125,82,0.08)', border: '1px solid #d8e6e4', borderRadius: 6, padding: '0.75rem 1.25rem' }}>
             <div style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', textTransform: 'none', color: '#1b6e3c', marginBottom: '0.25rem' }}>Free Bonus Active Until</div>
             <div style={{ fontFamily: 'var(--font-display), serif', fontSize: '1rem', color: '#1b6e3c', fontWeight: 600 }}>{bonusDate}</div>
           </div>

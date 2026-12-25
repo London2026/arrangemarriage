@@ -12,10 +12,10 @@ import { Reveal, FadeDown } from '@/components/anim'
 import { maskName } from '@/lib/maskName'
 
 const c = {
-  bg: '#07111f', navy: '#0d1f3c', navyMid: '#1a3a5c',
+  bg: '#07111f', navy: '#0f6b6b', navyMid: '#0a4f4f',
   gold: '#8b6914', goldLight: '#c9a84c',
   sepia: '#5a6e82', ivory: '#f5f0e6', ivoryDim: '#bdb5a6',
-  border: '#dce1ec', borderSub: 'rgba(201,168,76,0.08)',
+  border: '#d8e6e4', borderSub: 'rgba(201,168,76,0.08)',
   green: '#16a34a',
 }
 
@@ -49,8 +49,8 @@ function Row({ label, value }: { label: string; value: string | null | undefined
   if (!value && value !== 0) return null
   return (
     <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem', marginBottom: '0.8rem' }}>
-      <span className="prof-row-label" style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.85rem', fontWeight: 600, color: '#545a6e', minWidth: '185px', flexShrink: 0 }}>{label}</span>
-      <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.15rem', color: '#1d2236', lineHeight: 1.5 }}>{value}</span>
+      <span className="prof-row-label" style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.85rem', fontWeight: 600, color: '#536262', minWidth: '185px', flexShrink: 0 }}>{label}</span>
+      <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.15rem', color: '#1f2929', lineHeight: 1.5 }}>{value}</span>
     </div>
   )
 }
@@ -159,7 +159,7 @@ export default async function ProfilePage() {
   ].filter(f => f.value)
 
   return (
-    <div style={{ minHeight: '100vh', background: 'linear-gradient(160deg, #fff 0%, #f2f5fa 45%, #fff 100%)' }}>
+    <div style={{ minHeight: '100vh', background: 'linear-gradient(160deg, #fff 0%, #f1f7f6 45%, #fff 100%)' }}>
       <style>{`
         @keyframes petalFall {
           0%   { transform: translateY(-40px) translateX(0px) rotate(0deg); opacity: 0; }
@@ -225,24 +225,24 @@ export default async function ProfilePage() {
         <FadeDown>
         <div className="prof-header">
           <div>
-            <h1 className="prof-h1" style={{ fontFamily: 'var(--font-display), serif', fontWeight: 600, color: '#1d2236', margin: '0 0 0.5rem' }}>My Profile</h1>
+            <h1 className="prof-h1" style={{ fontFamily: 'var(--font-display), serif', fontWeight: 600, color: '#1f2929', margin: '0 0 0.5rem' }}>My Profile</h1>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.45rem 1rem', background: 'rgba(201,168,76,0.1)', border: '1px solid #dce1ec', borderRadius: '8px' }}>
-                <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#545a6e' }}>Profile ID</span>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.45rem 1rem', background: 'rgba(201,168,76,0.1)', border: '1px solid #d8e6e4', borderRadius: '8px' }}>
+                <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#536262' }}>Profile ID</span>
                 <span style={{ fontFamily: '"Courier New", monospace', fontSize: '1.2rem', fontWeight: 900, color: '#7d590f', letterSpacing: '0' }}>AM-{user.id.slice(0, 8).toUpperCase()}</span>
               </div>
               {(!profile.plan || profile.plan === 'free') ? (
-                <Link href="/pricing" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 1rem', background: 'linear-gradient(135deg, rgba(232,200,118,0.18), rgba(201,168,76,0.12))', border: '1px solid #dce1ec', borderRadius: '8px', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', textDecoration: 'none', whiteSpace: 'nowrap' }}>
+                <Link href="/pricing" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 1rem', background: 'linear-gradient(135deg, rgba(232,200,118,0.18), rgba(201,168,76,0.12))', border: '1px solid #d8e6e4', borderRadius: '8px', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', textDecoration: 'none', whiteSpace: 'nowrap' }}>
                   Upgrade →
                 </Link>
               ) : (
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 1rem', background: profile.plan === 'standard' ? 'rgba(74,222,128,0.08)' : 'rgba(201,168,76,0.08)', border: `1px solid ${profile.plan === 'standard' ? 'rgba(74,222,128,0.3)' : '#dce1ec'}`, borderRadius: '8px', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: profile.plan === 'standard' ? '#1b6e3c' : '#7d590f' }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 1rem', background: profile.plan === 'standard' ? 'rgba(74,222,128,0.08)' : 'rgba(201,168,76,0.08)', border: `1px solid ${profile.plan === 'standard' ? 'rgba(74,222,128,0.3)' : '#d8e6e4'}`, borderRadius: '8px', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: profile.plan === 'standard' ? '#1b6e3c' : '#7d590f' }}>
                   {profile.plan === 'standard' ? 'Standard Plan' : 'Starter Plan'}
                 </span>
               )}
             </div>
           </div>
-          <Link href="/onboarding?edit=true" style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', color: '#7d590f', textDecoration: 'none', padding: '0.55rem 1.1rem', border: `1px solid #dce1ec`, borderRadius: '6px', whiteSpace: 'nowrap' }}>
+          <Link href="/onboarding?edit=true" style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', color: '#7d590f', textDecoration: 'none', padding: '0.55rem 1.1rem', border: `1px solid #d8e6e4`, borderRadius: '6px', whiteSpace: 'nowrap' }}>
             Edit Profile
           </Link>
         </div>
@@ -250,26 +250,26 @@ export default async function ProfilePage() {
         </FadeDown>
 
         {/* ── Main profile card ── */}
-        <div className="prof-card-enter" style={{ background: '#f2f5fa', border: `1px solid ${c.border}`, borderRadius: '14px', overflow: 'hidden', marginBottom: '2.5rem', boxShadow: '0 8px 40px rgba(0,0,0,0.4)' }}>
+        <div className="prof-card-enter" style={{ background: '#f1f7f6', border: `1px solid ${c.border}`, borderRadius: '14px', overflow: 'hidden', marginBottom: '2.5rem', boxShadow: '0 8px 40px rgba(0,0,0,0.4)' }}>
 
           {/* Header */}
           <div style={{ padding: '1.75rem 1.75rem 1.4rem', borderBottom: `1px solid ${c.borderSub}` }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.4rem', flexWrap: 'wrap' }}>
-              <h2 style={{ fontFamily: 'var(--font-display), serif', fontSize: '2rem', fontWeight: 600, color: '#1d2236', margin: 0 }}>
+              <h2 style={{ fontFamily: 'var(--font-display), serif', fontSize: '2rem', fontWeight: 600, color: '#1f2929', margin: 0 }}>
                 {profile.full_name}
               </h2>
               {profile.id_verified ? (
                 <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: c.green, background: 'rgba(22,163,74,0.1)', border: '1px solid rgba(22,163,74,0.3)', borderRadius: '20px', padding: '0.28rem 0.75rem' }}>ID Verified</span>
               ) : (
-                <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', background: 'rgba(245,158,11,0.08)', border: '1px solid #dce1ec', borderRadius: '20px', padding: '0.28rem 0.75rem' }}>Verification Pending</span>
+                <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', background: 'rgba(245,158,11,0.08)', border: '1px solid #d8e6e4', borderRadius: '20px', padding: '0.28rem 0.75rem' }}>Verification Pending</span>
               )}
             </div>
-            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1.25rem', color: '#545a6e', margin: '0 0 1rem' }}>
+            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1.25rem', color: '#536262', margin: '0 0 1rem' }}>
               {profile.age} yrs · {profile.gender} · {profile.city}, {profile.country}
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
               {[profile.religion, profile.caste, profile.mother_tongue].filter(Boolean).map(tag => (
-                <span key={tag} style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.85rem', fontWeight: 600, letterSpacing: '0', padding: '0.35rem 0.9rem', background: 'rgba(201,168,76,0.1)', border: `1px solid #dce1ec`, borderRadius: '20px', color: '#7d590f' }}>{tag}</span>
+                <span key={tag} style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.85rem', fontWeight: 600, letterSpacing: '0', padding: '0.35rem 0.9rem', background: 'rgba(201,168,76,0.1)', border: `1px solid #d8e6e4`, borderRadius: '20px', color: '#7d590f' }}>{tag}</span>
               ))}
             </div>
           </div>
@@ -292,13 +292,13 @@ export default async function ProfilePage() {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 {voiceUrl && (
                   <div>
-                    <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', color: '#545a6e', margin: '0 0 0.4rem' }}>Mother Tongue</p>
+                    <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', color: '#536262', margin: '0 0 0.4rem' }}>Mother Tongue</p>
                     <audio controls src={voiceUrl} preload="none" style={{ width: '100%', accentColor: c.goldLight }} />
                   </div>
                 )}
                 {voiceEnUrl && (
                   <div>
-                    <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', color: '#545a6e', margin: '0 0 0.4rem' }}>English</p>
+                    <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', color: '#536262', margin: '0 0 0.4rem' }}>English</p>
                     <audio controls src={voiceEnUrl} preload="none" style={{ width: '100%', accentColor: c.goldLight }} />
                   </div>
                 )}
@@ -313,7 +313,7 @@ export default async function ProfilePage() {
               <div style={{ borderRadius: '10px', overflow: 'hidden', aspectRatio: '3/4', maxWidth: '320px' }}>
                 <img src={frontUrl} alt="Your face photo" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
               </div>
-              <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.95rem', color: '#545a6e', margin: '0.75rem 0 0', fontStyle: 'normal' }}>
+              <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.95rem', color: '#536262', margin: '0.75rem 0 0', fontStyle: 'normal' }}>
                 This photo is blurred for other members until they click &ldquo;Reveal Face Photo&rdquo; on your profile.
               </p>
             </Section>
@@ -380,9 +380,9 @@ export default async function ProfilePage() {
               <Row label="Preferred Height" value={profile.pref_height} />
               <Row label="Cooking"          value={profile.pref_cooking} />
               {profile.pref_other && (
-                <div style={{ marginTop: '0.5rem', padding: '0.85rem 1rem', background: 'rgba(201,168,76,0.05)', border: `1px solid #dce1ec`, borderRadius: '6px' }}>
-                  <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', color: '#545a6e', margin: '0 0 0.5rem' }}>Other Preferences</p>
-                  <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.1rem', color: '#1d2236', margin: 0, lineHeight: 1.65 }}>{profile.pref_other}</p>
+                <div style={{ marginTop: '0.5rem', padding: '0.85rem 1rem', background: 'rgba(201,168,76,0.05)', border: `1px solid #d8e6e4`, borderRadius: '6px' }}>
+                  <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', color: '#536262', margin: '0 0 0.5rem' }}>Other Preferences</p>
+                  <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.1rem', color: '#1f2929', margin: 0, lineHeight: 1.65 }}>{profile.pref_other}</p>
                 </div>
               )}
             </Section>
@@ -402,11 +402,11 @@ export default async function ProfilePage() {
                         {splitChips(f.value!).map((chip, i) => (
                           isProfileUrl(chip) ? (
                             <a key={i} href={chip} target="_blank" rel="noopener noreferrer"
-                              style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', color: '#1d4ed8', textDecoration: 'underline', padding: '0.3rem 0.85rem', background: 'rgba(201,168,76,0.08)', border: '1px solid #dce1ec', borderRadius: '20px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', display: 'block' }}>
+                              style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', color: '#0f6b6b', textDecoration: 'underline', padding: '0.3rem 0.85rem', background: 'rgba(201,168,76,0.08)', border: '1px solid #d8e6e4', borderRadius: '20px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', display: 'block' }}>
                               {shortProfileLabel(chip)}
                             </a>
                           ) : (
-                            <span key={i} style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', color: '#1d2236', padding: '0.3rem 0.85rem', background: 'rgba(201,168,76,0.08)', border: '1px solid #dce1ec', borderRadius: '20px', display: 'inline-block' }}>
+                            <span key={i} style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', color: '#1f2929', padding: '0.3rem 0.85rem', background: 'rgba(201,168,76,0.08)', border: '1px solid #d8e6e4', borderRadius: '20px', display: 'inline-block' }}>
                               {chip}
                             </span>
                           )
@@ -424,7 +424,7 @@ export default async function ProfilePage() {
         <div style={{ marginBottom: '2rem' }}>
           <SectionHeader title="Who Revealed Your Photo" count={viewers.length} />
           {viewers.length === 0 ? (
-            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#545a6e' }}>
+            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#536262' }}>
               No one has revealed your photo yet.
             </p>
           ) : (
@@ -438,7 +438,7 @@ export default async function ProfilePage() {
         <div style={{ marginBottom: '2rem' }}>
           <SectionHeader title="Video Meetings" count={meetings.length} />
           {meetings.length === 0 ? (
-            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#545a6e' }}>
+            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#536262' }}>
               No video meeting requests yet.
             </p>
           ) : (
@@ -527,7 +527,7 @@ function SubscriptionSection({ plan, nextBillingDate, planBonusUntil, hasSubscri
       ]
 
   return (
-    <div className="prof-sub" style={{ background: '#f2f5fa', border: `1px solid #dce1ec`, borderRadius: '12px', marginBottom: '1.5rem' }}>
+    <div className="prof-sub" style={{ background: '#f1f7f6', border: `1px solid #d8e6e4`, borderRadius: '12px', marginBottom: '1.5rem' }}>
       <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', margin: '0 0 1.25rem', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
         Subscription
       </p>
@@ -535,16 +535,16 @@ function SubscriptionSection({ plan, nextBillingDate, planBonusUntil, hasSubscri
       {/* Plan badge + price */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1rem' }}>
         <div>
-          <p style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.35rem', fontWeight: 600, color: '#1d2236', margin: '0 0 0.2rem' }}>
+          <p style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.35rem', fontWeight: 600, color: '#1f2929', margin: '0 0 0.2rem' }}>
             {isStandard ? 'Premium Plan' : isStarter ? 'Starter Plan' : 'Free Plan'}
           </p>
-          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#545a6e', margin: 0 }}>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#536262', margin: 0 }}>
             {isStandard ? '₹550/month' : isStarter ? '₹350/month' : 'No charge · browse freely'}
           </p>
         </div>
         {renewalStr && hasSubscription && (
-          <div style={{ background: 'rgba(201,168,76,0.07)', border: '1px solid #dce1ec', borderRadius: '8px', padding: '0.5rem 1rem', textAlign: 'right' }}>
-            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#545a6e', margin: '0 0 0.15rem' }}>Next renewal</p>
+          <div style={{ background: 'rgba(201,168,76,0.07)', border: '1px solid #d8e6e4', borderRadius: '8px', padding: '0.5rem 1rem', textAlign: 'right' }}>
+            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#536262', margin: '0 0 0.15rem' }}>Next renewal</p>
             <p style={{ fontFamily: 'var(--font-display), serif', fontSize: '0.95rem', color: '#7d590f', margin: 0 }}>{renewalStr}</p>
           </div>
         )}
@@ -562,14 +562,14 @@ function SubscriptionSection({ plan, nextBillingDate, planBonusUntil, hasSubscri
         {features.map((f, i) => (
           <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
             <span style={{ fontSize: '0.9rem', flexShrink: 0 }}>{f.ok ? '✓' : '✕'}</span>
-            <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', color: f.ok ? '#545a6e' : '#545a6e', lineHeight: 1.4, textDecoration: f.ok ? 'none' : 'line-through' }}>{f.text}</span>
+            <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', color: f.ok ? '#536262' : '#536262', lineHeight: 1.4, textDecoration: f.ok ? 'none' : 'line-through' }}>{f.text}</span>
           </div>
         ))}
       </div>
 
       {/* CTA */}
       {(isFree || isStarter) && (
-        <Link href="/pricing" className="prof-sub-cta" style={{ padding: '0.65rem 1.75rem', background: '#17264d', color: '#fff', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', borderRadius: '6px', textDecoration: 'none' }}>
+        <Link href="/pricing" className="prof-sub-cta" style={{ padding: '0.65rem 1.75rem', background: '#0f6b6b', color: '#fff', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', borderRadius: '6px', textDecoration: 'none' }}>
           {isFree ? 'Upgrade to Starter →' : 'Upgrade to Premium →'}
         </Link>
       )}
@@ -582,7 +582,7 @@ function SectionHeader({ title, count }: { title: string; count: number }) {
     <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem' }}>
       <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.88rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', margin: 0 }}>{title}</p>
       {count > 0 && (
-        <span style={{ width: '22px', height: '22px', borderRadius: '50%', background: '#17264d', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700 }}>{count}</span>
+        <span style={{ width: '22px', height: '22px', borderRadius: '50%', background: '#0f6b6b', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700 }}>{count}</span>
       )}
     </div>
   )

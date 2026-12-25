@@ -19,7 +19,7 @@ const STEPS = ['About You', 'Lifestyle & Habits', 'Your Heritage', 'Preferences'
 const STEP_TIMES = [3, 1, 2, 2, 2, 2, 2, 1] // estimated minutes to fill each step's form
 
 const c = {
-  cream: '#f2f5fa', navy: '#0d1f3c', navyMid: '#1a3a5c',
+  cream: '#f1f7f6', navy: '#0f6b6b', navyMid: '#0a4f4f',
   gold: '#8b6914', goldLight: '#c9a84c', sepia: '#5a6e82', rose: '#9e2a2b',
 }
 
@@ -419,17 +419,17 @@ function OnboardingPage() {
 
   if (!ready) {
     return (
-      <div style={{ minHeight: '100vh', background: '#f2f5fa', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ minHeight: '100vh', background: '#f1f7f6', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ textAlign: 'center' }}>
           <style>{`
             @keyframes logoBreath { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
             @keyframes dotFade { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
             @media (prefers-reduced-motion: reduce) { .ob-load-logo, .ob-load-dot { animation: none !important; } }
           `}</style>
-          <div className="ob-load-logo" style={{ background: '#fff', border: '2px solid #dce1ec', borderRadius: 14, width: 160, height: 160, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 18px rgba(13,31,60,0.09)', marginBottom: '0.75rem', animation: 'logoBreath 2.8s ease-in-out infinite' }}>
+          <div className="ob-load-logo" style={{ background: '#fff', border: '2px solid #d8e6e4', borderRadius: 14, width: 160, height: 160, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 18px rgba(15,107,107,0.09)', marginBottom: '0.75rem', animation: 'logoBreath 2.8s ease-in-out infinite' }}>
             <img src="/home/logo.webp" alt="Arrange Marriage" style={{ maxWidth: '144px', maxHeight: '144px', width: 'auto', height: 'auto', objectFit: 'contain', display: 'block' }} />
           </div>
-          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', color: '#545a6e' }}>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', color: '#536262' }}>
             Preparing your profile
             {[0, 1, 2].map(i => (
               <span key={i} className="ob-load-dot" style={{ animation: `dotFade 1.4s ease-in-out ${i * 0.25}s infinite` }}>.</span>
@@ -514,20 +514,20 @@ function OnboardingPage() {
   }
 
   return (
-    <div className="ob-page" style={{ minHeight: '100dvh', background: '#f2f5fa', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0.75rem 0.75rem' }}>
+    <div className="ob-page" style={{ minHeight: '100dvh', background: '#f1f7f6', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0.75rem 0.75rem' }}>
       <style>{`
         .ob-page { box-sizing: border-box; overflow-x: hidden; }
-        .ob-logo-wrap { background: #fff; border: 2px solid #dce1ec; border-radius: 14px; width: 190px; height: 190px; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 2px 18px rgba(13,31,60,0.09); margin-bottom: 1.25rem; }
+        .ob-logo-wrap { background: #fff; border: 2px solid #d8e6e4; border-radius: 14px; width: 190px; height: 190px; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 2px 18px rgba(15,107,107,0.09); margin-bottom: 1.25rem; }
         .ob-logo { max-width: 174px; max-height: 174px; width: auto; height: auto; object-fit: contain; display: block; }
         .ob-progress { width: 100%; max-width: 720px; margin-bottom: 1rem; }
         .ob-topnav { width: 100%; max-width: 720px; display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem; margin-bottom: 0.85rem; flex-wrap: wrap; }
-        .ob-topnav a, .ob-topnav button { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; line-height: 1; font-family: var(--font-text), sans-serif; font-size:0.8125rem; font-weight: 600; letter-spacing:0; text-transform: none; text-decoration: none; padding: 0.5rem 0.85rem; min-height: 36px; border-radius: 4px; cursor: pointer; border: 1px solid #dce1ec; background: transparent; color: #545a6e; }
-        .ob-topnav button { color: #17264d; }
-        .ob-card { width: 100%; max-width: 720px; background: #fff; border-radius: 10px; box-shadow: 0 16px 60px rgba(13,31,60,0.12); border: 1px solid #dce1ec; overflow: hidden; }
+        .ob-topnav a, .ob-topnav button { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; line-height: 1; font-family: var(--font-text), sans-serif; font-size:0.8125rem; font-weight: 600; letter-spacing:0; text-transform: none; text-decoration: none; padding: 0.5rem 0.85rem; min-height: 36px; border-radius: 4px; cursor: pointer; border: 1px solid #d8e6e4; background: transparent; color: #536262; }
+        .ob-topnav button { color: #0f6b6b; }
+        .ob-card { width: 100%; max-width: 720px; background: #fff; border-radius: 10px; box-shadow: 0 16px 60px rgba(15,107,107,0.12); border: 1px solid #d8e6e4; overflow: hidden; }
         .ob-card-inner { padding: 2.5rem 2.5rem 1.5rem; }
-        .ob-nav { padding: 1.25rem 2.5rem 2rem; display: flex; gap: 0.75rem; border-top: 1px solid #dce1ec; align-items: center; flex-wrap: wrap; }
-        .ob-btn-back { padding: 0.85rem 1.5rem; min-height: 48px; background: transparent; border: 1px solid #dce1ec; color: #545a6e; font-family: var(--font-text), sans-serif; font-size: 0.85rem; font-weight: 600; letter-spacing:0; text-transform: none; cursor: pointer; border-radius: 4px; white-space: nowrap; transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease; }
-        .ob-btn-back:hover { border-color: #1b3a6b; color: #17264d; transform: translateY(-1px); }
+        .ob-nav { padding: 1.25rem 2.5rem 2rem; display: flex; gap: 0.75rem; border-top: 1px solid #d8e6e4; align-items: center; flex-wrap: wrap; }
+        .ob-btn-back { padding: 0.85rem 1.5rem; min-height: 48px; background: transparent; border: 1px solid #d8e6e4; color: #536262; font-family: var(--font-text), sans-serif; font-size: 0.85rem; font-weight: 600; letter-spacing:0; text-transform: none; cursor: pointer; border-radius: 4px; white-space: nowrap; transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease; }
+        .ob-btn-back:hover { border-color: #0f6b6b; color: #0f6b6b; transform: translateY(-1px); }
         .ob-btn-next { padding: 0.85rem 2.25rem; min-height: 48px; border: none; font-family: var(--font-text), sans-serif; font-size: 0.85rem; font-weight: 600; letter-spacing:0; text-transform: none; border-radius: 4px; transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease; white-space: nowrap; }
         .ob-btn-next:hover { box-shadow: 0 4px 18px rgba(139,105,20,0.3); transform: translateY(-1px); }
         @media (prefers-reduced-motion: reduce) {
@@ -578,16 +578,16 @@ function OnboardingPage() {
           <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.85rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f' }}>
             Step {step + 1} of {STEPS.length}
           </span>
-          <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.9rem', color: '#545a6e' }}>
+          <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.9rem', color: '#536262' }}>
             {STEPS[step]} <span style={{ opacity: 0.7 }}>·  ~{STEP_TIMES[step]} min</span>
           </span>
         </div>
-        <div style={{ height: '3px', background: '#f2f5fa', borderRadius: '2px' }}>
+        <div style={{ height: '3px', background: '#f1f7f6', borderRadius: '2px' }}>
           <div style={{ height: '100%', background: c.gold, borderRadius: '2px', width: `${progress}%`, transition: 'width 0.5s ease' }} />
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '0.4rem' }}>
           {STEPS.map((_, i) => (
-            <div key={i} style={{ width: '6px', height: '6px', borderRadius: '50%', background: i <= step ? c.gold : '#f2f5fa', transition: 'background 0.3s' }} />
+            <div key={i} style={{ width: '6px', height: '6px', borderRadius: '50%', background: i <= step ? c.gold : '#f1f7f6', transition: 'background 0.3s' }} />
           ))}
         </div>
       </div>
@@ -627,12 +627,12 @@ function OnboardingPage() {
           </MotionConfig>
 
           {error && (
-            <div style={{ marginTop: '1rem', background: 'rgba(158,42,43,0.07)', border: '1px solid #dce1ec', borderRadius: '4px', padding: '0.65rem 0.9rem', color: '#b3261e', fontSize: '0.9rem', fontFamily: 'var(--font-text), sans-serif', textAlign: 'center' }}>
+            <div style={{ marginTop: '1rem', background: 'rgba(158,42,43,0.07)', border: '1px solid #d8e6e4', borderRadius: '4px', padding: '0.65rem 0.9rem', color: '#b3261e', fontSize: '0.9rem', fontFamily: 'var(--font-text), sans-serif', textAlign: 'center' }}>
               {error}
             </div>
           )}
           {savedMsg && (
-            <div style={{ marginTop: '1rem', background: '#f2f5fa', border: '1px solid #dce1ec', borderRadius: '4px', padding: '0.65rem 0.9rem', color: '#17264d', fontSize: '0.9rem', fontFamily: 'var(--font-text), sans-serif', textAlign: 'center' }}>
+            <div style={{ marginTop: '1rem', background: '#f1f7f6', border: '1px solid #d8e6e4', borderRadius: '4px', padding: '0.65rem 0.9rem', color: '#0f6b6b', fontSize: '0.9rem', fontFamily: 'var(--font-text), sans-serif', textAlign: 'center' }}>
               ✓ {savedMsg}
             </div>
           )}
@@ -647,22 +647,22 @@ function OnboardingPage() {
               </button>
             )}
             <button onClick={saveProgress} disabled={saving} className="ob-btn-back"
-              style={{ color: '#17264d', borderColor: '#dce1ec' }}>
+              style={{ color: '#0f6b6b', borderColor: '#d8e6e4' }}>
               {saving ? '…' : 'Save'}
             </button>
             {autoSaveStatus === 'saving' && (
-              <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', letterSpacing: '0' }}>
+              <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#536262', letterSpacing: '0' }}>
                 Saving…
               </span>
             )}
             {autoSaveStatus === 'saved' && (
-              <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#17264d', letterSpacing: '0' }}>
+              <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#0f6b6b', letterSpacing: '0' }}>
                 ✓ Auto-saved
               </span>
             )}
           </div>
           <button onClick={handleNext} disabled={saving} className="ob-btn-next"
-            style={{ background: saving ? '#6b7391' : '#17264d', color: '#fff', cursor: saving ? 'default' : 'pointer' }}>
+            style={{ background: saving ? '#5f8f8f' : '#0f6b6b', color: '#fff', cursor: saving ? 'default' : 'pointer' }}>
             {saving ? 'Saving…' : step === 6 ? (isEdit ? 'Save Changes ✓' : 'Complete Profile ✓') : 'Continue →'}
           </button>
         </div>
@@ -671,15 +671,15 @@ function OnboardingPage() {
       {/* Save & Exit */}
       <div style={{ marginTop: '1.25rem', textAlign: 'center' }}>
         <button onClick={saveAndExit} disabled={saving}
-          style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#545a6e', background: '#fff', border: '2px solid #dce1ec', borderRadius: '6px', padding: '0.7rem 2rem', cursor: saving ? 'default' : 'pointer', transition: 'all 0.2s', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' }}>
+          style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#536262', background: '#fff', border: '2px solid #d8e6e4', borderRadius: '6px', padding: '0.7rem 2rem', cursor: saving ? 'default' : 'pointer', transition: 'all 0.2s', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' }}>
           Save &amp; Exit
         </button>
-        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontWeight: 600, fontSize: '0.8125rem', color: '#545a6e', margin: '0.55rem 0 0', lineHeight: 1.6, letterSpacing: '0' }}>
+        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontWeight: 600, fontSize: '0.8125rem', color: '#536262', margin: '0.55rem 0 0', lineHeight: 1.6, letterSpacing: '0' }}>
           You can save your progress and come back anytime —<br />
           everything entered so far will be saved.
         </p>
       </div>
-      <p style={{ marginTop: '0.75rem', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', color: '#545a6e', textAlign: 'center' }}>
+      <p style={{ marginTop: '0.75rem', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', color: '#536262', textAlign: 'center' }}>
         Your data is encrypted and private
       </p>
     </div>

@@ -1,8 +1,8 @@
 import React from 'react'
 
-const c = { navy: '#0d1f3c', gold: '#8b6914', sepia: '#5a6e82', textMid: '#2c4a6e' }
-const labelStyle = { display: 'block', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600 as const, letterSpacing: '0', textTransform: 'none', color: '#545a6e', marginBottom: '0.3rem' }
-const inpStyle = { width: '100%', padding: '0.75rem 0.9rem', minHeight: '44px', border: '1px solid #dce1ec', background: '#f2f5fa', color: '#17264d', fontSize: '1rem', fontFamily: 'var(--font-text), sans-serif', outline: 'none', borderRadius: '4px', boxSizing: 'border-box' as const, transition: 'border-color 0.2s', appearance: 'auto' as const }
+const c = { navy: '#0f6b6b', gold: '#8b6914', sepia: '#5a6e82', textMid: '#2c4a6e' }
+const labelStyle = { display: 'block', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600 as const, letterSpacing: '0', textTransform: 'none', color: '#536262', marginBottom: '0.3rem' }
+const inpStyle = { width: '100%', padding: '0.75rem 0.9rem', minHeight: '44px', border: '1px solid #d8e6e4', background: '#f1f7f6', color: '#0f6b6b', fontSize: '1rem', fontFamily: 'var(--font-text), sans-serif', outline: 'none', borderRadius: '4px', boxSizing: 'border-box' as const, transition: 'border-color 0.2s', appearance: 'auto' as const }
 
 const OPTS = ['No', 'Yes', 'Sometimes', 'Never']
 
@@ -11,14 +11,14 @@ interface Props {
   onChange: (key: string, value: string) => void
 }
 
-const focus = (e: React.FocusEvent<HTMLSelectElement>) => (e.target.style.borderColor = '#1b3a6b')
-const blur  = (e: React.FocusEvent<HTMLSelectElement>) => (e.target.style.borderColor = 'rgba(13,31,60,0.18)')
+const focus = (e: React.FocusEvent<HTMLSelectElement>) => (e.target.style.borderColor = '#0f6b6b')
+const blur  = (e: React.FocusEvent<HTMLSelectElement>) => (e.target.style.borderColor = 'rgba(15,107,107,0.18)')
 
 function Habit({ lbl, desc, k, val, onChange }: { lbl: string; desc: string; k: string; val: string; onChange: (k: string, v: string) => void }) {
   return (
     <div>
       <label style={labelStyle}>{lbl}</label>
-      <p className="habit-desc" style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '0.9rem', color: '#545a6e', margin: '0 0 0.4rem', lineHeight: 1.4 }}>{desc}</p>
+      <p className="habit-desc" style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '0.9rem', color: '#536262', margin: '0 0 0.4rem', lineHeight: 1.4 }}>{desc}</p>
       <select value={val} onChange={e => onChange(k, e.target.value)} style={inpStyle} onFocus={focus} onBlur={blur}>
         <option value="">Select an answer</option>
         {OPTS.map(o => <option key={o} value={o}>{o}</option>)}
@@ -34,13 +34,13 @@ export default function HabitsStep({ data, onChange }: Props) {
         .habit-desc { min-height: 2.6rem; }
         @media (max-width: 640px) { .habit-desc { min-height: 0; } }
       `}</style>
-      <h2 className="ob-step-h2" style={{ color: '#17264d', margin: '0 0 0.25rem' }}>Lifestyle & Habits</h2>
-      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#545a6e', margin: '0 0 1rem' }}>
+      <h2 className="ob-step-h2" style={{ color: '#0f6b6b', margin: '0 0 0.25rem' }}>Lifestyle & Habits</h2>
+      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#536262', margin: '0 0 1rem' }}>
         Shared values make for stronger partnerships
       </p>
       <div style={{ height: '1px', background: `linear-gradient(to right, ${c.gold}, transparent)`, marginBottom: '1.25rem' }} />
 
-      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', margin: '0 0 1.25rem', lineHeight: 1.6, letterSpacing: '0' }}>
+      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#536262', margin: '0 0 1.25rem', lineHeight: 1.6, letterSpacing: '0' }}>
         Your answers are visible to potential matches. Honest answers lead to better compatibility — and a better match.
       </p>
 

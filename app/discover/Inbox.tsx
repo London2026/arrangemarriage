@@ -26,7 +26,7 @@ export interface InboxItem {
   meeting: MeetingInfo | null
 }
 
-const c = { navy: '#0d1f3c', navyMid: '#1e3358', goldLight: '#c9a84c', ivory: '#f5f0e6', ivoryDim: '#bdb5a6', border: '#dce1ec' }
+const c = { navy: '#0f6b6b', navyMid: '#0f6b6b', goldLight: '#c9a84c', ivory: '#f5f0e6', ivoryDim: '#bdb5a6', border: '#d8e6e4' }
 
 function formatTimestamp(iso: string) {
   return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
@@ -59,11 +59,11 @@ export default function Inbox({ items }: { items: InboxItem[] }) {
     <>
       <button
         onClick={() => setOpen(true)}
-        style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.4rem 0.9rem', background: 'transparent', border: `1px solid ${c.border}`, color: '#1d2236', fontFamily: 'var(--font-display), serif', fontSize: '1.1rem', fontWeight: 600, borderRadius: '8px', cursor: 'pointer', flexShrink: 0 }}
+        style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.4rem 0.9rem', background: 'transparent', border: `1px solid ${c.border}`, color: '#1f2929', fontFamily: 'var(--font-display), serif', fontSize: '1.1rem', fontWeight: 600, borderRadius: '8px', cursor: 'pointer', flexShrink: 0 }}
       >
         Inbox
         {unreadCount > 0 && (
-          <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minWidth: '20px', height: '20px', padding: '0 0.35rem', borderRadius: '999px', background: '#17264d', color: '#fff', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 800 }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minWidth: '20px', height: '20px', padding: '0 0.35rem', borderRadius: '999px', background: '#0f6b6b', color: '#fff', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 800 }}>
             {unreadCount}
           </span>
         )}
@@ -72,17 +72,17 @@ export default function Inbox({ items }: { items: InboxItem[] }) {
       {open && (
         <div
           onClick={closeInbox}
-          style={{ position: 'fixed', inset: 0, zIndex: 200, background: 'rgba(14,26,58,0.6)', display: 'flex', alignItems: 'flex-start', justifyContent: 'center', padding: '3rem 1rem 2rem', overflowY: 'auto' }}
+          style={{ position: 'fixed', inset: 0, zIndex: 200, background: 'rgba(15,107,107,0.6)', display: 'flex', alignItems: 'flex-start', justifyContent: 'center', padding: '3rem 1rem 2rem', overflowY: 'auto' }}
         >
           <div
             onClick={(e) => e.stopPropagation()}
             style={{ width: '100%', maxWidth: '720px', background: '#fff', border: `1px solid ${c.border}`, borderRadius: '14px', boxShadow: '0 16px 48px rgba(0,0,0,0.6)', overflow: 'hidden' }}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '1.1rem 1.5rem', borderBottom: `1px solid ${c.border}` }}>
-              <p style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.5rem', fontWeight: 600, color: '#1d2236', margin: 0 }}>
+              <p style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.5rem', fontWeight: 600, color: '#1f2929', margin: 0 }}>
                 Inbox
               </p>
-              <button onClick={closeInbox} aria-label="Close" style={{ background: 'none', border: 'none', color: '#545a6e', fontSize: '1.5rem', lineHeight: 1, cursor: 'pointer' }}>×</button>
+              <button onClick={closeInbox} aria-label="Close" style={{ background: 'none', border: 'none', color: '#536262', fontSize: '1.5rem', lineHeight: 1, cursor: 'pointer' }}>×</button>
             </div>
             <div style={{ maxHeight: '82vh', overflowY: 'auto', padding: '1rem' }}>
               {list.map((item) => (
@@ -106,7 +106,7 @@ function StarRating({ meetingId, alreadyRated }: { meetingId: string; alreadyRat
 
   if (rated) {
     return (
-      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#545a6e', margin: '0.75rem 0 0', textAlign: 'center' }}>
+      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#536262', margin: '0.75rem 0 0', textAlign: 'center' }}>
         {'★'.repeat(saved || 5)} Thank you for your feedback.
       </p>
     )
@@ -126,7 +126,7 @@ function StarRating({ meetingId, alreadyRated }: { meetingId: string; alreadyRat
 
   return (
     <div style={{ marginTop: '0.75rem' }}>
-      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', textTransform: 'none', color: '#545a6e', margin: '0 0 0.5rem', textAlign: 'center' }}>
+      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', textTransform: 'none', color: '#536262', margin: '0 0 0.5rem', textAlign: 'center' }}>
         How did the meeting go?
       </p>
       <div style={{ display: 'flex', justifyContent: 'center', gap: '0.35rem', marginBottom: selected ? '0.75rem' : 0 }}>
@@ -137,7 +137,7 @@ function StarRating({ meetingId, alreadyRated }: { meetingId: string; alreadyRat
             onMouseEnter={() => setHovered(star)}
             onMouseLeave={() => setHovered(0)}
             disabled={saving}
-            style={{ background: 'none', border: 'none', cursor: saving ? 'default' : 'pointer', padding: '0.1rem', fontSize: '1.6rem', lineHeight: 1, color: star <= (hovered || selected) ? '#7d590f' : '#545a6e', transition: 'color 0.1s' }}
+            style={{ background: 'none', border: 'none', cursor: saving ? 'default' : 'pointer', padding: '0.1rem', fontSize: '1.6rem', lineHeight: 1, color: star <= (hovered || selected) ? '#7d590f' : '#536262', transition: 'color 0.1s' }}
           >
             ★
           </button>
@@ -150,12 +150,12 @@ function StarRating({ meetingId, alreadyRated }: { meetingId: string; alreadyRat
             onChange={e => setNote(e.target.value)}
             placeholder="Add a note (optional)…"
             rows={2}
-            style={{ width: '100%', padding: '0.55rem 0.75rem', background: '#f2f5fa', border: '1px solid #dce1ec', color: '#1d2236', fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', borderRadius: '6px', outline: 'none', resize: 'vertical', boxSizing: 'border-box' }}
+            style={{ width: '100%', padding: '0.55rem 0.75rem', background: '#f1f7f6', border: '1px solid #d8e6e4', color: '#1f2929', fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', borderRadius: '6px', outline: 'none', resize: 'vertical', boxSizing: 'border-box' }}
           />
           <button
             onClick={handleSubmit}
             disabled={saving}
-            style={{ alignSelf: 'center', padding: '0.55rem 1.5rem', background: '#17264d', color: '#fff', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', border: 'none', borderRadius: '6px', cursor: saving ? 'default' : 'pointer', opacity: saving ? 0.7 : 1 }}
+            style={{ alignSelf: 'center', padding: '0.55rem 1.5rem', background: '#0f6b6b', color: '#fff', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', border: 'none', borderRadius: '6px', cursor: saving ? 'default' : 'pointer', opacity: saving ? 0.7 : 1 }}
           >
             {saving ? 'Saving…' : 'Submit Feedback'}
           </button>
@@ -171,8 +171,8 @@ function CancelButton({ meetingId, onCancelled }: { meetingId: string; onCancell
 
   if (confirm) {
     return (
-      <div style={{ marginTop: '0.75rem', padding: '0.75rem', background: 'rgba(248,113,113,0.05)', border: '1px solid #dce1ec', borderRadius: '6px', textAlign: 'center' }}>
-        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', color: '#1d2236', margin: '0 0 0.6rem' }}>
+      <div style={{ marginTop: '0.75rem', padding: '0.75rem', background: 'rgba(248,113,113,0.05)', border: '1px solid #d8e6e4', borderRadius: '6px', textAlign: 'center' }}>
+        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', color: '#1f2929', margin: '0 0 0.6rem' }}>
           Are you sure you want to cancel this meeting?
         </p>
         <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center' }}>
@@ -183,12 +183,12 @@ function CancelButton({ meetingId, onCancelled }: { meetingId: string; onCancell
               finally { setCancelling(false) }
             }}
             disabled={cancelling}
-            style={{ padding: '0.5rem 1.25rem', background: 'rgba(248,113,113,0.15)', border: '1px solid #dce1ec', color: '#b3261e', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', borderRadius: '4px', cursor: cancelling ? 'default' : 'pointer', opacity: cancelling ? 0.7 : 1 }}>
+            style={{ padding: '0.5rem 1.25rem', background: 'rgba(248,113,113,0.15)', border: '1px solid #d8e6e4', color: '#b3261e', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', borderRadius: '4px', cursor: cancelling ? 'default' : 'pointer', opacity: cancelling ? 0.7 : 1 }}>
             {cancelling ? 'Cancelling…' : 'Yes, cancel'}
           </button>
           <button
             onClick={() => setConfirm(false)}
-            style={{ padding: '0.5rem 1.25rem', background: 'transparent', border: `1px solid ${c.border}`, color: '#545a6e', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', textTransform: 'none', borderRadius: '4px', cursor: 'pointer' }}>
+            style={{ padding: '0.5rem 1.25rem', background: 'transparent', border: `1px solid ${c.border}`, color: '#536262', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', textTransform: 'none', borderRadius: '4px', cursor: 'pointer' }}>
             Keep
           </button>
         </div>
@@ -240,23 +240,23 @@ function InboxRow({ item, onDismiss }: { item: InboxItem; onDismiss: (id: string
     return end < new Date()
   })()
 
-  const inputStyle: React.CSSProperties = { width: '100%', padding: '0.6rem 0.7rem', background: '#fff', border: `1px solid #dce1ec`, color: '#1d2236', fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', borderRadius: '4px', outline: 'none', boxSizing: 'border-box' }
-  const labelStyle: React.CSSProperties = { display: 'block', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', color: '#545a6e', marginBottom: '0.35rem' }
+  const inputStyle: React.CSSProperties = { width: '100%', padding: '0.6rem 0.7rem', background: '#fff', border: `1px solid #d8e6e4`, color: '#1f2929', fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', borderRadius: '4px', outline: 'none', boxSizing: 'border-box' }
+  const labelStyle: React.CSSProperties = { display: 'block', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', color: '#536262', marginBottom: '0.35rem' }
 
   return (
     <div style={{ position: 'relative', background: 'rgba(201,168,76,0.06)', border: `1px solid ${c.border}`, borderRadius: '10px', padding: '1.25rem 1.5rem', marginBottom: '0.75rem', opacity: item.read ? 0.6 : 1 }}>
       {!item.read && (
         <button onClick={() => onDismiss(item.id)} aria-label="Mark as read"
-          style={{ position: 'absolute', top: '0.75rem', right: '0.9rem', background: 'none', border: 'none', color: '#545a6e', fontSize: '1.3rem', lineHeight: 1, cursor: 'pointer' }}>×</button>
+          style={{ position: 'absolute', top: '0.75rem', right: '0.9rem', background: 'none', border: 'none', color: '#536262', fontSize: '1.3rem', lineHeight: 1, cursor: 'pointer' }}>×</button>
       )}
 
-      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#545a6e', margin: '0 0 0.6rem', letterSpacing: '0' }}>
+      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#536262', margin: '0 0 0.6rem', letterSpacing: '0' }}>
         {formatTimestamp(item.created_at)}
       </p>
 
       {meeting && item.type === 'video_meeting_request' ? (
         <div style={{ paddingRight: '1.25rem' }}>
-          <p style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.25rem', fontWeight: 600, color: '#1d2236', margin: '0 0 0.4rem' }}>
+          <p style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.25rem', fontWeight: 600, color: '#1f2929', margin: '0 0 0.4rem' }}>
             <span style={{ fontStyle: 'normal' }}>{maskName(meeting.other_name)}</span> requested a video meeting
           </p>
           {dateStr && (
@@ -265,12 +265,12 @@ function InboxRow({ item, onDismiss }: { item: InboxItem; onDismiss: (id: string
             </p>
           )}
           {meeting.family_member && (
-            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.95rem', color: '#1d2236', margin: '0 0 0.25rem', letterSpacing: '0' }}>
+            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.95rem', color: '#1f2929', margin: '0 0 0.25rem', letterSpacing: '0' }}>
               Joining: {meeting.family_member}
             </p>
           )}
           {meeting.message && (
-            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1.15rem', color: '#1d2236', margin: '0.5rem 0 0', lineHeight: 1.5 }}>
+            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1.15rem', color: '#1f2929', margin: '0.5rem 0 0', lineHeight: 1.5 }}>
               &ldquo;{meeting.message}&rdquo;
             </p>
           )}
@@ -288,11 +288,11 @@ function InboxRow({ item, onDismiss }: { item: InboxItem; onDismiss: (id: string
               </div>
               <div style={{ display: 'flex', gap: '0.6rem' }}>
                 <button onClick={handleAccept} disabled={!!loading}
-                  style={{ flex: 1, padding: '0.75rem', background: `#17264d`, color: '#fff', border: 'none', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', cursor: loading ? 'default' : 'pointer', borderRadius: '4px', opacity: loading ? 0.7 : 1 }}>
+                  style={{ flex: 1, padding: '0.75rem', background: `#0f6b6b`, color: '#fff', border: 'none', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', cursor: loading ? 'default' : 'pointer', borderRadius: '4px', opacity: loading ? 0.7 : 1 }}>
                   {loading === 'accept' ? 'Accepting…' : '✓ Accept'}
                 </button>
                 <button onClick={handleDecline} disabled={!!loading}
-                  style={{ flex: 1, padding: '0.75rem', background: 'transparent', border: '1px solid #dce1ec', color: '#b3261e', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', cursor: loading ? 'default' : 'pointer', borderRadius: '4px', opacity: loading ? 0.7 : 1 }}>
+                  style={{ flex: 1, padding: '0.75rem', background: 'transparent', border: '1px solid #d8e6e4', color: '#b3261e', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', cursor: loading ? 'default' : 'pointer', borderRadius: '4px', opacity: loading ? 0.7 : 1 }}>
                   {loading === 'decline' ? 'Declining…' : '✕ Decline'}
                 </button>
               </div>
@@ -302,7 +302,7 @@ function InboxRow({ item, onDismiss }: { item: InboxItem; onDismiss: (id: string
           {meeting.status === 'accepted' && (
             isConcluded ? (
               <>
-                <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1.05rem', color: '#545a6e', margin: '0.75rem 0 0', textAlign: 'center' }}>
+                <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1.05rem', color: '#536262', margin: '0.75rem 0 0', textAlign: 'center' }}>
                   This meeting has concluded.
                 </p>
                 <StarRating meetingId={meeting.id} alreadyRated={meeting.already_rated} />
@@ -311,10 +311,10 @@ function InboxRow({ item, onDismiss }: { item: InboxItem; onDismiss: (id: string
               <>
                 <div style={{ marginTop: '1rem' }}>
                   <a href={meetingUrl} target="_blank" rel="noopener noreferrer"
-                    style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', padding: '0.75rem', background: `#fff`, color: '#1d2236', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', textDecoration: 'none', borderRadius: '4px' }}>
+                    style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', padding: '0.75rem', background: `#fff`, color: '#1f2929', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', textDecoration: 'none', borderRadius: '4px' }}>
                     Join Video Meeting
                   </a>
-                  <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '0.9rem', color: '#545a6e', margin: '0.6rem 0 0', lineHeight: 1.6, textAlign: 'center' }}>
+                  <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '0.9rem', color: '#536262', margin: '0.6rem 0 0', lineHeight: 1.6, textAlign: 'center' }}>
                     You may share this link with family members who would like to join the call:
                     <br />
                     <span style={{ fontFamily: 'monospace', fontSize: '0.8125rem', color: '#7d590f', wordBreak: 'break-all', fontStyle: 'normal' }}>{meetingUrl}</span>
@@ -326,7 +326,7 @@ function InboxRow({ item, onDismiss }: { item: InboxItem; onDismiss: (id: string
           )}
 
           {meeting.status === 'cancelled' && (
-            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1.05rem', color: '#545a6e', margin: '0.6rem 0 0' }}>
+            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1.05rem', color: '#536262', margin: '0.6rem 0 0' }}>
               This meeting was cancelled. Your meeting slot has been returned.
             </p>
           )}
@@ -339,13 +339,13 @@ function InboxRow({ item, onDismiss }: { item: InboxItem; onDismiss: (id: string
         </div>
       ) : meeting && item.type === 'meeting_accepted' ? (
         <div style={{ paddingRight: '1.25rem' }}>
-          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.15rem', color: '#1d2236', lineHeight: 1.6, margin: '0 0 0.75rem' }}>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.15rem', color: '#1f2929', lineHeight: 1.6, margin: '0 0 0.75rem' }}>
             {item.message}
           </p>
           {meeting.status === 'accepted' && (
             isConcluded ? (
               <>
-                <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1.05rem', color: '#545a6e', margin: 0, textAlign: 'center' }}>
+                <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1.05rem', color: '#536262', margin: 0, textAlign: 'center' }}>
                   This meeting has concluded.
                 </p>
                 <StarRating meetingId={meeting.id} alreadyRated={meeting.already_rated} />
@@ -354,10 +354,10 @@ function InboxRow({ item, onDismiss }: { item: InboxItem; onDismiss: (id: string
               <>
                 <div>
                   <a href={meetingUrl} target="_blank" rel="noopener noreferrer"
-                    style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', padding: '0.75rem', background: `#fff`, color: '#1d2236', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', textDecoration: 'none', borderRadius: '4px' }}>
+                    style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', padding: '0.75rem', background: `#fff`, color: '#1f2929', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', textDecoration: 'none', borderRadius: '4px' }}>
                     Join Video Meeting
                   </a>
-                  <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '0.9rem', color: '#545a6e', margin: '0.6rem 0 0', lineHeight: 1.6, textAlign: 'center' }}>
+                  <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '0.9rem', color: '#536262', margin: '0.6rem 0 0', lineHeight: 1.6, textAlign: 'center' }}>
                     You may share this link with family members who would like to join the call:
                     <br />
                     <span style={{ fontFamily: 'monospace', fontSize: '0.8125rem', color: '#7d590f', wordBreak: 'break-all', fontStyle: 'normal' }}>{meetingUrl}</span>
@@ -368,13 +368,13 @@ function InboxRow({ item, onDismiss }: { item: InboxItem; onDismiss: (id: string
             )
           )}
           {meeting.status === 'cancelled' && (
-            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1.05rem', color: '#545a6e', margin: 0 }}>
+            <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1.05rem', color: '#536262', margin: 0 }}>
               This meeting was cancelled. Your meeting slot has been returned.
             </p>
           )}
         </div>
       ) : (
-        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.15rem', color: '#1d2236', lineHeight: 1.6, margin: 0, paddingRight: '1.25rem' }}>
+        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.15rem', color: '#1f2929', lineHeight: 1.6, margin: 0, paddingRight: '1.25rem' }}>
           {item.message}
         </p>
       )}

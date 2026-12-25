@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import WaterStage from '@/components/WaterStage'
 
 export const metadata: Metadata = {
   title: 'Create Your Profile',
@@ -11,5 +12,5 @@ export const metadata: Metadata = {
 }
 
 export default function SignupLayout({ children }: { children: React.ReactNode }) {
-  return children
+  return <WaterStage>{children}</WaterStage>
 }

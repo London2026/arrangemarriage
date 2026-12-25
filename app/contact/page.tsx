@@ -6,9 +6,9 @@ import Image from 'next/image'
 import Footer from '@/components/Footer'
 
 const c = {
-  cream: '#f2f5fa', navy: '#17264d', navyMid: '#22356a',
-  teal: '#17264d', gold: '#9A7020', goldLight: '#D4A835',
-  sepia: '#5A7870', border: '#dce1ec', rose: '#C47820',
+  cream: '#f1f7f6', navy: '#0f6b6b', navyMid: '#0a4f4f',
+  teal: '#0f6b6b', gold: '#9A7020', goldLight: '#D4A835',
+  sepia: '#5A7870', border: '#d8e6e4', rose: '#C47820',
 }
 
 export default function ContactPage() {
@@ -48,7 +48,7 @@ export default function ContactPage() {
   const inp = {
     width: '100%', padding: '0.85rem 1rem', minHeight: '44px',
     border: `1px solid ${c.border}`, borderRadius: '6px',
-    background: '#f2f5fa', color: '#17264d',
+    background: '#f1f7f6', color: '#0f6b6b',
     fontSize: '1rem', fontFamily: 'var(--font-text), sans-serif',
     outline: 'none', boxSizing: 'border-box' as const,
     transition: 'border-color 0.2s',
@@ -57,17 +57,17 @@ export default function ContactPage() {
   const lbl = {
     display: 'block', fontFamily: 'var(--font-text), sans-serif',
     fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0',
-    textTransform: 'none', color: '#17264d', marginBottom: '0.4rem',
+    textTransform: 'none', color: '#0f6b6b', marginBottom: '0.4rem',
   }
 
   if (success) {
     return (
-      <div style={{ minHeight: '100vh', background: '#f2f5fa', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '2rem 1rem', textAlign: 'center' }}>
-        <h1 style={{ fontFamily: 'var(--font-display), serif', fontSize: '2rem', color: '#17264d', margin: '0 0 0.75rem' }}>Message Received</h1>
-        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.15rem', color: '#545a6e', maxWidth: '420px', lineHeight: 1.75 }}>
-          Thank you for reaching out. We will get back to you at <strong style={{ color: '#17264d' }}>{form.email}</strong> within 24 hours.
+      <div style={{ minHeight: '100vh', background: '#f1f7f6', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '2rem 1rem', textAlign: 'center' }}>
+        <h1 style={{ fontFamily: 'var(--font-display), serif', fontSize: '2rem', color: '#0f6b6b', margin: '0 0 0.75rem' }}>Message Received</h1>
+        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.15rem', color: '#536262', maxWidth: '420px', lineHeight: 1.75 }}>
+          Thank you for reaching out. We will get back to you at <strong style={{ color: '#0f6b6b' }}>{form.email}</strong> within 24 hours.
         </p>
-        <Link href="/" style={{ marginTop: '2rem', display: 'inline-block', padding: '0.8rem 2.5rem', background: '#17264d', color: '#fff', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', borderRadius: '6px', textDecoration: 'none' }}>
+        <Link href="/" style={{ marginTop: '2rem', display: 'inline-block', padding: '0.8rem 2.5rem', background: '#0f6b6b', color: '#fff', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', borderRadius: '6px', textDecoration: 'none' }}>
           Back to Home
         </Link>
       </div>
@@ -75,7 +75,7 @@ export default function ContactPage() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: '#f2f5fa', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '5rem 1rem 3rem' }}>
+    <div style={{ minHeight: '100vh', background: '#f1f7f6', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '5rem 1rem 3rem' }}>
 
       {/* Logo */}
       <Link href="/" style={{ marginBottom: '2rem', display: 'block' }}>
@@ -83,12 +83,12 @@ export default function ContactPage() {
       </Link>
 
       {/* Card */}
-      <div style={{ width: '100%', maxWidth: '540px', background: '#fff', borderRadius: '12px', boxShadow: '0 16px 60px rgba(13,31,60,0.10)', border: `1px solid ${c.border}`, overflow: 'hidden' }}>
+      <div style={{ width: '100%', maxWidth: '540px', background: '#fff', borderRadius: '12px', boxShadow: '0 16px 60px rgba(15,107,107,0.10)', border: `1px solid ${c.border}`, overflow: 'hidden' }}>
 
         {/* Header */}
         <div style={{ background: '#fff', padding: '1.75rem 2rem', textAlign: 'center' }}>
           <h1 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.6rem', fontWeight: 600, color: '#7d590f', margin: '0 0 0.2rem' }}>Get in Touch</h1>
-          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', color: '#545a6e', fontStyle: 'normal', margin: 0 }}>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', color: '#536262', fontStyle: 'normal', margin: 0 }}>
             We typically respond within 24 hours
           </p>
         </div>
@@ -101,13 +101,13 @@ export default function ContactPage() {
               <label style={lbl}>Your Name *</label>
               <input value={form.name} onChange={e => set('name', e.target.value)} placeholder="Arjun Sharma" required style={inp}
                 onFocus={e => (e.target.style.borderColor = c.teal)}
-                onBlur={e => (e.target.style.borderColor = `rgba(23,38,77,0.15)`)} />
+                onBlur={e => (e.target.style.borderColor = `rgba(15,107,107,0.15)`)} />
             </div>
             <div>
               <label style={lbl}>Email Address *</label>
               <input type="email" value={form.email} onChange={e => set('email', e.target.value)} placeholder="you@example.com" required style={inp}
                 onFocus={e => (e.target.style.borderColor = c.teal)}
-                onBlur={e => (e.target.style.borderColor = `rgba(23,38,77,0.15)`)} />
+                onBlur={e => (e.target.style.borderColor = `rgba(15,107,107,0.15)`)} />
             </div>
           </div>
 
@@ -115,7 +115,7 @@ export default function ContactPage() {
             <label style={lbl}>Subject</label>
             <input value={form.subject} onChange={e => set('subject', e.target.value)} placeholder="How can we help?" style={inp}
               onFocus={e => (e.target.style.borderColor = c.teal)}
-              onBlur={e => (e.target.style.borderColor = `rgba(23,38,77,0.15)`)} />
+              onBlur={e => (e.target.style.borderColor = `rgba(15,107,107,0.15)`)} />
           </div>
 
           <div style={{ marginBottom: '1.5rem' }}>
@@ -123,29 +123,29 @@ export default function ContactPage() {
             <textarea value={form.message} onChange={e => set('message', e.target.value)} placeholder="Tell us how we can help you..." required rows={5}
               style={{ ...inp, resize: 'vertical', minHeight: '120px', fontFamily: 'var(--font-text), sans-serif' }}
               onFocus={e => (e.target.style.borderColor = c.teal)}
-              onBlur={e => (e.target.style.borderColor = `rgba(23,38,77,0.15)`)} />
+              onBlur={e => (e.target.style.borderColor = `rgba(15,107,107,0.15)`)} />
           </div>
 
           {error && (
-            <div style={{ background: 'rgba(196,120,32,0.08)', border: '1px solid #dce1ec', borderRadius: '6px', padding: '0.65rem 1rem', marginBottom: '1rem', color: '#b3261e', fontSize: '0.9rem', fontFamily: 'var(--font-text), sans-serif' }}>
+            <div style={{ background: 'rgba(196,120,32,0.08)', border: '1px solid #d8e6e4', borderRadius: '6px', padding: '0.65rem 1rem', marginBottom: '1rem', color: '#b3261e', fontSize: '0.9rem', fontFamily: 'var(--font-text), sans-serif' }}>
               {error}
             </div>
           )}
 
-          <button type="submit" disabled={loading} style={{ width: '100%', padding: '0.9rem', background: loading ? '#6b7391' : '#17264d', color: '#fff', border: 'none', borderRadius: '6px', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', cursor: loading ? 'default' : 'pointer', transition: 'background 0.2s' }}>
+          <button type="submit" disabled={loading} style={{ width: '100%', padding: '0.9rem', background: loading ? '#5f8f8f' : '#0f6b6b', color: '#fff', border: 'none', borderRadius: '6px', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', cursor: loading ? 'default' : 'pointer', transition: 'background 0.2s' }}>
             {loading ? 'Sending…' : 'Send Message →'}
           </button>
         </form>
       </div>
 
-      <p style={{ marginTop: '1.5rem', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', color: '#545a6e', textAlign: 'center' }}>
+      <p style={{ marginTop: '1.5rem', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', color: '#536262', textAlign: 'center' }}>
         Or email us directly at{' '}
-        <a href="mailto:hello@arrangemarriage.co.in" style={{ color: '#17264d' }}>hello@arrangemarriage.co.in</a>
+        <a href="mailto:hello@arrangemarriage.co.in" style={{ color: '#0f6b6b' }}>hello@arrangemarriage.co.in</a>
       </p>
 
       {/* Social media */}
       <div style={{ width: '100%', maxWidth: '540px', marginTop: '1.75rem' }}>
-        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#545a6e', textAlign: 'center', marginBottom: '0.75rem' }}>
+        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#536262', textAlign: 'center', marginBottom: '0.75rem' }}>
           Follow Us
         </p>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
@@ -155,15 +155,15 @@ export default function ContactPage() {
             { name: 'Facebook',  handle: 'Arrange Marriage',             href: 'https://www.facebook.com/share/1BbJWLsPok/?mibextid=wwXIfr' },
           ].map(s => (
             <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer"
-              style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.65rem 1rem', background: '#f2f5fa', border: `1px solid ${c.border}`, borderRadius: '8px', textDecoration: 'none' }}>
+              style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.65rem 1rem', background: '#f1f7f6', border: `1px solid ${c.border}`, borderRadius: '8px', textDecoration: 'none' }}>
               <div style={{ width: '32px', height: '32px', borderRadius: '6px', background: c.teal, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                 <span style={{ fontFamily: 'Arial,sans-serif', fontSize: '0.8125rem', fontWeight: 700, color: '#fff', letterSpacing: '0' }}>{s.name.slice(0, 2).toUpperCase()}</span>
               </div>
               <div>
-                <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#17264d', margin: '0 0 0.1rem' }}>{s.name}</p>
-                <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.9rem', color: '#545a6e', margin: 0 }}>{s.handle}</p>
+                <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#0f6b6b', margin: '0 0 0.1rem' }}>{s.name}</p>
+                <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.9rem', color: '#536262', margin: 0 }}>{s.handle}</p>
               </div>
-              <span style={{ marginLeft: 'auto', color: '#17264d', fontSize: '0.9rem', opacity: 0.5 }}>→</span>
+              <span style={{ marginLeft: 'auto', color: '#0f6b6b', fontSize: '0.9rem', opacity: 0.5 }}>→</span>
             </a>
           ))}
         </div>
