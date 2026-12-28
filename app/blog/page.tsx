@@ -24,39 +24,36 @@ export default function BlogIndexPage() {
   const posts = getSortedBlogPosts()
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#f1f7f6' }}>
+    <div style={{ minHeight: '100vh', backgroundColor: '#fff' }}>
       <style>{`
-        .blog-main { padding: 6.5rem 1.5rem 6rem; }
+        .blog-main { padding: 0 1.5rem 6rem; }
         .blog-h1 { font-size: 2.4rem; }
         @media (max-width: 600px) {
-          .blog-main { padding: 5.5rem 1rem 7rem; }
+          .blog-main { padding: 0 1rem 7rem; }
           .blog-h1 { font-size: 1.85rem; }
         }
       `}</style>
-      <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none', background: 'radial-gradient(ellipse 60% 40% at 50% 0%, rgba(201,168,76,0.05) 0%, transparent 70%)' }} />
-
       <Navigation />
 
       <main className="blog-main" style={{ maxWidth: '780px', margin: '0 auto' }}>
-        <div style={{ marginBottom: '2.5rem' }}>
-          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', margin: '0 0 0.6rem' }}>
+        <div className="am-band am-band--blog">
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#f7dc97', margin: '0 0 0.6rem' }}>
             From Arrange Marriage
           </p>
-          <h1 className="blog-h1" style={{ fontFamily: 'var(--font-display), serif', fontWeight: 600, color: '#1f2929', margin: '0 0 0.75rem' }}>
+          <h1 className="blog-h1" style={{ fontFamily: 'var(--font-display), serif', fontWeight: 600, color: '#fff', margin: '0 0 0.75rem' }}>
             The Blog
           </h1>
-          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1.2rem', color: '#536262', maxWidth: '54ch', lineHeight: 1.6 }}>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1.2rem', color: '#e4f3f1', maxWidth: '54ch', lineHeight: 1.6 }}>
             Notes on finding the right partner, staying safe, and getting the most out of Arrange Marriage.
           </p>
-          <div style={{ height: '1px', background: 'linear-gradient(to right, #c9a84c, transparent)', marginTop: '1.5rem' }} />
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-          {posts.map((post) => (
+          {posts.map((post, i) => (
             <Link key={post.slug} href={`/blog/${post.slug}`} style={{ textDecoration: 'none' }}>
-              <article style={{ background: '#fff', border: `1px solid ${c.border}`, borderRadius: '14px', padding: 'clamp(1.25rem, 4vw, 1.75rem)', transition: 'border-color 0.2s' }}>
+              <article className={`am-post am-post--${i % 3}`} style={{ borderRadius: '14px', padding: 'clamp(1.25rem, 4vw, 1.75rem)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '0.6rem' }}>
-                  <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', background: 'rgba(201,168,76,0.12)', border: `1px solid ${c.border}`, color: '#7d590f', borderRadius: '20px', padding: '0.2rem 0.7rem' }}>
+                  <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', background: 'var(--tag)', color: '#fff', borderRadius: '20px', padding: '0.2rem 0.7rem' }}>
                     {post.tag}
                   </span>
                   <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#536262', letterSpacing: '0' }}>
@@ -69,7 +66,7 @@ export default function BlogIndexPage() {
                 <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', color: '#536262', lineHeight: 1.6, margin: '0 0 0.75rem', overflowWrap: 'anywhere' }}>
                   {post.description}
                 </p>
-                <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f' }}>
+                <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: 'var(--tag)' }}>
                   Read more →
                 </span>
               </article>

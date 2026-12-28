@@ -1,0 +1,16 @@
+.backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.backdrop svg { position: absolute; opacity: .75; }
+.left { width: 520px; height: 520px; left: -270px; top: 30%; }
+.right { width: 600px; height: 600px; right: -300px; top: 48%; }
+.low { width: 380px; height: 380px; left: -150px; bottom: -200px; }
+
+.accent { position: absolute; right: -60px; top: 50%; width: 360px; height: 360px; margin-top: -180px; pointer-events: none; }
+.fill { width: 100%; height: 100%; }
+
+@media (max-width: 700px) {
+  .backdrop svg { opacity: .45; }
+  .left { width: 300px; height: 300px; left: -170px; }
+  .right { width: 340px; height: 340px; right: -190px; }
+  .low { display: none; }
+  .accent { width: 220px; height: 220px; margin-top: -110px; right: -90px; }
+}

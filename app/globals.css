@@ -30,6 +30,7 @@ html {
 }
 
 body {
+  margin: 0;
   overflow-x: hidden;
   color: #1f2929;
   background: #f1f7f6;
@@ -141,3 +142,29 @@ a:focus-visible, button:focus-visible { outline: 2px solid #c9962f; outline-offs
 .animate-heartBeat {
   animation: heartBeat 1s ease-in-out infinite;
 }
+/* Coloured page headers under a marigold toran, and the colour used inside those pages.
+   Still images only: the blog has no animation. */
+.am-band { --nav-h: 80px; margin: 0 calc(50% - 50vw) 1.75rem; padding: calc(var(--nav-h) + 96px) calc(50vw - 50%) 2rem; background: #9c1260 url(/home/toran.png) repeat-x 0 calc(var(--nav-h) - 1px) / 210px 74px; color: #fff; }
+.am-band h1 { color: #fff !important; }
+.am-band--blog { background-color: #0f6b6b; }
+.am-band--profile { background-color: #4b2a63; }
+.am-band button, .am-band .am-chip { background: #fff !important; }
+@media (max-width: 600px) { .am-band { --nav-h: 64px; padding-top: calc(var(--nav-h) + 84px); padding-bottom: 1.5rem; } }
+
+.am-own { position: relative; overflow: hidden; background: #0f6b6b; border-radius: 16px; padding: 1.25rem; margin-bottom: 1.75rem; }
+.am-own > div:not([aria-hidden]) { position: relative; }
+
+.am-post { transition: transform .2s; }
+a:hover > .am-post { transform: translateY(-3px); }
+.am-post--0 { background: #fcecf5; border: 1px solid #f3cadf; --tag: #9c1260; }
+.am-post--1 { background: #e4f3f1; border: 1px solid #bfdfdb; --tag: #0f6b6b; }
+.am-post--2 { background: #f1ebf8; border: 1px solid #d9c9ec; --tag: #4b2a63; }
+
+.am-head { display: inline-flex; align-items: center; margin: 0 0 1rem; padding: 0.3rem 0.95rem; border-radius: 999px; background: #4b2a63; color: #fff; font-family: var(--font-text), sans-serif; font-size: 0.875rem; font-weight: 700; }
+.am-section:nth-of-type(4n+1) { background: #faf7fd; }
+.am-section:nth-of-type(4n+2) { background: #fef5fa; }
+.am-section:nth-of-type(4n+2) .am-head { background: #9c1260; }
+.am-section:nth-of-type(4n+3) { background: #f2f9f8; }
+.am-section:nth-of-type(4n+3) .am-head { background: #0f6b6b; }
+.am-section:nth-of-type(4n) { background: #f4faf4; }
+.am-section:nth-of-type(4n) .am-head { background: #1b6e3c; }

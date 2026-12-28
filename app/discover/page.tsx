@@ -4,6 +4,7 @@ import BottomNav from '@/components/BottomNav'
 import { createClient } from '@/lib/supabase/server'
 import { getUsageStats } from '@/lib/usageStats'
 import ProfileCard, { type ProfileData } from './ProfileCard'
+import RangoliBackdrop from './Rangoli'
 import Inbox from './Inbox'
 import DiscoverClient from './DiscoverClient'
 import ReferralSection from '@/app/profile/ReferralSection'
@@ -286,33 +287,32 @@ export default async function DiscoverPage() {
   }))
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#f1f7f6' }}>
+    <div className="disc-page" style={{ minHeight: '100vh' }}>
       <style>{`
-        .disc-main { padding: 5.5rem 1.5rem 5rem; }
+        body:has(.disc-page) { background: #fff; }
+        .disc-main { padding: 0 1.5rem 5rem; }
         .disc-h1 { font-size: 2rem; }
         @media (max-width: 600px) {
-          .disc-main { padding: 5rem 0.75rem 7rem; }
+          .disc-main { padding: 0 0.75rem 7rem; }
           .disc-h1 { font-size: 1.5rem; }
         }
         @media (max-width: 400px) {
-          .disc-main { padding: 4.5rem 0.5rem 7rem; }
+          .disc-main { padding: 0 0.5rem 7rem; }
         }
       `}</style>
-      <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none', background: 'radial-gradient(ellipse 60% 40% at 50% 0%, rgba(201,168,76,0.05) 0%, transparent 70%)' }} />
-
+      <RangoliBackdrop />
       <Navigation />
 
       <main className="disc-main" style={{ maxWidth: '1100px', margin: '0 auto' }}>
 
         {/* Heading */}
-        <div style={{ marginBottom: '1.5rem' }}>
+        <div className="am-band">
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap', marginBottom: '0.5rem' }}>
             <h1 className="disc-h1" style={{ fontFamily: 'var(--font-display), serif', fontWeight: 600, color: '#1f2929', margin: 0 }}>
               Discover
             </h1>
             <Inbox items={inboxItems} />
           </div>
-          <div style={{ height: '1px', background: 'linear-gradient(to right, #c9a84c, transparent)' }} />
         </div>
 
         {/* Grid client — search, AI, cards */}

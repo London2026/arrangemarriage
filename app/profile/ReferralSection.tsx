@@ -22,7 +22,7 @@ export default function ReferralSection({ referralCode, referralCount, planBonus
     : null
 
   const wrapperStyle = variant === 'card'
-    ? { padding: 'clamp(1.1rem, 4vw, 1.5rem) clamp(1.2rem, 5vw, 1.75rem)', background: 'linear-gradient(135deg, rgba(201,168,76,0.05), transparent)', border: `1px solid ${c.border}`, borderRadius: '14px' }
+    ? { padding: 'clamp(1.1rem, 4vw, 1.5rem) clamp(1.2rem, 5vw, 1.75rem)', background: '#f1ebf8', border: '1px solid #d9c9ec', borderRadius: '14px' }
     : { padding: 'clamp(1rem, 4vw, 1.4rem) clamp(1rem, 5vw, 1.75rem)', borderTop: `1px solid ${c.borderSub}` }
 
   return (
@@ -37,11 +37,11 @@ export default function ReferralSection({ referralCode, referralCount, planBonus
           : <>Share your link. Every friend who subscribes earns you <strong style={{ color: '#1f2929' }}>one free month</strong> on your plan — no limit on how many you can earn.</>}
       </p>
 
-      <div style={{ background: 'rgba(201,168,76,0.06)', border: `1px solid ${c.border}`, borderRadius: 8, padding: '0.9rem 1rem', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+      <div style={{ background: '#fff', border: `1px solid ${c.border}`, borderRadius: 8, padding: '0.9rem 1rem', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
         <span style={{ fontFamily: '"Courier New", monospace', fontSize: '0.82rem', color: '#7d590f', flex: 1, wordBreak: 'break-all' }}>{referralUrl}</span>
         <button
           onClick={() => { navigator.clipboard.writeText(referralUrl) }}
-          style={{ background: 'rgba(201,168,76,0.15)', border: `1px solid ${c.border}`, borderRadius: 4, color: '#7d590f', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', padding: '0.4rem 0.9rem', cursor: 'pointer', flexShrink: 0 }}>
+          style={{ background: '#4b2a63', border: 'none', borderRadius: 4, color: '#fff', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', padding: '0.4rem 0.9rem', cursor: 'pointer', flexShrink: 0 }}>
           Copy Link
         </button>
       </div>

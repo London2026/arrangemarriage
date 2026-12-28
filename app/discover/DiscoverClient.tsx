@@ -1,5 +1,6 @@
 'use client'
 
+import { RangoliAccent } from './Rangoli'
 import { useState, useMemo, useEffect } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { AnimatePresence, MotionConfig, motion, animate } from 'framer-motion'
@@ -242,6 +243,10 @@ export default function DiscoverClient({
           .ai-btn { width: 100%; justify-content: center; padding: 0.95rem 1rem; }
         }
 
+        .ai-btn:not(:disabled) { animation: aiRing 2.4s ease-out infinite; }
+        @keyframes aiRing { 0% { box-shadow: 0 0 0 0 rgba(181,18,107,0.5); } 70%, 100% { box-shadow: 0 0 0 16px rgba(181,18,107,0); } }
+        @media (prefers-reduced-motion: reduce) { .ai-btn:not(:disabled) { animation: none; } }
+
         .disc-modal-overlay {
           position: fixed; inset: 0;
           background: rgba(15,107,107,0.6);
@@ -441,7 +446,7 @@ export default function DiscoverClient({
       <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.75rem' }}>
         <button onClick={handleAiMatch} disabled={aiLoading} className="ai-btn"
           style={{
-            background: aiLoading ? '#5f8f8f' : '#0f6b6b',
+            background: aiLoading ? '#c4719f' : '#b5126b',
             border: 'none', color: '#fff',
             fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8rem', fontWeight: 700,
             letterSpacing: '0', textTransform: 'none', borderRadius: '10px',
@@ -547,16 +552,16 @@ export default function DiscoverClient({
 
       {/* Your Profile preview */}
       {ownProfile && (
-        <div style={{ marginBottom: '1.5rem' }}>
+        <div className="am-own">
+          <RangoliAccent />
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.6rem' }}>
-            <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#1b6e3c', background: 'rgba(74,222,128,0.1)', border: '1px solid rgba(74,222,128,0.3)', borderRadius: '20px', padding: '0.25rem 0.75rem' }}>
+            <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#0a4f4f', background: '#f7dc97', borderRadius: '20px', padding: '0.25rem 0.75rem' }}>
               Your Profile — this is how others see you
             </span>
           </div>
           <div style={{ opacity: 1 }}>
             <CompactCard profile={ownProfile} onClick={() => setSelected(ownProfile)} isOwn />
           </div>
-          <div style={{ height: '1px', background: 'linear-gradient(to right, rgba(201,168,76,0.3), transparent)', margin: '1.25rem 0' }} />
         </div>
       )}
 
@@ -576,10 +581,10 @@ export default function DiscoverClient({
       )}
 
       {/* Profile count */}
-      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#536262', letterSpacing: '0', marginBottom: '1rem' }}>
+      <p style={{ display: 'inline-block', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.875rem', fontWeight: 700, color: '#fff', background: '#0f6b6b', borderRadius: '999px', padding: '0.25rem 0.9rem', marginBottom: '1rem' }}>
         {showViewedMe
           ? `${displayProfiles.length} ${displayProfiles.length === 1 ? 'person' : 'people'} viewed your photo`
-          : <>{displayProfiles.length} {displayProfiles.length === 1 ? 'profile' : 'profiles'}{(search || activeFilterCount > 0) ? ' found' : ''}{activeFilterCount > 0 && <span style={{ color: '#7d590f' }}> · {activeFilterCount} filter{activeFilterCount > 1 ? 's' : ''} active</span>}</>
+          : <>{displayProfiles.length} {displayProfiles.length === 1 ? 'profile' : 'profiles'}{(search || activeFilterCount > 0) ? ' found' : ''}{activeFilterCount > 0 && <span style={{ color: '#f7dc97' }}> · {activeFilterCount} filter{activeFilterCount > 1 ? 's' : ''} active</span>}</>
         }
       </p>
 
@@ -699,12 +704,12 @@ function CompactCard({ profile, onClick, isOwn, isSaved, isLiked, isMutual }: { 
         {/* Religion + Caste — clearly visible on separate line */}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.25rem', marginBottom: '0.3rem' }}>
           {profile.religion && (
-            <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', padding: '0.12rem 0.45rem', background: 'rgba(201,168,76,0.12)', border: `1px solid #d8e6e4`, color: '#7d590f', borderRadius: '20px' }}>
+            <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', padding: '0.12rem 0.45rem', background: '#f1ebf8', border: '1px solid #d9c9ec', color: '#4b2a63', borderRadius: '20px' }}>
               {profile.religion}
             </span>
           )}
           {profile.caste && (
-            <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', padding: '0.12rem 0.45rem', background: 'rgba(201,168,76,0.07)', border: `1px solid #d8e6e4`, color: '#7d590f', borderRadius: '20px' }}>
+            <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', padding: '0.12rem 0.45rem', background: '#e4f3f1', border: '1px solid #bfdfdb', color: '#0a4f4f', borderRadius: '20px' }}>
               {profile.caste}
             </span>
           )}

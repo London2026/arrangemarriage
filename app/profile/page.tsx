@@ -39,8 +39,8 @@ function splitChips(value: string): string[] {
 
 function SecHead({ icon, title }: { icon: string; title: string }) {
   return (
-    <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', margin: '0 0 1rem', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-      <span style={{ fontSize: '1rem' }}>{icon}</span>{title}
+    <p className="am-head">
+      {icon && <span style={{ marginRight: '0.45rem' }}>{icon}</span>}{title}
     </p>
   )
 }
@@ -57,7 +57,7 @@ function Row({ label, value }: { label: string; value: string | null | undefined
 
 function Section({ children }: { children: React.ReactNode }) {
   return (
-    <div style={{ padding: '1.4rem 1.75rem', borderTop: `1px solid ${c.borderSub}` }}>
+    <div className="am-section" style={{ padding: '1.4rem 1.75rem', borderTop: `1px solid ${c.borderSub}` }}>
       {children}
     </div>
   )
@@ -159,7 +159,7 @@ export default async function ProfilePage() {
   ].filter(f => f.value)
 
   return (
-    <div style={{ minHeight: '100vh', background: 'linear-gradient(160deg, #fff 0%, #f1f7f6 45%, #fff 100%)' }}>
+    <div style={{ minHeight: '100vh', background: '#fff' }}>
       <style>{`
         @keyframes petalFall {
           0%   { transform: translateY(-40px) translateX(0px) rotate(0deg); opacity: 0; }
@@ -168,13 +168,13 @@ export default async function ProfilePage() {
           100% { transform: translateY(105vh) translateX(var(--sway)) rotate(var(--spin)); opacity: 0; }
         }
         .petal { position:fixed; top:-40px; pointer-events:none; z-index:1; line-height:1; animation:petalFall var(--dur) var(--delay) infinite ease-in; will-change:transform; filter: drop-shadow(0 0 4px rgba(255,77,109,0.35)); }
-        .prof-main { max-width: 900px; margin: 0 auto; padding: 5.5rem 1.5rem 5rem; }
+        .prof-main { max-width: 900px; margin: 0 auto; padding: 0 1.5rem 5rem; }
         .prof-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 0.5rem; }
         .prof-h1 { font-size: 2rem; }
         .prof-personality-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
         .prof-revealed-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
         @media (max-width: 600px) {
-          .prof-main { padding: 5rem 0.75rem 7rem; }
+          .prof-main { padding: 0 0.75rem 7rem; }
           .prof-h1 { font-size: 1.5rem !important; }
           .prof-header { flex-direction: column; gap: 0.75rem; }
           .prof-personality-grid { grid-template-columns: 1fr; }
@@ -182,7 +182,7 @@ export default async function ProfilePage() {
         }
         @media (max-width: 400px) {
           .prof-revealed-grid { grid-template-columns: 1fr; }
-          .prof-main { padding: 4.5rem 0.5rem 7rem; }
+          .prof-main { padding: 0 0.5rem 7rem; }
           .prof-row-label { min-width: 130px !important; }
         }
         .prof-sub { padding: 1.5rem 1.75rem; }
@@ -216,41 +216,41 @@ export default async function ProfilePage() {
         ))}
       </div>
 
-      <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 0, background: 'radial-gradient(ellipse 70% 50% at 50% 0%, rgba(201,168,76,0.06) 0%, transparent 65%)' }} />
       <Navigation />
 
       <main className="prof-main">
 
         {/* Page header */}
+        <div className="am-band am-band--profile">
         <FadeDown>
         <div className="prof-header">
           <div>
-            <h1 className="prof-h1" style={{ fontFamily: 'var(--font-display), serif', fontWeight: 600, color: '#1f2929', margin: '0 0 0.5rem' }}>My Profile</h1>
+            <h1 className="prof-h1" style={{ fontFamily: 'var(--font-display), serif', fontWeight: 600, color: '#fff', margin: '0 0 0.5rem' }}>My Profile</h1>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.45rem 1rem', background: 'rgba(201,168,76,0.1)', border: '1px solid #d8e6e4', borderRadius: '8px' }}>
+              <div className="am-chip" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.45rem 1rem', background: 'rgba(201,168,76,0.1)', border: '1px solid #d8e6e4', borderRadius: '8px' }}>
                 <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#536262' }}>Profile ID</span>
                 <span style={{ fontFamily: '"Courier New", monospace', fontSize: '1.2rem', fontWeight: 900, color: '#7d590f', letterSpacing: '0' }}>AM-{user.id.slice(0, 8).toUpperCase()}</span>
               </div>
               {(!profile.plan || profile.plan === 'free') ? (
-                <Link href="/pricing" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 1rem', background: 'linear-gradient(135deg, rgba(232,200,118,0.18), rgba(201,168,76,0.12))', border: '1px solid #d8e6e4', borderRadius: '8px', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', textDecoration: 'none', whiteSpace: 'nowrap' }}>
+                <Link href="/pricing" className="am-chip" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 1rem', background: 'linear-gradient(135deg, rgba(232,200,118,0.18), rgba(201,168,76,0.12))', border: '1px solid #d8e6e4', borderRadius: '8px', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', textDecoration: 'none', whiteSpace: 'nowrap' }}>
                   Upgrade →
                 </Link>
               ) : (
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 1rem', background: profile.plan === 'standard' ? 'rgba(74,222,128,0.08)' : 'rgba(201,168,76,0.08)', border: `1px solid ${profile.plan === 'standard' ? 'rgba(74,222,128,0.3)' : '#d8e6e4'}`, borderRadius: '8px', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: profile.plan === 'standard' ? '#1b6e3c' : '#7d590f' }}>
+                <span className="am-chip" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 1rem', background: profile.plan === 'standard' ? 'rgba(74,222,128,0.08)' : 'rgba(201,168,76,0.08)', border: `1px solid ${profile.plan === 'standard' ? 'rgba(74,222,128,0.3)' : '#d8e6e4'}`, borderRadius: '8px', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: profile.plan === 'standard' ? '#1b6e3c' : '#7d590f' }}>
                   {profile.plan === 'standard' ? 'Standard Plan' : 'Starter Plan'}
                 </span>
               )}
             </div>
           </div>
-          <Link href="/onboarding?edit=true" style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', color: '#7d590f', textDecoration: 'none', padding: '0.55rem 1.1rem', border: `1px solid #d8e6e4`, borderRadius: '6px', whiteSpace: 'nowrap' }}>
+          <Link href="/onboarding?edit=true" className="am-chip" style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', color: '#7d590f', textDecoration: 'none', padding: '0.55rem 1.1rem', border: `1px solid #d8e6e4`, borderRadius: '6px', whiteSpace: 'nowrap' }}>
             Edit Profile
           </Link>
         </div>
-        <div style={{ height: '1px', background: `linear-gradient(to right, ${c.goldLight}, transparent)`, marginBottom: '1.75rem' }} />
         </FadeDown>
+        </div>
 
         {/* ── Main profile card ── */}
-        <div className="prof-card-enter" style={{ background: '#f1f7f6', border: `1px solid ${c.border}`, borderRadius: '14px', overflow: 'hidden', marginBottom: '2.5rem', boxShadow: '0 8px 40px rgba(0,0,0,0.4)' }}>
+        <div className="prof-card-enter" style={{ background: '#fff', border: `1px solid ${c.border}`, borderRadius: '14px', overflow: 'hidden', marginBottom: '2.5rem', boxShadow: '0 8px 30px rgba(75,42,99,0.14)' }}>
 
           {/* Header */}
           <div style={{ padding: '1.75rem 1.75rem 1.4rem', borderBottom: `1px solid ${c.borderSub}` }}>
@@ -269,7 +269,7 @@ export default async function ProfilePage() {
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
               {[profile.religion, profile.caste, profile.mother_tongue].filter(Boolean).map(tag => (
-                <span key={tag} style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.85rem', fontWeight: 600, letterSpacing: '0', padding: '0.35rem 0.9rem', background: 'rgba(201,168,76,0.1)', border: `1px solid #d8e6e4`, borderRadius: '20px', color: '#7d590f' }}>{tag}</span>
+                <span key={tag} style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.85rem', fontWeight: 600, letterSpacing: '0', padding: '0.35rem 0.9rem', background: '#fcecf5', border: '1px solid #f3cadf', borderRadius: '20px', color: '#9c1260' }}>{tag}</span>
               ))}
             </div>
           </div>
@@ -527,7 +527,7 @@ function SubscriptionSection({ plan, nextBillingDate, planBonusUntil, hasSubscri
       ]
 
   return (
-    <div className="prof-sub" style={{ background: '#f1f7f6', border: `1px solid #d8e6e4`, borderRadius: '12px', marginBottom: '1.5rem' }}>
+    <div className="prof-sub" style={{ background: '#e4f3f1', border: `1px solid #d8e6e4`, borderRadius: '12px', marginBottom: '1.5rem' }}>
       <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', margin: '0 0 1.25rem', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
         Subscription
       </p>

@@ -172,7 +172,7 @@ export default function Navigation() {
               <button onClick={() => setOpen(o => !o)}
                 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(201,168,76,0.08)', border: `1px solid ${c.border}`, borderRadius: '24px', padding: '0.3rem 0.75rem 0.3rem 0.3rem', cursor: 'pointer', transition: 'background 0.2s', minHeight: '44px' }}>
                 {/* Avatar */}
-                <div style={{ width: '30px', height: '30px', borderRadius: '50%', background: '#f1f7f6', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-display), serif', fontSize: '0.8125rem', fontWeight: 700, color: '#7d590f', flexShrink: 0 }}>
+                <div style={{ width: '30px', height: '30px', borderRadius: '50%', background: '#9c1260', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-display), serif', fontSize: '0.8125rem', fontWeight: 700, color: '#fff', flexShrink: 0 }}>
                   {initials}
                 </div>
                 <span style={{ fontFamily: 'var(--font-display), serif', fontStyle: 'normal', fontSize: '0.9rem', color: '#1f2929' }}>
@@ -186,9 +186,9 @@ export default function Navigation() {
                 <div style={{ position: 'absolute', top: 'calc(100% + 8px)', right: 0, width: 'min(310px, calc(100vw - 1.5rem))', maxHeight: 'calc(100dvh - 90px)', background: '#fff', border: `1px solid ${c.border}`, borderRadius: '12px', boxShadow: '0 16px 48px rgba(0,0,0,0.6)', overflowY: 'auto', overflowX: 'hidden', zIndex: 200 }}>
 
                   {/* Profile header */}
-                  <div style={{ padding: '1.25rem 1.4rem', borderBottom: `1px solid ${c.border}`, background: '#fff' }}>
-                    <p style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.2rem', fontWeight: 600, color: '#1f2929', margin: '0 0 0.35rem' }}>{user.name}</p>
-                    <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', padding: '0.22rem 0.7rem', background: 'rgba(201,168,76,0.12)', border: `1px solid #d8e6e4`, color: '#7d590f', borderRadius: '20px' }}>
+                  <div style={{ padding: '1.25rem 1.4rem', background: '#4b2a63' }}>
+                    <p style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.2rem', fontWeight: 600, color: '#fff', margin: '0 0 0.35rem' }}>{user.name}</p>
+                    <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', padding: '0.22rem 0.7rem', background: '#f7dc97', color: '#4b2a63', borderRadius: '20px' }}>
                       {planLabel} Plan
                     </span>
                   </div>
@@ -196,7 +196,7 @@ export default function Navigation() {
                   {/* Plan usage — likes, photo reveals, meetings, trial countdown */}
                   {user.usage && (
                     <div style={{ padding: '1rem 1.4rem', borderBottom: `1px solid ${c.border}` }}>
-                      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', margin: '0 0 0.75rem' }}>Plan Usage</p>
+                      <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#9c1260', margin: '0 0 0.75rem' }}>Plan Usage</p>
 
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
                         <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', color: '#536262' }}>
@@ -255,33 +255,33 @@ export default function Navigation() {
 
                   {/* Meeting stats */}
                   <div style={{ padding: '1rem 1.4rem', borderBottom: `1px solid ${c.border}` }}>
-                    <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', margin: '0 0 0.75rem' }}>Meeting Activity</p>
+                    <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#9c1260', margin: '0 0 0.75rem' }}>Meeting Activity</p>
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem' }}>
                     {[
-                      { label: 'Requests Sent',         value: user.stats.requested, color: '#0f6b6b' },
-                      { label: 'Accepted',              value: user.stats.accepted,  color: '#1b6e3c' },
-                      { label: 'Declined',              value: user.stats.declined,  color: '#b3261e' },
-                      { label: 'Awaiting Confirmation', value: user.stats.waiting,   color: '#7d590f' },
+                      { label: 'Requests Sent',         value: user.stats.requested, color: '#0f6b6b', tint: '#e4f3f1' },
+                      { label: 'Accepted',              value: user.stats.accepted,  color: '#1b6e3c', tint: '#e9f5ea' },
+                      { label: 'Declined',              value: user.stats.declined,  color: '#9c1260', tint: '#f1ebf8' },
+                      { label: 'Awaiting Confirmation', value: user.stats.waiting,   color: '#4b2a63', tint: '#f1ebf8' },
                     ].map(stat => (
-                      <div key={stat.label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                        <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', color: '#536262' }}>{stat.label}</span>
-                        <span style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.1rem', fontWeight: 600, color: stat.color, minWidth: '24px', textAlign: 'right' }}>{stat.value}</span>
+                      <div key={stat.label} style={{ display: 'flex', flexDirection: 'column', gap: '0.1rem', padding: '0.55rem 0.7rem', borderRadius: '10px', background: stat.tint }}>
+                        <span style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.4rem', fontWeight: 700, color: stat.color }}>{stat.value}</span>
+                        <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.875rem', lineHeight: 1.25, color: '#1f2929' }}>{stat.label}</span>
                       </div>
                     ))}
+                    </div>
                   </div>
 
                   {/* Connections */}
                   <div style={{ padding: '1rem 1.4rem', borderBottom: `1px solid ${c.border}` }}>
-                    <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', margin: '0 0 0.75rem' }}>Connections</p>
+                    <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#9c1260', margin: '0 0 0.75rem' }}>Connections</p>
                     {[
-                      { label: 'Profiles Liked',   value: user.connections.liked,    color: '#9d2f5b' },
-                      { label: 'Mutual Likes',      value: user.connections.mutual,   color: '#1b6e3c' },
-                      { label: '★ Profiles Saved',     value: user.connections.saved,    color: '#7d590f', href: '/discover?view=saved' },
-                      { label: 'Viewed My Photo',   value: user.connections.viewedMe, color: '#0f6b6b', href: '/discover?view=viewedme' },
+                      { label: 'Profiles Liked',   value: user.connections.liked,    color: '#9c1260', tint: '#f1ebf8' },
+                      { label: 'Mutual Likes',      value: user.connections.mutual,   color: '#1b6e3c', tint: '#e9f5ea' },
+                      { label: '★ Profiles Saved',     value: user.connections.saved,    color: '#4b2a63', tint: '#f1ebf8', href: '/discover?view=saved' },
+                      { label: 'Viewed My Photo',   value: user.connections.viewedMe, color: '#0f6b6b', tint: '#e4f3f1', href: '/discover?view=viewedme' },
                     ].map(stat => {
                       // Clickable rows get extra vertical padding for a comfortable touch target on mobile
-                      const rowStyle: CSSProperties = stat.href
-                        ? { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', margin: '0 -0.4rem 0.15rem', padding: '0.4rem', borderRadius: '6px', textDecoration: 'none' }
-                        : { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem', textDecoration: 'none' }
+                      const rowStyle: CSSProperties = { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem', padding: '0.5rem 0.7rem', borderRadius: '10px', background: stat.tint, textDecoration: 'none' }
                       const content = (
                         <>
                           <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.05rem', color: '#536262' }}>{stat.label}</span>

@@ -3,10 +3,11 @@
 import { usePathname } from 'next/navigation'
 import styles from './Petals.module.css'
 
-// No petals on sign-in, sign-up, the blog, contact, legal text, the suspension notice or the staff panel.
-const QUIET = ['/login', '/signup', '/auth', '/blog', '/contact', '/terms', '/privacy', '/suspended', '/unsubscribe', '/admin']
+// No petals on sign-in, sign-up, the blog, contact, legal text, the suspension notice, the staff panel
+// or Discover, which has its own turning rangoli.
+const QUIET = ['/login', '/signup', '/auth', '/blog', '/contact', '/terms', '/privacy', '/suspended', '/unsubscribe', '/admin', '/discover']
 // Welcoming pages get a fuller shower; pages where members are busy get a few.
-const BUSY = ['/discover', '/profile', '/onboarding']
+const BUSY = ['/profile', '/onboarding']
 
 /** Rose petals that fall every few seconds, matching the home page. Decorative only. */
 export default function Petals() {

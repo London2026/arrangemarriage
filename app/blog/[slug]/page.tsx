@@ -44,39 +44,39 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const otherPosts = getSortedBlogPosts().filter((p) => p.slug !== slug).slice(0, 2)
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#f1f7f6' }}>
+    <div style={{ minHeight: '100vh', backgroundColor: '#fff' }}>
       <style>{`
-        .blog-post-main { padding: 6.5rem 1.5rem 6rem; }
+        .blog-post-main { padding: 0 1.5rem 6rem; }
         .blog-post-h1 { font-size: 2.1rem; }
         @media (max-width: 600px) {
-          .blog-post-main { padding: 5.5rem 1rem 7rem; }
+          .blog-post-main { padding: 0 1rem 7rem; }
           .blog-post-h1 { font-size: 1.65rem; }
         }
       `}</style>
-      <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none', background: 'radial-gradient(ellipse 60% 40% at 50% 0%, rgba(201,168,76,0.05) 0%, transparent 70%)' }} />
-
       <Navigation />
 
       <main className="blog-post-main" style={{ maxWidth: '720px', margin: '0 auto' }}>
-        <Link href="/blog" style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', textDecoration: 'none' }}>
+        <div className="am-band am-band--blog">
+        <Link href="/blog" style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#f7dc97', textDecoration: 'none' }}>
           ← All Posts
         </Link>
 
-        <div style={{ margin: '1.5rem 0 2rem' }}>
+        <div style={{ marginTop: '1.5rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '0.9rem' }}>
-            <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', background: 'rgba(201,168,76,0.12)', border: `1px solid ${c.border}`, color: '#7d590f', borderRadius: '20px', padding: '0.2rem 0.7rem' }}>
+            <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', background: '#fff', color: '#0f6b6b', borderRadius: '20px', padding: '0.2rem 0.7rem' }}>
               {post.tag}
             </span>
-            <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#536262', letterSpacing: '0' }}>
+            <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#e4f3f1', letterSpacing: '0' }}>
               {formatDate(post.date)}
             </span>
           </div>
-          <h1 className="blog-post-h1" style={{ fontFamily: 'var(--font-display), serif', fontWeight: 600, color: '#1f2929', margin: '0 0 0.75rem', lineHeight: 1.3, overflowWrap: 'anywhere' }}>
+          <h1 className="blog-post-h1" style={{ fontFamily: 'var(--font-display), serif', fontWeight: 600, color: '#fff', margin: '0 0 0.75rem', lineHeight: 1.3, overflowWrap: 'anywhere' }}>
             {post.title}
           </h1>
-          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1.15rem', color: '#536262', lineHeight: 1.6, overflowWrap: 'anywhere' }}>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1.15rem', color: '#e4f3f1', lineHeight: 1.6, overflowWrap: 'anywhere' }}>
             {post.description}
           </p>
+        </div>
         </div>
 
         <article>
