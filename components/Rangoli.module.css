@@ -1,5 +1,6 @@
 .backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 .backdrop svg { position: absolute; opacity: .75; }
+.backdrop.dark svg { opacity: .5; }
 .left { width: 520px; height: 520px; left: -270px; top: 30%; }
 .right { width: 600px; height: 600px; right: -300px; top: 48%; }
 .low { width: 380px; height: 380px; left: -150px; bottom: -200px; }

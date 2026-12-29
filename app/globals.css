@@ -151,6 +151,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid #c9962f; outline-offs
 .am-band button, .am-band .am-chip { background: #fff !important; }
 @media (max-width: 600px) { .am-band { --nav-h: 64px; padding-top: calc(var(--nav-h) + 84px); padding-bottom: 1.5rem; } }
 
+.am-panel { background: #fff; border-radius: 14px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+
 .am-own { position: relative; overflow: hidden; background: #0f6b6b; border-radius: 16px; padding: 1.25rem; margin-bottom: 1.75rem; }
 .am-own > div:not([aria-hidden]) { position: relative; }
 
@@ -162,7 +164,7 @@ a:hover > .am-post { transform: translateY(-3px); }
 
 .am-head { display: inline-flex; align-items: center; margin: 0 0 1rem; padding: 0.3rem 0.95rem; border-radius: 999px; background: #4b2a63; color: #fff; font-family: var(--font-text), sans-serif; font-size: 0.875rem; font-weight: 700; }
 .am-section:nth-of-type(4n+1) { background: #faf7fd; }
-.am-section:nth-of-type(4n+2) { background: #fef5fa; }
+.am-section:nth-of-type(4n+2) { background: #f4f0fa; }
 .am-section:nth-of-type(4n+2) .am-head { background: #9c1260; }
 .am-section:nth-of-type(4n+3) { background: #f2f9f8; }
 .am-section:nth-of-type(4n+3) .am-head { background: #0f6b6b; }

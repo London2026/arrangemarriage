@@ -26,7 +26,7 @@ export default function BlockedMembersList({ members }: { members: BlockedMember
   }
 
   return (
-    <div style={{ background: '#f1f7f6', border: `1px solid ${c.border}`, borderRadius: '12px', padding: '1.5rem 1.75rem', marginBottom: '1.5rem' }}>
+    <div style={{ background: '#fff', border: `1px solid ${c.border}`, borderRadius: '12px', padding: '1.5rem 1.75rem', marginBottom: '1.5rem' }}>
       <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#7d590f', margin: '0 0 1rem', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
         Blocked Members ({list.length})
       </p>

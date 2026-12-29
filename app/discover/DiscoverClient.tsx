@@ -1,6 +1,6 @@
 'use client'
 
-import { RangoliAccent } from './Rangoli'
+import { RangoliAccent } from '@/components/Rangoli'
 import { useState, useMemo, useEffect } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { AnimatePresence, MotionConfig, motion, animate } from 'framer-motion'

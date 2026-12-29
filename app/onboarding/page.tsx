@@ -1,5 +1,6 @@
 'use client'
 
+import RangoliBackdrop from '@/components/Rangoli'
 import { Suspense, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
@@ -419,7 +420,7 @@ function OnboardingPage() {
 
   if (!ready) {
     return (
-      <div style={{ minHeight: '100vh', background: '#f1f7f6', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ minHeight: '100vh', background: '#0a4f4f', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ textAlign: 'center' }}>
           <style>{`
             @keyframes logoBreath { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
@@ -429,7 +430,7 @@ function OnboardingPage() {
           <div className="ob-load-logo" style={{ background: '#fff', border: '2px solid #d8e6e4', borderRadius: 14, width: 160, height: 160, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 18px rgba(15,107,107,0.09)', marginBottom: '0.75rem', animation: 'logoBreath 2.8s ease-in-out infinite' }}>
             <img src="/home/logo.webp" alt="Arrange Marriage" style={{ maxWidth: '144px', maxHeight: '144px', width: 'auto', height: 'auto', objectFit: 'contain', display: 'block' }} />
           </div>
-          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', color: '#536262' }}>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', color: '#fff' }}>
             Preparing your profile
             {[0, 1, 2].map(i => (
               <span key={i} className="ob-load-dot" style={{ animation: `dotFade 1.4s ease-in-out ${i * 0.25}s infinite` }}>.</span>
@@ -514,14 +515,15 @@ function OnboardingPage() {
   }
 
   return (
-    <div className="ob-page" style={{ minHeight: '100dvh', background: '#f1f7f6', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0.75rem 0.75rem' }}>
+    <div className="ob-page" style={{ minHeight: '100dvh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0.75rem 0.75rem' }}>
       <style>{`
+        body:has(.ob-page) { background: #0a4f4f; }
         .ob-page { box-sizing: border-box; overflow-x: hidden; }
         .ob-logo-wrap { background: #fff; border: 2px solid #d8e6e4; border-radius: 14px; width: 190px; height: 190px; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 2px 18px rgba(15,107,107,0.09); margin-bottom: 1.25rem; }
         .ob-logo { max-width: 174px; max-height: 174px; width: auto; height: auto; object-fit: contain; display: block; }
-        .ob-progress { width: 100%; max-width: 720px; margin-bottom: 1rem; }
+        .ob-progress { box-sizing: border-box; width: 100%; max-width: 720px; margin-bottom: 1rem; background: #fff; border-radius: 14px; padding: 1rem 1.25rem; }
         .ob-topnav { width: 100%; max-width: 720px; display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem; margin-bottom: 0.85rem; flex-wrap: wrap; }
-        .ob-topnav a, .ob-topnav button { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; line-height: 1; font-family: var(--font-text), sans-serif; font-size:0.8125rem; font-weight: 600; letter-spacing:0; text-transform: none; text-decoration: none; padding: 0.5rem 0.85rem; min-height: 36px; border-radius: 4px; cursor: pointer; border: 1px solid #d8e6e4; background: transparent; color: #536262; }
+        .ob-topnav a, .ob-topnav button { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; line-height: 1; font-family: var(--font-text), sans-serif; font-size:0.8125rem; font-weight: 600; letter-spacing:0; text-transform: none; text-decoration: none; padding: 0.5rem 0.85rem; min-height: 36px; border-radius: 4px; cursor: pointer; border: 1px solid #d8e6e4; background: #fff; color: #536262; }
         .ob-topnav button { color: #0f6b6b; }
         .ob-card { width: 100%; max-width: 720px; background: #fff; border-radius: 10px; box-shadow: 0 16px 60px rgba(15,107,107,0.12); border: 1px solid #d8e6e4; overflow: hidden; }
         .ob-card-inner { padding: 2.5rem 2.5rem 1.5rem; }
@@ -555,6 +557,8 @@ function OnboardingPage() {
           .ob-step-h2 { font-size: 1.2rem !important; }
         }
       `}</style>
+
+      <RangoliBackdrop dark />
 
       {/* Top navigation */}
       <nav className="ob-topnav">
@@ -674,12 +678,12 @@ function OnboardingPage() {
           style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', color: '#536262', background: '#fff', border: '2px solid #d8e6e4', borderRadius: '6px', padding: '0.7rem 2rem', cursor: saving ? 'default' : 'pointer', transition: 'all 0.2s', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' }}>
           Save &amp; Exit
         </button>
-        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontWeight: 600, fontSize: '0.8125rem', color: '#536262', margin: '0.55rem 0 0', lineHeight: 1.6, letterSpacing: '0' }}>
+        <p style={{ fontFamily: 'var(--font-text), sans-serif', fontWeight: 600, fontSize: '0.8125rem', color: '#fff', margin: '0.55rem 0 0', lineHeight: 1.6, letterSpacing: '0' }}>
           You can save your progress and come back anytime —<br />
           everything entered so far will be saved.
         </p>
       </div>
-      <p style={{ marginTop: '0.75rem', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', color: '#536262', textAlign: 'center' }}>
+      <p style={{ marginTop: '0.75rem', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', letterSpacing: '0', color: '#fff', textAlign: 'center' }}>
         Your data is encrypted and private
       </p>
     </div>

@@ -7,6 +7,7 @@ import RevealedByCard, { type Viewer } from './RevealedByCard'
 import MeetingCard from './MeetingCard'
 import ProfileActions from './ProfileActions'
 import ReferralSection from './ReferralSection'
+import RangoliBackdrop from '@/components/Rangoli'
 import BlockedMembersList from './BlockedMembersList'
 import { Reveal, FadeDown } from '@/components/anim'
 import { maskName } from '@/lib/maskName'
@@ -159,15 +160,9 @@ export default async function ProfilePage() {
   ].filter(f => f.value)
 
   return (
-    <div style={{ minHeight: '100vh', background: '#fff' }}>
+    <div className="prof-page" style={{ minHeight: '100vh' }}>
       <style>{`
-        @keyframes petalFall {
-          0%   { transform: translateY(-40px) translateX(0px) rotate(0deg); opacity: 0; }
-          5%   { opacity: 1; }
-          85%  { opacity: 0.85; }
-          100% { transform: translateY(105vh) translateX(var(--sway)) rotate(var(--spin)); opacity: 0; }
-        }
-        .petal { position:fixed; top:-40px; pointer-events:none; z-index:1; line-height:1; animation:petalFall var(--dur) var(--delay) infinite ease-in; will-change:transform; filter: drop-shadow(0 0 4px rgba(255,77,109,0.35)); }
+        body:has(.prof-page) { background: #35204d; }
         .prof-main { max-width: 900px; margin: 0 auto; padding: 0 1.5rem 5rem; }
         .prof-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 0.5rem; }
         .prof-h1 { font-size: 2rem; }
@@ -196,26 +191,7 @@ export default async function ProfilePage() {
         }
       `}</style>
 
-      {/* Rose petals */}
-      <div aria-hidden="true" style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 1, overflow: 'hidden' }}>
-        {([
-          { l:'3%', size:18, dur:'9s', delay:'0s', sway:'40px',  spin:'600deg' },
-          { l:'15%',size:24, dur:'8s', delay:'3s', sway:'50px',  spin:'720deg' },
-          { l:'30%',size:20, dur:'10s',delay:'5s', sway:'30px',  spin:'660deg' },
-          { l:'45%',size:26, dur:'9s', delay:'7s', sway:'55px',  spin:'780deg' },
-          { l:'60%',size:20, dur:'8s', delay:'4s', sway:'45px',  spin:'640deg' },
-          { l:'74%',size:22, dur:'10s',delay:'6s', sway:'35px',  spin:'700deg' },
-          { l:'88%',size:16, dur:'9s', delay:'8s', sway:'50px',  spin:'480deg' },
-          { l:'52%',size:18, dur:'13s',delay:'1s', sway:'-30px', spin:'500deg' },
-        ] as const).map((p, i) => (
-          <span key={i} className="petal" style={{
-            left: p.l, fontSize: `${p.size}px`,
-            ['--dur' as string]: p.dur, ['--delay' as string]: p.delay,
-            ['--sway' as string]: p.sway, ['--spin' as string]: p.spin,
-          }}></span>
-        ))}
-      </div>
-
+      <RangoliBackdrop dark />
       <Navigation />
 
       <main className="prof-main">
@@ -269,7 +245,7 @@ export default async function ProfilePage() {
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
               {[profile.religion, profile.caste, profile.mother_tongue].filter(Boolean).map(tag => (
-                <span key={tag} style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.85rem', fontWeight: 600, letterSpacing: '0', padding: '0.35rem 0.9rem', background: '#fcecf5', border: '1px solid #f3cadf', borderRadius: '20px', color: '#9c1260' }}>{tag}</span>
+                <span key={tag} style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.85rem', fontWeight: 600, letterSpacing: '0', padding: '0.35rem 0.9rem', background: '#f1ebf8', border: '1px solid #d9c9ec', borderRadius: '20px', color: '#4b2a63' }}>{tag}</span>
               ))}
             </div>
           </div>
@@ -421,7 +397,7 @@ export default async function ProfilePage() {
         </div>
 
         {/* ── Who revealed your photo ── */}
-        <div style={{ marginBottom: '2rem' }}>
+        <div className="am-panel">
           <SectionHeader title="Who Revealed Your Photo" count={viewers.length} />
           {viewers.length === 0 ? (
             <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#536262' }}>
@@ -435,7 +411,7 @@ export default async function ProfilePage() {
         </div>
 
         {/* ── Video meetings ── */}
-        <div style={{ marginBottom: '2rem' }}>
+        <div className="am-panel">
           <SectionHeader title="Video Meetings" count={meetings.length} />
           {meetings.length === 0 ? (
             <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1rem', color: '#536262' }}>
@@ -448,12 +424,14 @@ export default async function ProfilePage() {
 
         {/* ── Refer a Friend ── */}
         <Reveal>
+          <div className="am-panel">
           <ReferralSection
             referralCode={profile.referral_code as string | null}
             referralCount={(profile.referral_count as number) ?? 0}
             planBonusUntil={profile.plan_bonus_until as string | null}
             userId={user.id}
           />
+          </div>
         </Reveal>
 
         {/* ── Subscription ── */}

@@ -5,6 +5,7 @@ import gsap from 'gsap'
 import styles from './Rangoli.module.css'
 
 const GOLD = '#e8990c', TEAL = '#0f6b6b', PLUM = '#4b2a63'
+const LIGHT = ['#f7dc97', '#ffb42a', '#ffffff'] // for dark page backgrounds
 const round = (n: number) => Math.round(n * 100) / 100
 
 /** A rangoli drawn from rings of petals and dots. Each ring turns on its own. */
@@ -55,13 +56,13 @@ function useTurning() {
 }
 
 /** Page background: large rangoli at the edges, behind everything. */
-export default function RangoliBackdrop() {
+export default function RangoliBackdrop({ dark = false }: { dark?: boolean }) {
   const root = useTurning()
   return (
-    <div ref={root} className={styles.backdrop} aria-hidden="true">
-      <Mandala className={styles.left} />
-      <Mandala className={styles.right} colours={[TEAL, GOLD, PLUM]} />
-      <Mandala className={styles.low} colours={[GOLD, PLUM, TEAL]} />
+    <div ref={root} className={dark ? `${styles.backdrop} ${styles.dark}` : styles.backdrop} aria-hidden="true">
+      <Mandala className={styles.left} colours={dark ? LIGHT : undefined} />
+      <Mandala className={styles.right} colours={dark ? LIGHT : [TEAL, GOLD, PLUM]} />
+      <Mandala className={styles.low} colours={dark ? LIGHT : [GOLD, PLUM, TEAL]} />
     </div>
   )
 }
