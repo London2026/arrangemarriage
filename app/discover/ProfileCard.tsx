@@ -596,9 +596,9 @@ export default function ProfileCard({ profile, canReveal = true, canMeet = true,
           <div>
             <div style={{ position: 'relative', borderRadius: '10px', overflow: 'hidden', aspectRatio: '3/4' }}>
               <img src={frontUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: 'blur(22px)', transform: 'scale(1.1)' }} />
-              <div style={{ position: 'absolute', inset: 0, background: '#fff', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.75rem', padding: '1.5rem' }}>
-                <span style={{ fontSize: '2.5rem' }}>•</span>
-                <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.1rem', color: '#1f2929', textAlign: 'center', margin: 0, fontStyle: 'normal' }}>Your face photo — blurred as others see it</p>
+              <div style={{ position: 'absolute', inset: 0, background: 'rgba(8,38,38,0.55)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.75rem', padding: '1.5rem' }}>
+                <span style={{ color: '#fff', lineHeight: 0 }}><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg></span>
+                <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.1rem', color: '#fff', textAlign: 'center', margin: 0, fontStyle: 'normal' }}>Your face photo — blurred as others see it</p>
               </div>
             </div>
             <div style={{ marginTop: '0.85rem', padding: '1rem 1.1rem', background: 'rgba(74,222,128,0.06)', border: '1px solid rgba(74,222,128,0.2)', borderRadius: '8px' }}>
@@ -644,12 +644,12 @@ export default function ProfileCard({ profile, canReveal = true, canMeet = true,
             </div>
             <div style={{ position: 'relative', borderRadius: '10px', overflow: 'hidden', aspectRatio: '3/4' }}>
               <img src={frontUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: 'blur(22px)', transform: 'scale(1.1)' }} />
-              <div style={{ position: 'absolute', inset: 0, background: '#fff', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1rem', padding: '1.5rem' }}>
-                <span style={{ fontSize: '2.5rem' }}>•</span>
-                <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.1rem', color: '#1f2929', textAlign: 'center', margin: 0, fontStyle: 'normal' }}>
+              <div style={{ position: 'absolute', inset: 0, background: 'rgba(8,38,38,0.55)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1rem', padding: '1.5rem' }}>
+                <span style={{ color: '#fff', lineHeight: 0 }}><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg></span>
+                <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1.1rem', color: '#fff', textAlign: 'center', margin: 0, fontStyle: 'normal' }}>
                   Face photo is blurred for privacy
                 </p>
-                {revealError && <p style={{ color: '#b3261e', fontSize: '0.9rem', margin: 0, textAlign: 'center', whiteSpace: 'pre-line' }}>{revealError}</p>}
+                {revealError && <p style={{ color: '#ffd9d9', fontWeight: 700, fontSize: '0.9rem', margin: 0, textAlign: 'center', whiteSpace: 'pre-line' }}>{revealError}</p>}
                 {canReveal ? (
                   <button onClick={handleReveal} disabled={revealing}
                     style={{ padding: '0.85rem 2rem', background: revealing ? '#5f8f8f' : `#0f6b6b`, color: '#fff', border: 'none', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0', textTransform: 'none', cursor: revealing ? 'default' : 'pointer', borderRadius: '8px', transition: 'all 0.2s', boxShadow: '0 4px 16px rgba(0,0,0,0.3)' }}>

@@ -49,10 +49,10 @@ export default function RevealedByCard({ viewer }: { viewer: Viewer }) {
           </div>
         )}
         <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '0.6rem 0.75rem', background: 'linear-gradient(to top, rgba(15,107,107,0.95), transparent)' }}>
-          <p style={{ fontFamily: 'var(--font-display), serif', fontSize: '0.9rem', fontWeight: 600, color: '#1f2929', margin: '0 0 0.1rem' }}>
+          <p style={{ fontFamily: 'var(--font-display), serif', fontSize: '0.9rem', fontWeight: 600, color: '#fff', margin: '0 0 0.1rem' }}>
             {maskName(viewer.full_name)}
           </p>
-          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#536262', margin: 0 }}>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#fff', margin: 0 }}>
             {viewer.age} · {viewer.city}
           </p>
         </div>

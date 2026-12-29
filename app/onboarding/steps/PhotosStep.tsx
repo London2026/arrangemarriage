@@ -136,9 +136,9 @@ function PhotoBox({ label, preview, existingUrl, inputRef, onChange, blurred, re
         <>
           <img src={displayUrl} alt={label} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: blurred ? 'blur(10px)' : 'none', transform: blurred ? 'scale(1.1)' : 'none' }} />
           {blurred && (
-            <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: '#f1f7f6' }}>
-              <span style={{ fontSize: '1.5rem' }}>•</span>
-              <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#1f2929', letterSpacing: '0', marginTop: '0.25rem' }}>Hidden</span>
+            <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: 'rgba(8,38,38,0.35)' }}>
+              <span style={{ color: '#fff', lineHeight: 0 }}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg></span>
+              <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#fff', letterSpacing: '0', marginTop: '0.25rem' }}>Hidden</span>
             </div>
           )}
           <div style={{ position: 'absolute', bottom: '6px', right: '6px', padding: '0.2rem 0.5rem', background: '#fff', borderRadius: '3px', fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#7d590f', letterSpacing: '0' }}>
