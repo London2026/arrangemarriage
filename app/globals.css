@@ -170,3 +170,32 @@ a:hover > .am-post { transform: translateY(-3px); }
 .am-section:nth-of-type(4n+3) .am-head { background: #0f6b6b; }
 .am-section:nth-of-type(4n) { background: #f4faf4; }
 .am-section:nth-of-type(4n) .am-head { background: #1b6e3c; }
+
+/* ── Feel: instant press feedback, see-through bars, sheets that rise into place ── */
+button, a { -webkit-tap-highlight-color: transparent; }
+button:not(:disabled), a:has(> .am-post), nav a, .ai-btn:not(:disabled) { transition-property: scale, color, background-color, border-color, opacity, transform, box-shadow; transition-duration: .2s; }
+button:not(:disabled):active, nav a:active, .prof-sub-cta:active, .am-chip:active { scale: .96; transition-duration: .08s; }
+a:has(> .am-post):active { scale: .985; }
+a:has(> .am-post) { display: block; }
+
+.am-glass { background: rgba(255,255,255,.78) !important; backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); }
+
+/* a critically damped settle: quick away, soft landing, no bounce */
+@keyframes amScrim { from { opacity: 0; } }
+@keyframes amRise { from { opacity: 0; transform: translateY(22px) scale(.97); } }
+.disc-modal-overlay { animation: amScrim .25s ease-out; }
+.disc-modal-inner { animation: amRise .42s cubic-bezier(.22,1,.36,1); }
+@media (max-width: 600px) {
+  @keyframes amRise { from { transform: translateY(100%); } }
+}
+
+h1 { letter-spacing: -.012em; }
+h1:lang(hi), h1:lang(ta) { letter-spacing: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  button:active, a:active, .am-chip:active { scale: 1 !important; }
+  .disc-modal-inner { animation: amScrim .2s ease-out; }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .am-glass { background: #fff !important; backdrop-filter: none; -webkit-backdrop-filter: none; }
+}

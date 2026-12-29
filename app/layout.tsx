@@ -1,8 +1,10 @@
+import 'lenis/dist/lenis.css'
 import './globals.css'
 import type { Metadata } from 'next'
 import { Mukta, Tiro_Devanagari_Hindi } from 'next/font/google'
 import IdleTimeout from '@/components/IdleTimeout'
 import Petals from '@/components/Petals'
+import SmoothScroll from '@/components/SmoothScroll'
 
 const text = Mukta({ subsets: ['latin', 'devanagari'], weight: ['400', '600', '700'], variable: '--font-text', display: 'swap' })
 const display = Tiro_Devanagari_Hindi({ subsets: ['latin', 'devanagari'], weight: '400', variable: '--font-display', display: 'swap' })
@@ -43,6 +45,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${text.variable} ${display.variable} ${text.className} antialiased min-h-screen`}>
+        <SmoothScroll />
         <IdleTimeout />
         <Petals />
         {children}

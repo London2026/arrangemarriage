@@ -14,7 +14,7 @@ export default function BottomNav() {
   const pathname = usePathname()
 
   return (
-    <nav style={{
+    <nav className="am-glass" style={{
       position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 50,
       background: '#fff', backdropFilter: 'blur(12px)',
       borderTop: '1px solid #d8e6e4',

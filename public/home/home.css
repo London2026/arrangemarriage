@@ -31,6 +31,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 
 /* ── nav ── */
 nav { position: fixed; inset: 0 0 auto 0; z-index: 1000; height: 72px; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--white); border-bottom: 1px solid var(--line); }
+nav { background: rgba(255,255,255,.78); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); }
 .nav-logo-img { display: block; height: 48px; width: auto; }
 .nav-links { display: flex; gap: 20px; list-style: none; }
 .nav-links a { color: var(--ink); text-decoration: none; font-size: 17px; font-weight: 600; white-space: nowrap; padding: 8px 0; }
@@ -336,3 +337,19 @@ footer { background: var(--navy); color: var(--on-navy-muted); padding: 64px 24p
   .meeting-slide { animation: none; }
   .meeting-slide:first-child { opacity: 1; }
 }
+
+/* press feedback the moment a finger or mouse goes down */
+a, button { -webkit-tap-highlight-color: transparent; }
+.btn-primary, .btn-outline, .btn-gold, .btn-gold-outline, .nav-cta, .nav-signin-btn, .photo-reveal-btn, .profile-voice-btn { transition: background-color .2s, color .2s, scale .2s; }
+.btn-primary:active, .btn-outline:active, .btn-gold:active, .btn-gold-outline:active, .nav-cta:active, .nav-signin-btn:active, .photo-reveal-btn:active, .profile-voice-btn:active { scale: .96; transition-duration: .08s; }
+@media (prefers-reduced-motion: reduce) { a:active, button:active { scale: 1 !important; } }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { nav { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; } }
+
+/* meeting photos as a slider (slider.js); without it the cross-fade above still runs */
+.meeting-track { display: flex; height: 100%; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.meeting-slideshow.is-slider .meeting-slide { position: static; flex: 0 0 100%; opacity: 1; animation: none; -webkit-user-drag: none; }
+.meeting-arrow { position: absolute; top: 50%; translate: 0 -50%; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; cursor: pointer; background: rgba(255,255,255,.8); backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px); transition: scale .2s; }
+.meeting-arrow:active { scale: .92; }
+.meeting-arrow--prev { left: 12px; }
+.meeting-arrow--next { right: 12px; }
+.meeting-arrow svg { width: 22px; height: 22px; fill: none; stroke: #0a4f4f; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }

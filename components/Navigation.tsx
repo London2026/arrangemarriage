@@ -131,7 +131,7 @@ export default function Navigation() {
   const initials = user?.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase() ?? ''
 
   return (
-    <nav style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100, background: '#fff', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', borderBottom: `1px solid ${c.border}` }}>
+    <nav className="am-glass" style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100, background: '#fff', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', borderBottom: `1px solid ${c.border}` }}>
       <style>{`
         .nav-bar { height: 80px; }
         .nav-logo-box { display: inline-flex; align-items: center; flex-shrink: 0; }
