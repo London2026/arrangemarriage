@@ -34,7 +34,7 @@ Research on first impressions consistently shows that photos trigger snap judgem
 
 ## What this means for you
 
-Give the voice recording a real chance before deciding whether to view a photo. Many of our most successful matches say the same thing: *"I almost scrolled past, but I listened first — and that changed everything."*
+Give the voice recording a real chance before deciding whether to view a photo. Someone you might have scrolled past on a photo can sound very different once you listen.
 
 If you haven't recorded your own introduction yet, take a few minutes to do it properly. Speak naturally, mention something you're genuinely passionate about, and let your personality come through. It's the first thing a potential match will experience of you — make it count.`,
   },

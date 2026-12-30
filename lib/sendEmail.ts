@@ -480,7 +480,7 @@ export async function sendWelcomeEmail(to: string, firstName: string, userId?: s
       <p style="font-family:Georgia,serif;font-size:15px;color:#0d1f3c;margin:0;">🎥 <strong>Step 6 — Meet face-to-face</strong> — Request a private video meeting with members you are interested in.</p>
     </div>
     <hr style="border:none;border-top:1px solid #f0e8d5;margin:20px 0;">
-    <p style="font-family:Georgia,serif;font-size:15px;color:#0d1f3c;line-height:1.9;margin:0 0 10px;"><strong>Arrange Marriage</strong> में आपका हार्दिक स्वागत है — यह भारत का सबसे विश्वसनीय मंच है जहाँ आप गरिमा, देखभाल और सम्मान के साथ अपना जीवनसाथी खोज सकते हैं।</p>
+    <p style="font-family:Georgia,serif;font-size:15px;color:#0d1f3c;line-height:1.9;margin:0 0 10px;"><strong>Arrange Marriage</strong> में आपका हार्दिक स्वागत है — यह भारत का निजता को महत्व देने वाला मंच है जहाँ आप गरिमा, देखभाल और सम्मान के साथ अपना जीवनसाथी खोज सकते हैं।</p>
     <p style="font-family:Georgia,serif;font-size:14px;color:#5a6e82;line-height:1.9;margin:0 0 20px;">📝 <strong>चरण 1</strong> — प्रोफ़ाइल बनाएं&nbsp;&nbsp;📸 <strong>चरण 2</strong> — फ़ोटो अपलोड करें&nbsp;&nbsp;🎙 <strong>चरण 3</strong> — आवाज़ रिकॉर्ड करें&nbsp;&nbsp;🔍 <strong>चरण 4</strong> — प्रोफ़ाइल खोजें&nbsp;&nbsp;💛 <strong>चरण 5</strong> — प्रोफ़ाइल पसंद करें&nbsp;&nbsp;🎥 <strong>चरण 6</strong> — वीडियो मीटिंग करें</p>
     <div style="text-align:center;margin:20px 0 8px;">
       <a href="https://arrangemarriage.co.in/onboarding" style="display:inline-block;padding:14px 40px;background:linear-gradient(135deg,#e8c876,#c9a84c);color:#0d1f3c;font-family:Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-radius:6px;">Create My Profile →</a>
