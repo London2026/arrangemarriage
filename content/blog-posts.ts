@@ -30,7 +30,7 @@ Research on first impressions consistently shows that photos trigger snap judgem
 
 1. Every member records a short voice introduction during onboarding.
 2. When you open a profile, you hear their voice before their photo is shown.
-3. Face photos stay blurred until you choose to reveal them — your pace, your control.
+3. Face photos stay blurred until a member chooses to reveal them, and the owner is told.
 
 ## What this means for you
 
@@ -96,7 +96,7 @@ Here's how to use those features to stay safe, in practice.
 
 - **Keep the conversation in the app.** Your phone number and other contact details are never shared automatically, even after a mutual like. There's no need to hand them out early, and we'd recommend against it — everything you need to get to know someone, including video meetings, happens safely inside Arrange Marriage.
 - **Use Report and Block without hesitation.** If anything about a conversation feels wrong — pressure to move off-platform, inconsistent stories, anything that makes you uncomfortable — report and block. Every report goes to a real person, not an automated queue.
-- **Photos can't be screenshotted.** Face photos are protected against screenshots and screen recording once revealed, so you can share a reveal with confidence.
+- **Screenshots can't be blocked.** Once someone reveals your face photo, they could screenshot or record it, so upload a photo you are comfortable with them seeing.
 
 ## Video meetings: go slow, on purpose
 

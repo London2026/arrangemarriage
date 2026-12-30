@@ -38,7 +38,7 @@ export default function TermsPage() {
         <div style={{ marginBottom: '2rem' }}>
           <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', color: '#7d590f', margin: '0 0 0.5rem' }}>Legal</p>
           <h1 className="legal-h1" style={{ fontFamily: 'var(--font-display), serif', fontWeight: 600, color: '#1f2929', margin: '0 0 0.5rem' }}>Terms of Service</h1>
-          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#536262', margin: 0 }}>Last updated: July 2026</p>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#536262', margin: 0 }}>Last updated: December 2026</p>
           <div style={{ height: '1px', background: `linear-gradient(to right, ${c.gold}, transparent)`, marginTop: '1.25rem' }} />
         </div>
 
@@ -88,7 +88,7 @@ export default function TermsPage() {
 
         <h2 style={h2}>6. Privacy & Profile Visibility</h2>
         <p style={p}>
-          Your privacy is important to us. Your face photo is never shown to other members unless you explicitly choose to reveal it. Voice recordings and back-side photos are visible to other members as part of the discovery experience.
+          Your privacy is important to us. Your face photo is shown blurred to other members. A member whose plan allows photo reveals can unblur it without asking you first, and you will be notified when they do. Voice recordings and back-side photos are visible to other members as part of the discovery experience.
         </p>
         <p style={p}>
           When you view another member's profile and reveal their face photo, that action may be recorded and shown to them via the "Viewed Me" feature, so they can see who has expressed interest. By using Arrange Marriage you consent to this reciprocal visibility.

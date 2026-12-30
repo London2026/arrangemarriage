@@ -473,7 +473,7 @@ export async function sendWelcomeEmail(to: string, firstName: string, userId?: s
     <div style="background:#f8f5ef;border-left:3px solid #c9a84c;padding:16px 20px;margin-bottom:20px;border-radius:0 6px 6px 0;">
       <p style="font-family:Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#8b6914;margin:0 0 12px;">How to Get Started</p>
       <p style="font-family:Georgia,serif;font-size:15px;color:#0d1f3c;margin:0 0 9px;">📝 <strong>Step 1 — Create your profile</strong> — Share your background, education, family, lifestyle, and what you are looking for in a partner.</p>
-      <p style="font-family:Georgia,serif;font-size:15px;color:#0d1f3c;margin:0 0 9px;">📸 <strong>Step 2 — Upload your photos</strong> — Back-side photos are visible to all members; your face photo stays blurred until you choose to reveal it. Once someone reveals your face photo, you will be notified right away.</p>
+      <p style="font-family:Georgia,serif;font-size:15px;color:#0d1f3c;margin:0 0 9px;">📸 <strong>Step 2 — Upload your photos</strong> — Back-side photos are visible to all members; your face photo stays blurred until another member chooses to reveal it. Once someone reveals your face photo, you will be notified right away.</p>
       <p style="font-family:Georgia,serif;font-size:15px;color:#0d1f3c;margin:0 0 9px;">🎙 <strong>Step 3 — Record your voice</strong> — A short introduction in your mother tongue and in English makes your profile far more personal and appealing.</p>
       <p style="font-family:Georgia,serif;font-size:15px;color:#0d1f3c;margin:0 0 9px;">🔍 <strong>Step 4 — Discover and Connect</strong> — Browse profiles, use filters for religion, caste, location, and more, and let our AI find your most compatible matches.</p>
       <p style="font-family:Georgia,serif;font-size:15px;color:#0d1f3c;margin:0 0 9px;">💛 <strong>Step 5 — Like profiles you're interested in</strong> — When the other member likes you back, it's a Mutual Like — your video meeting feature is unlocked, so you can go ahead and book a video call.</p>
@@ -485,7 +485,7 @@ export async function sendWelcomeEmail(to: string, firstName: string, userId?: s
     <div style="text-align:center;margin:20px 0 8px;">
       <a href="https://arrangemarriage.co.in/onboarding" style="display:inline-block;padding:14px 40px;background:linear-gradient(135deg,#e8c876,#c9a84c);color:#0d1f3c;font-family:Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-radius:6px;">Create My Profile →</a>
     </div>
-    <p style="font-family:Georgia,serif;font-size:13px;color:#9aabb8;text-align:center;margin:8px 0 0;font-style:italic;">Your privacy is our priority — your face photo stays blurred until you choose to reveal it.</p>
+    <p style="font-family:Georgia,serif;font-size:13px;color:#9aabb8;text-align:center;margin:8px 0 0;font-style:italic;">Your privacy is our priority — your face photo stays blurred until another member chooses to reveal it.</p>
   `, userId ? unsubUrl(userId) : undefined)
   await send(to, subject, html)
 }

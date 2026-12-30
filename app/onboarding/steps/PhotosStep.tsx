@@ -54,7 +54,7 @@ export default function PhotosStep({ back1, back2, front, onPhotosChange, existi
         Your photos
       </h2>
       <p style={{ fontFamily: 'var(--font-text), sans-serif', fontStyle: 'normal', fontSize: '1.15rem', color: '#536262', margin: '0 0 1rem' }}>
-        All photos are required — back-side photos are visible to members, your face photo stays private until revealed.
+        All photos are required — back-side photos are visible to members, your face photo stays blurred until a member chooses to reveal it.
       </p>
       <div style={{ height: '1px', background: `linear-gradient(to right, ${c.gold}, transparent)`, marginBottom: '1.5rem' }} />
 
@@ -109,7 +109,7 @@ export default function PhotosStep({ back1, back2, front, onPhotosChange, existi
             Your Reveal Photo
           </span>
           <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', padding: '0.2rem 0.6rem', background: '#f1f7f6', border: '1px solid #d8e6e4', color: '#536262', borderRadius: '20px' }}>
-            Hidden until revealed
+            Blurred until revealed
           </span>
           <span style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 700, color: '#b3261e' }}>* Required</span>
         </div>

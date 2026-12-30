@@ -324,7 +324,7 @@ export default function PricingPage() {
         {/* Trust */}
         <div className="pricing-trust-grid" style={{ background: '#fff', border: `1px solid #d8e6e4`, borderRadius: '12px', padding: '1.25rem 1.5rem' }}>
           {[
-            { icon: '', label: 'Privacy First', desc: 'Face photos hidden until mutual reveal' },
+            { icon: '', label: 'Privacy First', desc: 'Face photos blurred until a member reveals them' },
             { icon: '', label: 'Voice-Led', desc: 'Personality before appearance' },
             { icon: '↩️', label: 'Cancel Anytime', desc: 'No lock-in, no hidden fees' },
           ].map(t => (

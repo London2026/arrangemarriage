@@ -38,7 +38,7 @@ export default function PrivacyPage() {
         <div style={{ marginBottom: '2rem' }}>
           <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0', textTransform: 'none', color: '#7d590f', margin: '0 0 0.5rem' }}>Legal</p>
           <h1 className="legal-h1" style={{ fontFamily: 'var(--font-display), serif', fontWeight: 600, color: '#1f2929', margin: '0 0 0.5rem' }}>Privacy Policy</h1>
-          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#536262', margin: 0 }}>Last updated: July 2026</p>
+          <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '0.8125rem', color: '#536262', margin: 0 }}>Last updated: December 2026</p>
           <div style={{ height: '1px', background: `linear-gradient(to right, ${c.gold}, transparent)`, marginTop: '1.25rem' }} />
         </div>
 
@@ -63,7 +63,7 @@ export default function PrivacyPage() {
             'Religion, mother tongue, education, occupation',
             'Partner preferences (used to personalise your Discover feed)',
             'Back-side photos (visible to other members)',
-            'Face/reveal photo (hidden until you choose to reveal)',
+            'Face/reveal photo (blurred until another member chooses to reveal it)',
             'Voice introduction recording',
             'Personality and interest information',
             'Subscription and billing information (processed by Razorpay)',
@@ -96,7 +96,7 @@ export default function PrivacyPage() {
 
         <h2 style={h2}>4. Your Face Photo</h2>
         <p style={p}>
-          Your face (reveal) photo is stored securely and is <strong style={{ color: '#1f2929' }}>never visible</strong> to other members by default. It is only revealed when you actively choose to reveal it on another member's profile. This is central to how Arrange Marriage works — personality and voice come before appearance.
+          Your face (reveal) photo is stored securely and is shown <strong style={{ color: '#1f2929' }}>blurred</strong> to other members by default. A member whose plan allows photo reveals can unblur it without asking you first. When they do, you are notified. This is central to how Arrange Marriage works — personality and voice come before appearance.
         </p>
 
         <h2 style={h2}>5. Profile Views & "Viewed Me"</h2>
