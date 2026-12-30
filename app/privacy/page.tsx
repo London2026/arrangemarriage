@@ -156,7 +156,7 @@ export default function PrivacyPage() {
 
         <h2 style={h2}>11. Cookies</h2>
         <p style={p}>
-          Arrange Marriage uses only essential cookies required for authentication and security. We do not use advertising or tracking cookies.
+          Arrange Marriage uses only essential cookies required for authentication and security. We do not use advertising or tracking cookies. We count page visits with Vercel Web Analytics, which does not use cookies.
         </p>
 
         <h2 style={h2}>12. Security</h2>

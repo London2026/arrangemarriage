@@ -40,7 +40,7 @@ If you haven't recorded your own introduction yet, take a few minutes to do it p
   },
   {
     slug: 'understanding-your-ai-match-score',
-    title: 'Understanding Your AI Match Score: What the Numbers Really Mean',
+    title: 'Understanding Your AI Match Score',
     description: 'Tap "Find My Match" and you get a ranked list with compatibility scores. Here is exactly what goes into that number, across all seven dimensions.',
     date: '2026-06-16',
     tag: 'Features',
@@ -67,7 +67,8 @@ No single dimension decides the outcome. A high score means a candidate performs
 - **90+** — Exceptional match. Strong alignment across nearly every dimension.
 - **75–89** — Strong match. A few areas may differ, but the core compatibility is solid.
 - **60–74** — Good match, worth a closer look.
-- **Below 60** — Not shown by default. We only surface candidates scoring 50 and above, so you're not wading through weak matches.
+- **50–59** — Possible match. Fewer areas line up, so read the reasons before deciding.
+- **Below 50** — Not shown, so you're not wading through weak matches.
 
 ## What the score is not
 

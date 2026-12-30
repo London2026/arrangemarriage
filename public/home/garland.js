@@ -136,7 +136,7 @@ function start() {
     h = Math.round(box.height);
     top = Math.max(0, (nav ? nav.getBoundingClientRect().height : 64) - 2);
     canvas.style.left = (box.width - view) / 2 + 'px';
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
     renderer.setSize(w, h);
     camera.aspect = w / h;
     camera.position.set(0, 0, h / 2 / Math.tan(Math.PI / 12));
@@ -149,11 +149,12 @@ function start() {
     for (let i = 0; i < spans; i++) strands.push(swag(i * w / spans, (i + 1) * w / spans, top + 4, small ? 16 : 26, size * 0.9, i * 1.3));
     strands.push({ phase: 0, swag: true, items: [{ shape: 'rose', u: 0, x: w - 2, y: top + 6, z: 8, size: size * 1.3, color: pink }] });
 
-    if (!small) {
-      // fill the free margin beside the words and the photo, never the words themselves
-      const copy = document.querySelector('.hero-copy').getBoundingClientRect();
-      const photo = document.querySelector('.hero-photo').getBoundingClientRect();
-      const margin = Math.max(22, Math.min(copy.left, view - photo.right) - 42);
+    // the side strings hang only where the margin is wide enough, never over the words
+    const copy = document.querySelector('.hero-copy').getBoundingClientRect();
+    const photo = document.querySelector('.hero-photo').getBoundingClientRect();
+    const free = Math.min(copy.left, view - photo.right);
+    if (!small && free >= 64) {
+      const margin = Math.max(22, free - 42);
       const count = Math.max(2, Math.min(5, Math.round(margin / 52)));
       const room = h - top;
       for (let i = 0; i < count; i++) {
@@ -180,7 +181,10 @@ function start() {
 
   /* ── movement: a slow breeze, and a brush of the pointer ── */
 
+  let drawn = 0;
   function draw(time) {
+    if (time && time - drawn < 32) return; // 30 frames a second is enough for a breeze
+    drawn = time;
     const t = time / 1000;
     for (const s of strands) {
       if (s.swag) continue;

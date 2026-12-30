@@ -1,3 +1,4 @@
+import Script from 'next/script'
 import 'lenis/dist/lenis.css'
 import './globals.css'
 import type { Metadata } from 'next'
@@ -45,6 +46,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${text.variable} ${display.variable} ${text.className} antialiased min-h-screen`}>
+        <Script src="/analytics.js" strategy="afterInteractive" />
         <SmoothScroll />
         <IdleTimeout />
         <Petals />

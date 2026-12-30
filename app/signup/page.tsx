@@ -172,7 +172,7 @@ export default function SignupPage() {
       </Link>
       <div className="auth-card">
         <div className="auth-card-head">
-          <h2 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.6rem', fontWeight: 600, color: '#0f6b6b', margin: '0 0 0.2rem' }}>Begin Your Journey</h2>
+          <h1 style={{ fontFamily: 'var(--font-display), serif', fontSize: '1.6rem', fontWeight: 600, color: '#0f6b6b', margin: '0 0 0.2rem' }}>Begin Your Journey</h1>
           <p style={{ fontFamily: 'var(--font-text), sans-serif', fontSize: '1rem', color: '#536262', margin: 0, fontStyle: 'normal' }}>Create your profile in minutes</p>
         </div>
         <div className="auth-card-body">

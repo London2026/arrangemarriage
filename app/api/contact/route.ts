@@ -84,12 +84,16 @@ export async function POST(request: Request) {
     }),
   ])
 
-  if (emailResult.status === 'rejected') {
-    console.error('Contact email error:', emailResult.reason)
+  // Resend and Supabase report failures in the result instead of throwing
+  const emailError = emailResult.status === 'rejected' ? emailResult.reason : emailResult.value.error
+  const dbError = dbResult.status === 'rejected' ? dbResult.reason : dbResult.value.error
+
+  if (emailError) {
+    console.error('Contact email error:', emailError)
     return NextResponse.json({ error: 'Failed to send message.' }, { status: 500 })
   }
-  if (dbResult.status === 'rejected') {
-    console.error('Contact DB save error:', dbResult.reason)
+  if (dbError) {
+    console.error('Contact DB save error:', dbError)
   }
 
   return NextResponse.json({ success: true })

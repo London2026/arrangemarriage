@@ -8,6 +8,7 @@ import { getSortedBlogPosts } from '@/content/blog-posts'
 export const metadata: Metadata = {
   title: 'Blog',
   description: 'Insights on finding the right life partner — how our matching works, staying safe while getting to know someone new, and making the most of Arrange Marriage.',
+  alternates: { canonical: 'https://www.arrangemarriage.co.in/blog' },
 }
 
 const c = {

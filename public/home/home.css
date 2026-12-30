@@ -195,7 +195,7 @@ nav { background: rgba(255,255,255,.78); backdrop-filter: saturate(180%) blur(18
 .meeting-feat-item { display: flex; gap: 16px; padding: 16px 0; border-top: 1px solid rgba(255, 255, 255, .2); }
 .meeting-feat-item:first-child { border-top: 0; padding-top: 0; }
 .meeting-feat-icon { font-size: 20px; color: var(--gold-light); }
-.meeting-feat-item h4 { font-family: var(--display); font-weight: 400; font-size: 20px; line-height: 1.4; }
+.meeting-feat-item h3 { font-family: var(--display); font-weight: 400; font-size: 20px; line-height: 1.4; }
 .meeting-feat-item p { color: var(--on-navy-muted); }
 .meeting-features .btn-primary { margin-top: 24px; width: 100%; background: var(--gold-light); border-color: var(--gold-light); color: var(--navy-deep); }
 @media (max-width: 900px) { .meeting-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; } }

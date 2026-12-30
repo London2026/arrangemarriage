@@ -176,7 +176,7 @@
   </div>
 
   <figure class="hero-photo">
-    <img src="/home/wedding.webp" width="1536" height="1024" fetchpriority="high" alt="A bride and groom in flower garlands, laughing with their family">
+    <img src="/home/wedding.webp" srcset="/home/wedding-640.webp 640w, /home/wedding-960.webp 960w, /home/wedding.webp 1536w" sizes="(max-width: 900px) 100vw, 55vw" width="1536" height="1024" fetchpriority="high" alt="A bride and groom in flower garlands, laughing with their family">
     <div class="petals" aria-hidden="true"></div>
   </figure>
 </header>
@@ -461,21 +461,21 @@
         <div class="meeting-feat-item">
           <div class="meeting-feat-icon"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></div>
           <div>
-            <h4>No contact details shared</h4>
+            <h3>No contact details shared</h3>
             <p>Phone numbers and emails remain private. Everything happens within the Arrange Marriage platform.</p>
           </div>
         </div>
         <div class="meeting-feat-item">
           <div class="meeting-feat-icon"><svg class="ic" aria-hidden="true"><use href="#i-calendar-blank"/></svg></div>
           <div>
-            <h4>You choose the date &amp; time</h4>
+            <h3>You choose the date &amp; time</h3>
             <p>Click "Request Video Meeting", select your preferred date and time, add a short message, and send your request. The other person accepts or declines — you are notified instantly.</p>
           </div>
         </div>
         <div class="meeting-feat-item">
           <div class="meeting-feat-icon"><svg class="ic" aria-hidden="true"><use href="#i-video-camera"/></svg></div>
           <div>
-            <h4>Secure in-app video call</h4>
+            <h3>Secure in-app video call</h3>
             <p>Once accepted, both of you receive a private meeting link. No phone numbers exchanged, no third-party apps required — everything stays within Arrange Marriage.</p>
           </div>
         </div>
@@ -1234,6 +1234,8 @@ function closeModal() {
 <script src="/home/vendor/smooothy.min.js"></script>
 <script src="/home/slider.js"></script>
 <script src="/home/home.js"></script>
-<script type="module" src="/home/garland.js"></script>
+<!-- the 3D garland waits until the page has loaded, so it does not slow the first view -->
+<script>addEventListener('load', function () { setTimeout(function () { import('/home/garland.js'); }, 2500); });</script>
+<script src="/analytics.js" defer></script>
 </body>
 </html>
